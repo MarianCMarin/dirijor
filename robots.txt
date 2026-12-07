@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mariancmarin.github.io/automatizareAI/sitemap.xml
+Sitemap: https://mariancmarin.github.io/dirijor/sitemap.xml

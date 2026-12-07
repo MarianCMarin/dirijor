@@ -55,5 +55,15 @@
   var sursa = 'direct';
   try { if (document.referrer) sursa = new URL(document.referrer).hostname; } catch (_) { /* referrer invalid */ }
   var p = new URLSearchParams(location.search);
+  // Eticheta campaniei (ex. linkedin/dec2026/l1) stă doar în sesiunea browserului și pleacă împreună cu formularul,
+  // ca să știm ce postare a adus cererea. Prima etichetă din sesiune rămâne; fără date personale.
+  if (p.get('utm_source')) {
+    var curat = function (x) { return String(x || '').toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 30); };
+    try {
+      if (!sessionStorage.getItem('mao_sursa')) {
+        sessionStorage.setItem('mao_sursa', [curat(p.get('utm_source')), curat(p.get('utm_campaign')), curat(p.get('utm_content'))].join('/'));
+      }
+    } catch (_) { /* fara sessionStorage: formularul pleaca fara eticheta */ }
+  }
   window.masurare('vizualizare_pagina', {sursa: sursa, utm_source: p.get('utm_source') || '', utm_campaign: p.get('utm_campaign') || ''});
 })();

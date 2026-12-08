@@ -44,6 +44,16 @@ h3{font-size:22px;line-height:28px;font-weight:700}
 .logo small{display:block;font-family:var(--font-text);font-weight:500;font-size:13px;line-height:18px;color:var(--ink-muted);letter-spacing:0}
 .top a.toplink{color:var(--petrol);font-size:14px;line-height:20px;font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:12px 0}
 .header-band{border-bottom:1px solid var(--line)}
+.topnav{display:flex;gap:18px;align-items:center}
+.topnav a{color:var(--ink);font-size:14px;line-height:20px;font-weight:600;text-decoration:none;padding:12px 0}
+.topnav a:hover{color:var(--petrol);text-decoration:underline;text-underline-offset:3px}
+.cost{font-size:15px;line-height:22px;margin:0 0 12px;padding:12px 14px;border-radius:var(--r-sm);background:#fff;color:var(--ink)}
+.cost b{color:var(--petrol)}
+.nevoi{font-size:14px;line-height:20px;margin:0 0 14px;color:var(--ink)}
+.nevoi h4{font-size:15px;line-height:20px;margin:0 0 6px;color:var(--petrol)}
+.nevoi ul{margin:0;padding-left:18px}.nevoi li{margin:2px 0}
+.testlink{font-size:14px;line-height:20px;margin:12px 0 0;color:var(--ink)}
+.testlink a{color:var(--petrol);font-weight:600}
 
 /* 1. promisiunea */
 .hero{padding:64px 0 64px}
@@ -293,6 +303,8 @@ h1 .acc{color:var(--petrol)}
   .cta-hero{margin:24px 0 12px}
   .cta-hero .btn{width:100%}
   .top a.toplink{display:none}
+  .top{flex-wrap:wrap;gap:4px 16px;padding:12px 0}
+  .topnav{gap:16px}
   .own{flex-wrap:wrap}.own input{min-width:0;width:100%}.own button{width:100%}
   .room-head{flex-wrap:wrap}
   .queue div{grid-template-columns:74px 1fr;row-gap:2px}
@@ -335,6 +347,7 @@ h1 .acc{color:var(--petrol)}
 <div class="header-band"><div class="wrap">
   <header class="top">
     <div class="logo">Dirijor<small>Marian Marin, fondator, Sibiu</small></div>
+    <nav class="topnav" aria-label="Meniu"><a href="#simulare" data-ev="meniu_simulare">Simulare</a><a href="#preturi" data-ev="meniu_preturi">Prețuri</a><a href="scan.html" data-ev="meniu_test">Test 2 minute</a></nav>
     <a class="toplink" href="#contact" data-ev="cta_antet">Discuție gratuită de 15 minute</a>
   </header>
 </div></div>
@@ -481,11 +494,14 @@ h1 .acc{color:var(--petrol)}
           <div class="summary" id="summary">
             <div class="stats" id="stats"></div>
             <div class="estim-room" id="estimRoom"></div>
+            <div class="cost" id="cost" hidden></div>
+            <div class="nevoi" id="nevoi" hidden></div>
             <div class="btns">
               <button class="btn btn-petrol" id="send" hidden>Trimite-mi simularea</button>
               <a class="btn btn-coral" id="talk" href="#contact" data-ev="cta_audit_simulare">Vorbim 15 minute despre firma ta</a>
               <button class="btn btn-line" id="again">Rulează din nou</button>
             </div>
+            <p class="testlink" id="testLink" hidden>Vrei cifre pe toată firma, nu doar pe comenzi? <a href="scan.html" data-ev="simulare_test">Fă testul de 2 minute</a>.</p>
           </div>
           <h3>Lista de sarcini</h3>
           <div class="queue" id="queue"></div>
@@ -877,6 +893,9 @@ async function start(s, ownText){
   $('stats').innerHTML = s.stats.map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join('');
   $('estimRoom').innerHTML = s.estimHtml || '';
   $('send').hidden = !s.cfg;
+  $('cost').innerHTML = s.costHtml || ''; $('cost').hidden = !s.costHtml;
+  $('nevoi').innerHTML = s.nevoiHtml || ''; $('nevoi').hidden = !s.nevoiHtml;
+  $('testLink').hidden = !s.cfg;
   $('summary').classList.add('show');
 }
 
@@ -907,6 +926,7 @@ const CF = {dom:'magazin', surse:['email'], fact:'SmartBill', livr:'Cargus', pla
 const PLATA = {magazin:'card', distributie:'transfer', productie:'transfer', servicii:'card'};
 const MINUTE = {magazin:6, distributie:10, productie:12, servicii:5};
 const fmt = n => n.toLocaleString('ro-RO');
+const PRET = {pilot: 2500, lunar: 490};  // aceleasi cifre ca in sectiunea #preturi
 
 function calcul(){
   const {N, M, C} = CF;
@@ -1022,6 +1042,19 @@ function construieste(){
   const [pl] = unitate();
   s.key = null; s.cfg = {...CF, firma, ...e}; s.firma = firma; s.agents = agents;
   s.stats = [[`~${fmt(e.oreInapoi)}`, 'ore pe lună înapoi'], [`~${fmt(e.lei)} lei`, 'pe lună, din timpul echipei'], ['1', 'decizie luată de tine']];
+  const net = e.lei - PRET.lunar, luni = net > 0 ? Math.ceil(PRET.pilot / net) : 0;
+  s.costHtml = net > 0
+    ? `Cât te costă: <b>${fmt(PRET.pilot)} lei o singură dată</b> pentru pilot, plus <b>${fmt(PRET.lunar)} lei pe lună</b> mentenanță, opțională. Cu ~${fmt(e.lei)} lei pe lună recuperați, pilotul se plătește în <b>~${luni} ${luni === 1 ? 'lună' : 'luni'}</b>.`
+    : `Cât te costă: pilot de la <b>${fmt(PRET.pilot)} lei</b>, plus ${fmt(PRET.lunar)} lei pe lună mentenanță, opțională. Sincer: la ~${e.N} ${pl} pe zi recuperezi ~${fmt(e.lei)} lei pe lună, deci doar acest proces <b>nu se plătește încă</b>. Merită când crește volumul sau dacă legăm mai multe procese.`;
+  const nev = [];
+  nev.push({email:'acces la adresa de email unde vin cererile', WhatsApp:'WhatsApp Business pe numărul firmei', telefon:'un formular simplu în care echipa notează ce se cere la telefon', site:'acces de administrator la site'}[src]);
+  nev.push(f ? `contul ${f}, cu cheia de acces (API) generată de tine din cont` : 'un program de facturare cu acces API (de exemplu SmartBill sau Oblio); îl alegem împreună');
+  if (CF.dom === 'servicii') nev.push('calendarul în care țineți programările (de exemplu Google Calendar)');
+  else nev.push(livr === 'noi' ? 'lista de adrese și zilele în care livrați' : `contul de firmă ${livr}, cu acces pentru AWB-uri`);
+  nev.push({card:'acces la procesatorul de plăți cu cardul', transfer:'extrasul de cont exportat din internet banking', ramburs:'decontul de ramburs de la curier', cash:'lista încasărilor de la sediu'}[CF.plata]);
+  nev.push(CF.dom === 'servicii' ? 'lista de servicii și prețuri la zi' : 'lista de prețuri și produse la zi');
+  nev.push('un om care aprobă excepțiile, de obicei tu');
+  s.nevoiHtml = `<h4>Ce îmi trebuie de la tine ca să pornim</h4><ul>${nev.filter(Boolean).map(x => `<li>${x}</li>`).join('')}</ul>`;
   s.estimHtml = `<small>Exemplu de calcul pentru ~${e.N} ${pl} pe zi, câte ${e.M} minute fiecare. Cifrele exacte ies la audit.</small>`;
   return s;
 }
@@ -1145,7 +1178,7 @@ document.querySelectorAll('a[href="#contact"]').forEach(a => a.addEventListener(
 })();
 
 // porneste singur primul caz cand camera intra in ecran
-new IntersectionObserver((en, obs) => { if (en[0].isIntersecting) { obs.disconnect(); start('comenzi'); } }, {threshold: .3}).observe(document.querySelector('.room'));
+new IntersectionObserver((en, obs) => { if (en[0].isIntersecting) { obs.disconnect(); if (!last) start('comenzi'); } }, {threshold: .3}).observe(document.querySelector('.room'));
 </script>
 </body>
 </html>

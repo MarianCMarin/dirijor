@@ -8,7 +8,7 @@
   var UMAMI = {
     id: '',
     src: 'https://cloud.umami.is/script.js',
-    domenii: 'mariancmarin.github.io'
+    domenii: 'dirijorai.com'
   };
 
   window.dataLayer = window.dataLayer || [];

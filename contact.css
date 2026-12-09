@@ -1,0 +1,24 @@
+/* Contact Dirijor: secțiune, subsol și buton WhatsApp plutitor (9.12.2026) */
+.ct{padding:56px 0;background:#fff}
+.ct h2{margin:0 0 8px}
+.ct p.ct-lead{margin:0 0 24px;color:var(--ink-muted)}
+.ct-grila{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.ct-grila a{display:flex;flex-direction:column;gap:4px;padding:18px 16px;border:1px solid var(--line);border-radius:var(--r-lg);background:#fff;color:var(--ink);text-decoration:none;box-shadow:var(--shadow);min-height:48px}
+.ct-grila a:hover{border-color:var(--petrol)}
+.ct-grila a:focus-visible{outline:none;box-shadow:var(--focus)}
+.ct-grila .ct-n{font-size:13px;line-height:18px;font-weight:600;color:var(--ink-muted)}
+.ct-grila b{font-family:var(--font-display);font-size:16px;line-height:22px;word-break:break-word}
+.ct-grila a.ct-wa{background:var(--petrol);border-color:var(--petrol);color:#fff}
+.ct-grila a.ct-wa .ct-n{color:var(--petrol-soft)}
+.ct-firma{margin:16px 0 0;font-size:13px;line-height:20px;color:var(--ink-muted)}
+.foot .ct-foot{margin-top:16px;display:flex;gap:16px;flex-wrap:wrap}
+.wa-plutitor{position:fixed;right:16px;bottom:16px;z-index:50;display:none;align-items:center;gap:8px;padding:12px 16px;border-radius:999px;background:#1E6B45;color:#fff;font-weight:700;font-size:15px;line-height:20px;text-decoration:none;box-shadow:0 4px 16px #0E2F2E40}
+.wa-plutitor svg{width:20px;height:20px;fill:#fff}
+@media (max-width:860px){
+  .ct-grila{grid-template-columns:1fr 1fr}
+  .wa-plutitor{display:inline-flex}
+  body{padding-bottom:72px}
+}
+@media (max-width:480px){
+  .ct-grila{grid-template-columns:1fr}
+}

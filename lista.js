@@ -32,7 +32,7 @@
     if (!tip) { err('tip', 'Alege varianta care ți se potrivește.'); valid = false; }
     if (!$('gdpr').checked) { err('gdpr', 'Am nevoie de acordul tău ca să te pot anunța.'); valid = false; }
     if (!valid) { ev('lista_invalid'); return; }
-    if (v('website')) { ev('lista_spam'); err('_', 'Înscrierea nu a putut fi trimisă. Scrie-mi pe email: mariancristianmarin1988@gmail.com'); return; }
+    if (v('website')) { ev('lista_spam'); err('_', 'Înscrierea nu a putut fi trimisă. Scrie-mi pe email: contact@dirijorai.com'); return; }
 
     var btn = form.querySelector('button[type=submit]'), eticheta = btn.textContent;
     btn.textContent = 'Se trimite...'; btn.disabled = true;

@@ -30,6 +30,7 @@ ul li::before{content:'→';position:absolute;left:0;color:var(--petrol);font-we
 a{color:var(--petrol);text-underline-offset:3px}
 .highlight{color:var(--ink);font-weight:600}
 .contact-box{background:var(--mist);border:1px solid var(--line);border-left:4px solid var(--petrol);border-radius:var(--r-sm);padding:22px 26px;margin:18px 0}
+h3{font-size:20px;line-height:26px;font-weight:700;color:var(--ink);margin:28px 0 10px}
 .contact-box h3{font-size:20px;line-height:26px;font-weight:700;color:var(--ink);margin-bottom:12px}
 .contact-box p{margin-bottom:6px;font-size:16px}
 .contact-box a{color:var(--petrol);font-weight:600}
@@ -69,7 +70,7 @@ footer a{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px}
 
 <div class="container">
   <h1 class="page-title">Politica de Confidențialitate</h1>
-  <p class="last-updated">Ultima actualizare: 2 decembrie 2026</p>
+  <p class="last-updated">Ultima actualizare: 10 decembrie 2026</p>
 
   <div class="intro-box">
     Această politică descrie modul în care <strong>Marian Cristian Marin</strong> colectează, utilizează și protejează datele dumneavoastră cu caracter personal, în conformitate cu Regulamentul UE 2016/679 (GDPR).
@@ -112,12 +113,43 @@ footer a{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px}
     <li><span class="highlight">EmailJS</span> - serviciu de trimitere email (SUA; transfer pe baza Clauzelor Contractuale Standard)</li>
     <li><span class="highlight">jsDelivr</span> - rețea care livrează scriptul formularului (primește adresa IP a vizitatorului, ca orice server web)</li>
     <li><span class="highlight">GitHub Pages</span> - găzduire site (SUA; transfer pe baza mecanismelor de transfer recunoscute de UE)</li>
+    <li><span class="highlight">Google (YouTube), Meta (Facebook), TikTok</span> - platformele pe care publicăm conținutul nostru; vezi secțiunea 6¹</li>
     <li>Autorități competente, exclusiv la solicitare legală</li>
   </ul>
   <p>Nu vindem și nu închiriem datele dumneavoastră către terțe părți comerciale.</p>
 
   <h2>6. Transferuri Internaționale</h2>
   <p>Serviciile menționate sunt furnizori din SUA. Pentru <strong>EmailJS</strong>, transferul de date se realizează pe baza <strong>Clauzelor Contractuale Standard (SCC)</strong> aprobate de Comisia Europeană, conform propriului Acord de Prelucrare a Datelor (Data Processing Agreement) al EmailJS. Pentru <strong>GitHub</strong>, se aplică mecanismele de transfer recunoscute de UE, inclusiv, după caz, certificarea <strong>EU-U.S. Data Privacy Framework (DPF)</strong>, mecanismul care a înlocuit fostul Privacy Shield, invalidat de Curtea de Justiție a UE prin hotărârea Schrems II din 2020. Prelucrarea se face cu garanții adecvate conform art. 45-46 GDPR.</p>
+
+  <h2 id="platforme">6¹. Conturile Dirijor pe YouTube, Facebook și TikTok</h2>
+  <p>Publicăm conținut educațional despre automatizări AI pe canalul nostru de YouTube, pe Pagina de Facebook și pe contul de TikTok ale Dirijor. Publicarea se face prin instrumente automate, prin interfețele oficiale (API) ale acestor platforme, doar în conturile noastre. Nu publicăm în numele altor persoane și nu avem acces la conturile vizitatorilor.</p>
+
+  <h3 id="youtube">YouTube (servicii API YouTube)</h3>
+  <p>Folosim serviciile API YouTube ca să urcăm propriile videoclipuri pe canalul nostru și să citim starea acestor încărcări. Prin folosirea lor, ești de acord și cu <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">Termenii de utilizare YouTube</a>. Google prelucrează datele conform <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Politicii de confidențialitate Google</a>.</p>
+  <ul>
+    <li><span class="highlight">Ce date păstrăm:</span> doar ID-ul videoclipului, starea publicării și ora publicării, pentru propriile noastre videoclipuri, ca să nu publicăm același videoclip de două ori. Păstrăm și o cheie de acces (token OAuth) a contului nostru, într-un seif securizat.</li>
+    <li><span class="highlight">Ce date NU păstrăm:</span> nu colectăm date despre alți utilizatori YouTube, despre vizionatori sau comentatori, și nu le folosim pentru reclame sau profilare.</li>
+    <li><span class="highlight">Cât timp:</span> ID-ul, starea și ora publicării cât timp canalul e activ; le ștergem în cel mult 30 de zile după o cerere de ștergere sau după închiderea canalului. Cheia de acces o ștergem imediat ce accesul e revocat sau instrumentul nu se mai folosește.</li>
+    <li><span class="highlight">Cum se șterg:</span> scrie-ne la adresa de contact de mai jos și ștergem datele. Accesul aplicației la contul Google poate fi retras oricând din <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener">setările de securitate Google</a>. După revocare, aplicația nu mai poate accesa nimic, iar noi ștergem datele asociate.</li>
+    <li><span class="highlight">Cu cine le dăm mai departe:</span> nimănui. Nu vindem, nu transferăm și nu partajăm datele primite prin API YouTube.</li>
+  </ul>
+
+  <h3 id="facebook">Facebook (Meta)</h3>
+  <p>Publicăm pe Pagina noastră de Facebook prin Graph API de la Meta. Aplicația are acces doar la Pagina Dirijor, nu la profilurile personale ale vizitatorilor.</p>
+  <ul>
+    <li><span class="highlight">Ce date păstrăm:</span> ID-ul postării, starea și ora publicării, pentru propriile noastre postări. Cheia de acces a Paginii stă într-un seif securizat.</li>
+    <li><span class="highlight">Interacțiunile tale:</span> dacă ne scrii un mesaj sau un comentariu pe Pagină, textul rămâne la Meta, conform <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Politicii de confidențialitate Meta</a>. Noi îl vedem în Pagină, la fel ca orice administrator, și îl folosim doar ca să-ți răspundem.</li>
+    <li><span class="highlight">Cât timp și cum se șterg:</span> datele proprii postărilor cât timp Pagina e activă; la cerere, le ștergem în cel mult 30 de zile. Poți retrage accesul aplicației din <a href="https://www.facebook.com/settings?tab=business_tools" target="_blank" rel="noopener">Setări Facebook, Integrări business</a>. Pentru ștergerea datelor ne scrii la adresa de contact.</li>
+  </ul>
+
+  <h3 id="tiktok">TikTok</h3>
+  <p>Publicăm pe contul nostru de TikTok prin interfețele oficiale TikTok, cu acordul proprietarului contului (prin autorizare TikTok). Se aplică <a href="https://www.tiktok.com/legal/page/eea/privacy-policy/ro" target="_blank" rel="noopener">Politica de confidențialitate TikTok</a> și <a href="https://www.tiktok.com/legal/page/global/terms-of-service/ro" target="_blank" rel="noopener">Termenii TikTok</a>.</p>
+  <ul>
+    <li><span class="highlight">Ce date păstrăm:</span> ID-ul videoclipului, starea și ora publicării, pentru propriile noastre videoclipuri, plus cheia de acces la cont, într-un seif securizat.</li>
+    <li><span class="highlight">Cât timp și cum se șterg:</span> ca la YouTube: cât timp contul e activ; ștergere în cel mult 30 de zile la cerere. Accesul se retrage oricând din setările contului TikTok, la Securitate și permisiuni, Aplicații și permisiuni.</li>
+  </ul>
+
+  <p>Nu folosim datele primite de la YouTube, Facebook sau TikTok pentru publicitate, nu le vindem și nu le combinăm cu alte date ca să identificăm persoane. Pentru orice cerere legată de aceste date: <a href="mailto:contact@dirijorai.com">contact@dirijorai.com</a>.</p>
 
   <h2>7. Drepturile Dumneavoastră</h2>
   <p>În conformitate cu GDPR, aveți următoarele drepturi:</p>

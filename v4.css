@@ -321,3 +321,5 @@
   .v5a .v4a-c .btn{margin-top:20px}
 }
 @media (prefers-reduced-motion:reduce){.v5s .v4d-pan:not([hidden]){animation:none}}
+
+.v4 .sc-link{margin:28px 0 0}

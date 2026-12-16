@@ -1,5 +1,5 @@
 // Lista de asteptare Academia de Dirijori (9.12.2026): nume, telefon, email, tip.
-// Pe site trimite prin EmailJS (acelasi serviciu si sablon ca formularul vechi; campurile lipsa sunt completate ca sa se citeasca in email).
+// Pe site trimite la /api/formular (Worker Cloudflare dirijor-formular, 16.12.2026), care trimite leadul pe dirijorai@gmail.com.
 // Local, cu ?test=1, trimite la serverul de test MAO (127.0.0.1:8772/lead).
 (function () {
   var $ = function (id) { return document.getElementById(id); };
@@ -59,9 +59,12 @@
           .then(function (r) { return r.json().then(function (j) { return {r: r, j: j}; }); })
           .then(function (x) { if (x.r.ok && x.j.ok) gata(); else esec((x.j.erori && (x.j.erori._ || x.j.erori._spam)) || 'Verifică câmpurile marcate.'); })
           .catch(function () { esec(); });
-      } else if (window.emailjs) {
-        emailjs.send('service_42fdawn', 'template_j4048ov', date, 'wCTMCOwOgxMOp6eAL').then(gata).catch(function () { esec(); });
-      } else { esec(); }
+      } else {
+        fetch('/api/formular', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(date)})
+          .then(function (r) { return r.json(); })
+          .then(function (j) { if (j && j.ok) gata(); else esec(); })
+          .catch(function () { esec(); });
+      }
     }, asteapta);
   });
 

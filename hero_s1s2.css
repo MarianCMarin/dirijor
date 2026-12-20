@@ -33,3 +33,9 @@
 .hx-rute a{display:flex;flex-direction:column;justify-content:center}
 .s12a-t{min-width:0}
 @media (max-width:560px){.s12a-p .s12-titlu{font-size:20px;line-height:26px}}
+/* 20.12.2026: pe desktop textul principal al CTA-urilor din Hero sta pe un singur rand */
+@media (min-width:1101px){
+  .hx-rute a{padding:12px 54px 12px 18px}
+  .hx-rute b{font-size:16px;line-height:22px;white-space:nowrap}
+  .hx-sag{right:12px}
+}

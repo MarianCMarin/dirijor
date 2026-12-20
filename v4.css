@@ -354,3 +354,19 @@
 @media (max-width:900px){.v4d .v5-head{font-size:20px;line-height:27px}.v5-timp table{font-size:13px;line-height:18px}.v5-timp th,.v5-timp td{padding:7px 8px}}
 .v4d .v5-av{margin:10px 0 0;font-size:15px;line-height:23px;color:var(--ink-muted)}
 @media (min-width:1101px){.v5s .v4d{grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:40px}}
+/* 20.12.2026: Pentru cine, beneficii pe 3 categorii aliniate intre coloane */
+.v4 .v6-h2{max-width:none}
+.v6-acc{text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:5px;text-underline-offset:8px;text-decoration-skip-ink:none}
+@supports (grid-template-rows:subgrid){
+  .v6a{grid-template-rows:repeat(8,auto)}
+  .v6a .v4a-c{grid-row:span 8}
+}
+.v6g{margin-top:26px}
+.v6g h4{margin:0 0 4px;font-family:var(--font-text);font-size:13px;line-height:18px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--petrol)}
+.v6a .v4a-c .v6g ul{margin:0}
+.v6a .v4a-c li{padding:12px 0 12px 30px}
+.v6a .v4a-c li::before{top:18px}
+.v6a li b{display:block;font-size:17px;line-height:25px;color:var(--ink)}
+.v6a li span{display:block;margin-top:3px;font-size:16px;line-height:24px;color:var(--ink-muted)}
+.v6a .v4a-pt,.v6a .v5a-gol{margin-top:18px}
+@media (max-width:900px){.v6a{gap:28px}.v6g{margin-top:22px}}

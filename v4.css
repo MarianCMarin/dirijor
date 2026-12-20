@@ -5,8 +5,7 @@
 .v4-ink{background:var(--ink);color:#fff}
 .v4-petrol{background:var(--petrol);color:#fff}
 .v4-psoft{background:var(--petrol-soft)}
-.v4-lbl{display:flex;align-items:center;gap:12px;margin:0 0 16px;font-size:13px;line-height:18px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--petrol)}
-.v4-lbl::before{content:"";width:18px;height:3px;border-radius:2px;background:var(--coral);flex:none}
+.v4-lbl{display:block;margin:0 0 14px;font-size:13px;line-height:18px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--petrol)}
 .v4-ink .v4-lbl,.v4-petrol .v4-lbl{color:var(--petrol-soft)}
 .v4 .v4-h2{font-size:42px;line-height:50px;font-weight:800;letter-spacing:-.015em;max-width:860px;margin:0;color:var(--ink);text-wrap:balance}
 .v4-ink .v4-h2,.v4-petrol .v4-h2{color:#fff}

@@ -322,3 +322,35 @@
 @media (prefers-reduced-motion:reduce){.v5s .v4d-pan:not([hidden]){animation:none}}
 
 .v4 .sc-link{margin:28px 0 0}
+/* 20.12.2026: panou extins (capabilitati grupate, toate capabilitatile, timp, exemplu ipotetic, control) */
+.v5s .v4d{align-items:start}
+@media (min-width:901px){.v5s .v4d-harta{position:sticky;top:96px}}
+.v4d .v5-head{margin:8px 0 0;font-family:var(--font-display);font-weight:800;font-size:22px;line-height:30px;color:var(--petrol);text-wrap:balance}
+.v5s .v4d .v4d-ce{font-size:17px;line-height:27px;margin-top:12px}
+.v5s .v4d-pan ul{gap:10px}
+.v4d-pan li b{color:var(--ink)}
+.v5-cond{display:block;margin-top:2px;font-size:14px;line-height:21px;color:var(--ink-muted)}
+.v5-cond::before{content:"Condiție: ";font-weight:700;color:var(--petrol)}
+.v5-tot{margin-top:14px}
+.v5-tot summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;list-style:none;font-weight:700;font-size:15px;line-height:22px;color:var(--petrol);padding:8px 14px;border:1.5px solid var(--petrol);border-radius:999px;background:#fff}
+.v5-tot summary::-webkit-details-marker{display:none}
+.v5-tot summary::after{content:"+";font-size:18px;line-height:18px}
+.v5-tot[open] summary::after{content:"−"}
+.v5-tot summary:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.v5-tot ul{margin-top:14px!important}
+.v5-timp{margin-top:20px}
+.v5-timp table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;font-size:14px;line-height:20px}
+.v5-timp th,.v5-timp td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.v5-timp thead th{font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--petrol);background:var(--mist)}
+.v5-timp tbody th{font-weight:600;color:var(--ink)}
+.v5-timp tbody tr:last-child th,.v5-timp tbody tr:last-child td{border-bottom:0}
+.v5-timp-n{margin:8px 0 0;font-size:13px;line-height:19px;color:var(--ink-muted)}
+.v5-scen{margin-top:20px;padding:4px 16px 14px;background:#fff;border-radius:12px}
+.v5-scen p{margin:0;font-size:15px;line-height:24px;color:var(--ink)}
+.v5-scen .v4d-mic{margin:12px 0 6px!important;text-transform:none;letter-spacing:0;font-size:14px}
+.v4d .v4d-tu>p{margin:0 0 8px}
+.v4d .v4d-tu ul{gap:6px}
+.v4d .v4d-tu li{font-size:15px;line-height:23px}
+@media (max-width:900px){.v4d .v5-head{font-size:20px;line-height:27px}.v5-timp table{font-size:13px;line-height:18px}.v5-timp th,.v5-timp td{padding:7px 8px}}
+.v4d .v5-av{margin:10px 0 0;font-size:15px;line-height:23px;color:var(--ink-muted)}
+@media (min-width:1101px){.v5s .v4d{grid-template-columns:minmax(0,460px) minmax(0,1fr);gap:40px}}

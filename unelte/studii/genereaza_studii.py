@@ -156,7 +156,7 @@ final = """<section class="v4 v4-petrol" id="pasul-urmator" aria-labelledby="t-u
     <span class="v4-lbl">Pasul următor</span>
     <h2 id="t-urm" class="v4-h2">Vrei să vezi ce ar putea prelua un sistem ca acestea în afacerea ta?</h2>
     <p class="v4-sub">Diagnosticul durează 2 minute și îți arată de unde ai începe.</p>
-    <div class="sc-cta"><a class="btn btn-coral" href="scan.html" data-ev="studii_diagnostic">Fă diagnosticul gratuit</a><a class="btn btn-line sc-alb" href="index.html#lista" data-ev="studii_lista">Intră pe lista Academiei</a></div>
+    <div class="sc-cta"><a class="btn btn-coral" href="diagnostic/" data-ev="studii_diagnostic">Fă diagnosticul gratuit</a><a class="btn btn-line sc-alb" href="index.html#lista" data-ev="studii_lista">Intră pe lista Academiei</a></div>
     <p class="v4p-nota">Cifrele numără activități executate și verificate. Nu sunt ore economisite sau vânzări, cu excepția celor spuse explicit. Datele clienților nu sunt afișate.</p>
   </div>
 </section>

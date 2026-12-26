@@ -17,9 +17,7 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="canonical" href="https://dirijorai.com/servicii.html" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<script src="masurare.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js" integrity="sha384-SALc35EccAf6RzGw4iNsyj7kTPr33K7RoGzYu+7heZhT8s0GZouafRiCg1qy44AS" crossorigin="anonymous"></script>
-<script>(function(){emailjs.init("wCTMCOwOgxMOp6eAL");}());</script>
+<script src="masurare.js?v=20261226" defer></script>
 <link rel="preload" href="fonts/plusjakarta-800.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
 <link href="fonts.css" rel="stylesheet" />
@@ -1090,7 +1088,7 @@ $('send').onclick = () => {
 
 
 /* ---------- formularul dupa interes: card din "Pentru cine" sau ?interes=curs|serviciu ----------
-   Foloseste doar campurile existente ale formularului (acelasi sablon EmailJS): precompleteaza mesajul si, pentru curs,
+   Foloseste doar campurile existente ale formularului (aceleasi campuri): precompleteaza mesajul si, pentru curs,
    domeniul, numarul de oameni si firma. Nu suprascrie niciodata ce a scris deja vizitatorul. */
 const INTERES = {
   curs: {
@@ -1115,6 +1113,7 @@ const IMPLICIT = {lbl: $('contactLbl').textContent, titlu: $('contactTitlu').tex
 let mesajPreset = '';
 function aplicaInteres(k){
   const c = INTERES[k] || null, t = c || IMPLICIT;
+  window.__interes = c ? k : '';
   $('contactLbl').textContent = t.lbl; $('contactTitlu').textContent = t.titlu; $('contactLead').textContent = t.lead;
   $('mesajLbl').textContent = t.mesajLbl; $('notaTrimite').textContent = t.nota;
   window.__etBtn = t.buton; const b = $('trimiteBtn'); if (!b.disabled) b.textContent = t.buton;
@@ -1128,7 +1127,7 @@ document.querySelectorAll('a[href="#contact"]').forEach(a => a.addEventListener(
 { const k = new URLSearchParams(location.search).get('interes'); if (INTERES[k]) aplicaInteres(k); }
 
 
-// formularul de audit: in test (127.0.0.1/localhost, ?test=1) merge la serverul local MAO; pe site, prin EmailJS
+// formularul de audit: in test (127.0.0.1/localhost, ?test=1) merge la serverul local MAO; pe site, prin Worker-ul /api/formular
 (function(){
   const form = $('contactForm'), ok = $('formSuccess');
   const local = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
@@ -1152,7 +1151,7 @@ document.querySelectorAll('a[href="#contact"]').forEach(a => a.addEventListener(
     campuri.forEach(id => err(id, ''));
     let valid = true;
     const v = id => ($(id).value || '').trim();
-    if (!v('nume')) { err('nume', 'Scrie-ți numele, te rog.'); valid = false; }
+    if (v('nume').length < 2) { err('nume', 'Scrie-ți numele, te rog.'); valid = false; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) { err('email', 'Adresa de email nu pare validă.'); valid = false; }
     if (!v('firma')) { err('firma', 'Scrie numele firmei.'); valid = false; }
     if (!v('domeniu')) { err('domeniu', 'Alege domeniul.'); valid = false; }
@@ -1179,8 +1178,15 @@ document.querySelectorAll('a[href="#contact"]').forEach(a => a.addEventListener(
           esec(er._ || er._spam || 'Verifică câmpurile marcate.');
         }).catch(() => esec());
     } else {
-      emailjs.sendForm('service_42fdawn', 'template_j4048ov', form, 'wCTMCOwOgxMOp6eAL')
-        .then(() => { ev('formular_trimis'); arataSucces(); })
+      // acelasi mecanism ca lista.js: Worker-ul Cloudflare dirijor-formular trimite leadul pe email.
+      // Worker-ul nu preia campul "programe", deci il punem in mesaj.
+      const date = {}; new FormData(form).forEach((x, k) => { date[k] = x; });
+      delete date.gdpr;
+      date.interes = window.__interes || 'audit';
+      if (v('programe')) date.mesaj = v('mesaj') + ' | Programe folosite: ' + v('programe');
+      fetch('/api/formular', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(date)})
+        .then(r => r.json())
+        .then(j => { if (j && j.ok) { ev('formular_trimis'); arataSucces(); } else esec(); })
         .catch(() => esec());
     } }, asteapta);
   });

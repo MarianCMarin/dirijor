@@ -45,6 +45,7 @@
       mesaj: 'Înscriere pe lista de așteptare Academia de Dirijori. Tip: ' + numeTip + '. Pagina: ' + location.pathname,
       programe: '', sursa: sursa, interes: 'academie', tip: tip, pornit: String(pornit), website: ''
     };
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (n) { if (form.elements[n]) date[n] = form.elements[n].value; });
     var gata = function () {
       ev('lista_trimisa', {tip: tip});
       Array.prototype.forEach.call(form.children, function (c) { if (c !== ok) c.style.display = 'none'; });

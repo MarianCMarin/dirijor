@@ -61,9 +61,20 @@
     var curat = function (x) { return String(x || '').toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 30); };
     try {
       if (!sessionStorage.getItem('mao_sursa')) {
-        sessionStorage.setItem('mao_sursa', [curat(p.get('utm_source')), curat(p.get('utm_campaign')), curat(p.get('utm_content'))].join('/'));
+        sessionStorage.setItem('mao_sursa', [curat(p.get('utm_source')), curat(p.get('utm_campaign')), curat(p.get('utm_content')), curat(p.get('utm_medium'))].join('/'));
+        sessionStorage.setItem('mao_utm', JSON.stringify({utm_source: curat(p.get('utm_source')), utm_medium: curat(p.get('utm_medium')), utm_campaign: curat(p.get('utm_campaign'))}));
       }
     } catch (_) { /* fara sessionStorage: formularul pleaca fara eticheta */ }
   }
+  // Aceeasi eticheta, pusa si in campuri ascunse in formularele de pe pagina.
+  var utm = {};
+  try { utm = JSON.parse(sessionStorage.getItem('mao_utm') || '{}'); } catch (_) { /* fara sessionStorage */ }
+  Array.prototype.forEach.call(document.querySelectorAll('#listaForm, #contactForm'), function (f) {
+    ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (n) {
+      var i = document.createElement('input');
+      i.type = 'hidden'; i.name = n; i.value = utm[n] || '';
+      f.appendChild(i);
+    });
+  });
   window.masurare('vizualizare_pagina', {sursa: sursa, utm_source: p.get('utm_source') || '', utm_campaign: p.get('utm_campaign') || ''});
 })();

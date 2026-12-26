@@ -50,8 +50,12 @@
       } catch (_) { /* fara sessionStorage, doar dataLayer */ }
     }
   };
+  // Etapele diagnosticului complet (diagnostic/), sub numele comune.
+  var ETAPE = {diag_start: 'diagnostic_start', diag_rezultat: 'diagnostic_rezultat', diag_discutie_ceruta: 'programare_click'};
   window.masurare = function (nume, date) {
     trimite(nume, date);
+    if (ETAPE[nume]) trimite(ETAPE[nume], {});
+    if (nume === 'diag_deblocat') trimite('contact_trimis', {formular: 'diagnostic'});
     // Ambele formulare (lista Academiei si cererea de discutie) se numara in aceeasi etapa.
     if (nume === 'lista_trimisa' || nume === 'formular_trimis') trimite('contact_trimis', {formular: nume === 'lista_trimisa' ? 'academie' : 'discutie'});
   };

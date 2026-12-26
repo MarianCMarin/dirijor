@@ -1,6 +1,8 @@
 // Măsurarea conversiilor: evenimente în window.dataLayer și, dacă UMAMI.id e completat, trimise și la Umami Cloud.
 // Umami nu pune cookie-uri și nu colectează date personale. Cât timp UMAMI.id e gol, nu pleacă nimic nicăieri.
 // Pe 127.0.0.1/localhost Umami nu se încarcă niciodată; evenimentele stau în sessionStorage, pentru teste.
+// Singurul loc in care se completeaza ID-ul: UMAMI.id de mai jos.
+// Etapele comerciale: academie_vizita, diagnostic_start, diagnostic_rezultat, contact_trimis, programare_click, whatsapp_click.
 // Evenimente: vizualizare_pagina, cta_click (cta), simulare_deschisa (prin cta_click), formular_inceput,
 // formular_invalid, formular_trimis, formular_eroare, formular_spam.
 (function () {
@@ -34,7 +36,7 @@
     document.head.appendChild(s);
   }
 
-  window.masurare = function (nume, date) {
+  function trimite(nume, date) {
     var e = {event: nume, pagina: location.pathname, la: new Date().toISOString()};
     var trimis = {};
     for (var k in (date || {})) { e[k] = date[k]; trimis[k] = String(date[k]).slice(0, 400); }
@@ -48,7 +50,14 @@
       } catch (_) { /* fara sessionStorage, doar dataLayer */ }
     }
   };
+  window.masurare = function (nume, date) {
+    trimite(nume, date);
+    // Ambele formulare (lista Academiei si cererea de discutie) se numara in aceeasi etapa.
+    if (nume === 'lista_trimisa' || nume === 'formular_trimis') trimite('contact_trimis', {formular: nume === 'lista_trimisa' ? 'academie' : 'discutie'});
+  };
   document.addEventListener('click', function (ev) {
+    var w = ev.target.closest && ev.target.closest('a[href^="https://wa.me/"]');
+    if (w) window.masurare('whatsapp_click', {loc: w.getAttribute('data-ev') || 'link'});
     var a = ev.target.closest && ev.target.closest('[data-ev]');
     if (a) window.masurare('cta_click', {cta: a.getAttribute('data-ev')});
   });
@@ -77,4 +86,6 @@
     });
   });
   window.masurare('vizualizare_pagina', {sursa: sursa, utm_source: p.get('utm_source') || '', utm_campaign: p.get('utm_campaign') || ''});
+  var academie = /\/(index|antreprenor|freelancer)(\.html)?$|^\/$/.exec(location.pathname);
+  if (academie) window.masurare('academie_vizita', {varianta: academie[1] || 'index'});
 })();

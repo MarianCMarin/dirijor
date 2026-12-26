@@ -557,7 +557,7 @@
   /* ---- «Fa cifrele mai precise»: intrebari optionale dupa rezultat; fiecare raspuns recalculeaza pe loc */
   function precis(ctx) {
     var a = ctx.a, P = U.precis;
-    if (ctx.deblocat || !ctx.recalculeaza) return null; // dupa deblocare emailul poarta cifrele de atunci
+    if ((ctx.deblocat && !ctx.detaliat) || !ctx.recalculeaza) return null; // in raportul deschis nu se mai schimba cifrele
     var stare = ctx.precis || { deschis: false };
     var nem = F.nemasurate(a);
     var chei = F.optionale(a);
@@ -895,7 +895,7 @@
     container.textContent = '';
     var fara = !(rez.totaluri.consumat.ore_luna.mid > 0.5);
     // dupa deblocare se vede doar raportul complet: rezultatul preliminar nu se mai repeta deasupra lui
-    if (ctx.deblocat) { container.appendChild(raportComplet(ctx)); return; }
+    if (ctx.deblocat && !ctx.detaliat) { container.appendChild(raportComplet(ctx)); return; }
     var insuf = F.dateInsuficiente(a); // aceeasi definitie ca in motor (DG.motor.dateInsuficiente), aplicata pe raspunsurile curente
     // 1. verdict + cifra mare
     var textVerdict = verdict(ctx, v);
@@ -934,9 +934,44 @@
     var id = insuf ? null : idei(ctx); if (id) container.appendChild(id);
     container.appendChild(precizie(ctx));
     var rs = raspunsuri(ctx); if (rs) container.appendChild(rs);
+    if (ctx.deblocat) { // datele sunt deja salvate: raportul se deschide cu un buton, fara formular
+      container.appendChild(h('section', { class: 'rz-sectiune rz-scurt', id: 'raport-gata' },
+        h('h2', { class: 'rz-h2', text: U.scurt.gata_titlu }),
+        h('p', { class: 'rz-sub', text: U.scurt.gata_text }),
+        h('div', { class: 'scurt-butoane' }, h('button', { type: 'button', class: 'btn btn-coral btn-mare', id: 'btn-raport-complet', onclick: ctx.deschideRaport }, U.scurt.raport_deschide))));
+      return;
+    }
     container.appendChild(invitatie(ctx, v));
     var fix = butonFix(container); if (fix) container.appendChild(fix);
   }
 
-  root.DG.rezultat = { rotOre: rotInt, deseneaza: deseneaza, valori: valori, strict: strict, alegeAutomatizari: alegeAutomatizari };
+  /* ---------------------------------------------------------------- partea 1: rezultat gratuit, formular, confirmare */
+  function scurt(container, ctx) {
+    var a = ctx.a, S = U.scurt;
+    container.textContent = '';
+    var ore = rotInt((F.ORE_SCURT[a.ore_sapt] || 0) * SL);
+    var P = a.principala && a.principala !== 'alta' ? F.procesIn(a.principala, a.sector) : null;
+    var fraza = P ? umple(S.preia, { unu: P.face_ai[0], doi: P.face_ai[1] }) : S.preia_alta;
+    container.appendChild(h('section', { class: 'rz-sectiune rz-scurt', id: 'rezultat-scurt', 'aria-labelledby': 'rz-titlu' },
+      h('button', { type: 'button', class: 'inapoi', onclick: ctx.inapoi }, '← ' + U.inapoi),
+      h('h1', { class: 'rz-verdict', 'data-titlu': '', id: 'rz-titlu', text: S.titlu }),
+      h('p', { class: 'scurt-cifra' }, h('span', { class: 'scurt-nr', text: '≈ ' + ore }), ' ', h('span', { class: 'scurt-un', text: C.unitate(ore, 'ore') + ' pe lună' })),
+      h('p', { class: 'rz-sub', text: umple(S.estimare, { activitate: P ? jos(P.nume) : S.alta_jos }) }),
+      h('h2', { class: 'rz-h2', text: S.prima }),
+      h('p', { class: 'scurt-aut', text: P ? P.nume_automatizare : S.prima_alta }),
+      h('p', { class: 'rz-sub scurt-preia', text: fraza })));
+    container.appendChild(h('section', { class: 'rz-sectiune rz-invitatie', id: 'invitatie' }, formular(ctx)));
+  }
+  function salvat(container, ctx) {
+    var S = U.scurt;
+    container.textContent = '';
+    container.appendChild(h('section', { class: 'rz-sectiune rz-scurt', id: 'lead-salvat', 'aria-labelledby': 'rz-titlu' },
+      h('h1', { class: 'rz-verdict', 'data-titlu': '', id: 'rz-titlu', text: S.salvat_titlu + (ctx.nume ? ', ' + ctx.nume.split(' ')[0] : '') }),
+      h('p', { class: 'rz-sub', text: S.salvat_text }),
+      h('div', { class: 'scurt-butoane' },
+        h('button', { type: 'button', class: 'btn btn-coral btn-mare', id: 'btn-detalii', onclick: ctx.detalii }, S.detalii),
+        h('button', { type: 'button', class: 'btn btn-line', id: 'btn-raport-acum', onclick: ctx.raport }, S.raport_acum))));
+  }
+
+  root.DG.rezultat = { scurt: scurt, salvat: salvat, rotOre: rotInt, deseneaza: deseneaza, valori: valori, strict: strict, alegeAutomatizari: alegeAutomatizari };
 })(window);

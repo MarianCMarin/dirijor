@@ -225,7 +225,35 @@
     return out;
   }
   // Numarul de intrebari afisat: ecranele cu intrebare (nu start, interludiu, verificare, rezultat).
-  var INTREBARE = { q: 1, proces: 1, top: 1, combo: 1 };
+  var INTREBARE = { q: 1, proces: 1, top: 1, combo: 1, principala: 1, greseli: 1, ore: 1 };
+
+  /* ---- partea 1: cinci intrebari, apoi rezultatul scurt si formularul; partea 2 (optionala): restul intrebarilor */
+  var ORE_SCURT = { '1': 1.5, '2-5': 3.5, '5-10': 7.5, '10-20': 15, '20+': 25 }; // mijlocul intervalului, ore pe saptamana
+  function ecraneScurt() {
+    return [{ id: 'start', tip: 'start' }, { id: 'sector', tip: 'q', cheie: 'sector' }, { id: 'marime', tip: 'q', cheie: 'marime' },
+      { id: 'principala', tip: 'principala', cheie: 'principala' }, { id: 'greseli', tip: 'greseli', cheie: 'incidente' },
+      { id: 'ore', tip: 'ore', cheie: 'ore_sapt' }, { id: 'scurt', tip: 'scurt' }, { id: 'salvat', tip: 'salvat' }, { id: 'rezultat', tip: 'rezultat' }];
+  }
+  function ecraneDetalii(a, ctx) {
+    var sarite = { start: 1, sector: 1, marime: 1, incidente: 1 };
+    return [{ id: 'start', tip: 'start' }, { id: 'salvat', tip: 'salvat' }].concat(ecrane(a, ctx).filter(function (e) { return !sarite[e.id]; }));
+  }
+  // Raspunsurile scurte devin raspunsurile pe care le citeste motorul (activitatea aleasa, cu timpul ei la durata de reper).
+  function aplicaScurt(a) {
+    var id = a.principala;
+    if (!id) return a;
+    if (id === 'alta') { a.procese = ['niciunul']; a.alta = 'o altă activitate'; delete a.det; return a; }
+    delete a.alta;
+    a.procese = [id];
+    var p = procesIn(id, a.sector);
+    var ore = ORE_SCURT[a.ore_sapt];
+    a.det = {};
+    if (ore) {
+      var n = Math.max(1, Math.round(ore * 60 / p.reper_min * (p.perioada === 'luna' ? SAPT_LUNA : 1)));
+      a.det[id] = { vol: { k: 'x', n: n }, dur: { k: 'x', n: p.reper_min } };
+    }
+    return a;
+  }
   function numaraIntrebari(lista) {
     return lista.filter(function (e) { return INTREBARE[e.tip]; }).length;
   }
@@ -308,6 +336,19 @@
     if (e.tip === 'combo') {
       var bl = e.cheii.map(function (ch) { return descriere({ tip: 'q', cheie: ch }, a); });
       return { tip: 'combo', titlu: bl[0].titlu, ajutor: bl[0].ajutor, de_ce: bl[0].de_ce, blocuri: bl, cheii: e.cheii };
+    }
+    if (e.tip === 'principala') {
+      var op = procesDisponibile(a.sector).din_sector.map(function (id) { return { v: id, eticheta: procesIn(id, a.sector).nume }; });
+      op.push({ v: 'alta', eticheta: U.scurt.alta });
+      return { tip: 'unic', cheie: 'principala', titlu: U.scurt.q_activitate, ajutor: '', de_ce: U.scurt.de_ce_activitate, optiuni: op };
+    }
+    if (e.tip === 'greseli') {
+      var g = descriere({ tip: 'q', cheie: 'incidente' }, a);
+      return { tip: 'multiplu', cheie: 'incidente', titlu: U.scurt.q_greseli, ajutor: U.scurt.aj_greseli, de_ce: g.de_ce, optiuni: g.optiuni, exclusiva: 'nimic' };
+    }
+    if (e.tip === 'ore') {
+      return { tip: 'unic', cheie: 'ore_sapt', titlu: U.scurt.q_ore, ajutor: U.scurt.aj_ore, de_ce: U.scurt.de_ce_ore,
+        optiuni: Object.keys(ORE_SCURT).sort(function (x, y) { return ORE_SCURT[x] - ORE_SCURT[y]; }).map(function (k) { return { v: k, eticheta: U.scurt.ore[k] }; }) };
     }
     if (e.tip === 'interludiu') return { tip: 'interludiu', titlu: U.interludiu.titlu, ajutor: '', optiuni: [] };
     return { tip: e.tip, titlu: '', ajutor: '', optiuni: [] };
@@ -445,6 +486,7 @@
   }
 
   var flux = {
+    ecraneScurt: ecraneScurt, ecraneDetalii: ecraneDetalii, aplicaScurt: aplicaScurt, ORE_SCURT: ORE_SCURT,
     procesDisponibile: procesDisponibile, procesIn: procesIn, catreR: catreR, oreProces: oreProces,
     ecrane: ecrane, numaraIntrebari: numaraIntrebari, pozitie: pozitie, descriere: descriere, cuvintePeEcran: cuvinteEcran,
     TOTAL_ESTIMAT: 15, cuCifre: cuCifre, faraCifre: faraCifre, nealese: nealese, motivNemasurata: motivNemasurata, alta: alta, dateInsuficiente: dateInsuficiente, subestimate: subestimate, sectoareDisponibile: sectoareDisponibile, faraVolum: faraVolum,

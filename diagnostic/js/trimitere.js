@@ -82,7 +82,7 @@
     if (l.discutie) parti.push('CERE DISCUTIE 1:1. Intervale: ' + (l.intervale || []).map(function (i) { return i.zi + ' ' + i.parte; }).join('; '));
     var out = {
       nume: l.nume, email: l.email, telefon: l.telefon || '',
-      tip: l.discutie ? 'diagnostic, cere discutie' : 'diagnostic', interes: 'diagnostic',
+      tip: l.discutie ? 'diagnostic, cere discutie' : (l.completat ? 'diagnostic, raport completat' : 'diagnostic'), interes: 'diagnostic',
       firma: 'Diagnostic dirijorai.com', domeniu: l.sector || '', angajati: l.marime || '',
       sursa: l.sursa || 'direct', mesaj: parti.join(' | '), website: ''
     };

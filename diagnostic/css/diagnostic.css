@@ -645,3 +645,13 @@ body.dg-rezultat .scena{display:none}
   .rz-harta-svg .loc-eticheta{font-size:18.5px}
   .rz-harta-svg .loc-ore{font-size:17.5px}
 }
+
+/* partea 1: rezultatul scurt si confirmarea */
+.rz-scurt { max-width: 46rem; margin-left: auto; margin-right: auto; }
+.scurt-cifra { margin: 1rem 0 .25rem; }
+.scurt-nr { font-size: clamp(2.5rem, 8vw, 4rem); font-weight: 800; line-height: 1.1; }
+.scurt-un { font-size: 1.15rem; }
+.scurt-aut { font-size: 1.25rem; font-weight: 700; margin: .25rem 0 .5rem; }
+.scurt-butoane { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.scurt-butoane .btn { white-space: nowrap; }
+.rz-scurt .rz-h2 { margin-top: 1.5rem; font-size: 1.15rem; }

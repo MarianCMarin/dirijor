@@ -5546,16 +5546,16 @@
       "alternativa": "h2",
       "motiv_alegere": "Are cel mai bun scor fără risc de credibilitate și nu induce frică. h2 rămâne ca întrebare în formular.",
       "titlu": "Ce din firma ta ar putea merge și fără tine?",
-      "subtitlu": "Spui ce se repetă în firma ta. Vezi pe loc harta orelor, ale tale și ale echipei, și ce ar putea prelua un departament AI.",
+      "subtitlu": "5 întrebări, 2 minute. Vezi pe loc câte ore se duc într-o lună și ce ar putea prelua un departament AI.",
       "nota": "Estimările diferă de la firmă la firmă și nu sunt promisiuni de rezultat.",
       "buton": "Începe diagnosticul gratuit",
-      "sub_buton": "Fără cont. Rezultatul apare pe ecran, fără date de contact. Raportul complet e gratuit și îți cere nume și email; telefonul e opțional.",
+      "sub_buton": "Fără cont. Primul rezultat apare pe ecran, fără date de contact. Raportul complet e gratuit și îți cere nume și email; telefonul e opțional.",
       "durata_text": "De obicei {minute} minute.",
       "nota_raport": "Raportul complet e gratuit și cere nume și email; telefonul e opțional."
     },
     "final": {
       "formular": {
-        "titlu": "Deschide raportul complet",
+        "titlu": "Primește raportul complet",
         "ce_primeste": "Raportul complet e gratuit și se deschide pe loc, pe această pagină. Are automatizările descrise pas cu pas, departamentele, planul pe 30, 60 și 90 de zile și costurile. Cifrele sunt estimări calculate din răspunsurile tale.",
         "campuri": [
           {
@@ -5585,7 +5585,7 @@
           "nota": "Nebifat implicit și separat de primirea raportului. Se păstrează data, ora și textul exact al bifei."
         },
         "informare": "Folosim numele, emailul, telefonul (dacă îl dai) și răspunsurile tale ca să-ți deschidem raportul și să te contactăm despre el. Răspunsurile se salvează în browserul tău cel mult 14 zile, iar «Șterge răspunsurile» le scoate oricând. Marian sau Raluca te poate suna sau îți poate scrie o dată despre raport. Dacă nu vrei, răspunde «stop» la email. Detalii în rezumatul de mai jos și în politica de confidențialitate.",
-        "buton": "Deschide raportul complet",
+        "buton": "Vreau raportul complet",
         "multumire": "Raportul complet s-a deschis mai jos. Linkul lui, fără date personale, îl găsești la început, ca să-l poți redeschide.",
         "nota_calcul": "Raportul e calculat din răspunsurile tale, cu reguli fixe pe care le poți vedea."
       },
@@ -5609,6 +5609,32 @@
       "banda_test": "Versiune de test: datele nu pleacă nicăieri.",
       "sari": "Sari la conținut",
       "progres": "Pasul {n} din circa {total}",
+      "scurt": {
+        "progres": "{n} din {total}",
+        "q_activitate": "Ce activitate îți consumă cel mai mult timp?",
+        "de_ce_activitate": "De la ea pornește prima automatizare recomandată.",
+        "alta": "Altă activitate",
+        "alta_jos": "activitatea aleasă",
+        "q_greseli": "Unde apar greșeli sau întârzieri?",
+        "aj_greseli": "Bifează ce s-a întâmplat anul ăsta.",
+        "q_ore": "Cât timp pe săptămână ia activitatea asta?",
+        "aj_ore": "Adună timpul tuturor din firmă.",
+        "de_ce_ore": "Din acest răspuns estimăm orele pe lună.",
+        "ore": { "1": "Sub 2 ore", "2-5": "2-5 ore", "5-10": "5-10 ore", "10-20": "10-20 de ore", "20+": "Peste 20 de ore" },
+        "titlu": "Rezultatul tău",
+        "estimare": "Estimare din răspunsurile tale: orele care se duc într-o lună pe {activitate}. Nu este o măsurare.",
+        "prima": "Prima automatizare recomandată",
+        "prima_alta": "O săptămână de măsurat activitatea, ca să alegem ce merită automatizat",
+        "preia": "Ce ar prelua Dirijor: un departament AI {unu} și {doi}, iar tu aprobi.",
+        "preia_alta": "Ce ar prelua Dirijor: pașii care se repetă din activitatea ta, iar tu aprobi.",
+        "salvat_titlu": "Am salvat datele",
+        "salvat_text": "Mai sunt câteva întrebări detaliate, opționale, care completează raportul complet. Dacă te oprești aici, cererea ta rămâne înregistrată.",
+        "detalii": "Completează raportul",
+        "raport_acum": "Vezi raportul acum",
+        "gata_titlu": "Raportul tău complet e gata",
+        "gata_text": "Include și răspunsurile detaliate pe care le-ai dat.",
+        "raport_deschide": "Deschide raportul"
+      },
       "progres_scurt": "Ai parcurs {n} din circa {total}",
       "inapoi": "Înapoi",
       "continua": "Continuă",
@@ -5642,9 +5668,9 @@
       "start": {
         "harta_nota": "Fiecare loc din orchestră e un departament. Vezi cine îl ține azi.",
         "pasi": [
-          "Spui ce activitate se face în firmă și cât ia.",
-          "Vezi pe loc harta, orele și blocajele.",
-          "Raportul complet, gratuit, îl deschizi cu nume și email."
+          "Răspunzi la 5 întrebări, în 2 minute.",
+          "Vezi pe loc orele pierdute și prima automatizare.",
+          "Raportul complet, gratuit, îl primești cu nume și email."
         ]
       },
       "sector": {

@@ -1,4 +1,4 @@
-// Lista de asteptare Academia de Dirijori (9.12.2026): nume, telefon, email, tip.
+// Lista de asteptare Academia de Dirijori (9.12.2026): nume, email, tip; telefon si „cum ai aflat” optionale.
 // Pe site trimite la /api/formular (Worker Cloudflare dirijor-formular, 16.12.2026), care trimite leadul pe dirijorai@gmail.com.
 // Local, cu ?test=1, trimite la serverul de test MAO (127.0.0.1:8772/lead).
 (function () {
@@ -27,7 +27,7 @@
     var cifre = v('telefon').replace(/[^0-9]/g, '');
     var valid = true;
     if (v('nume').length < 2) { err('nume', 'Scrie-ți numele, te rog.'); valid = false; }
-    if (cifre.length < 9 || cifre.length > 15) { err('telefon', 'Numărul de telefon nu pare complet.'); valid = false; }
+    if (v('telefon') && (cifre.length < 9 || cifre.length > 15)) { err('telefon', 'Numărul de telefon nu pare complet.'); valid = false; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email'))) { err('email', 'Adresa de email nu pare validă.'); valid = false; }
     if (!tip) { err('tip', 'Alege varianta care ți se potrivește.'); valid = false; }
     if (!$('gdpr').checked) { err('gdpr', 'Am nevoie de acordul tău ca să te pot anunța.'); valid = false; }
@@ -36,13 +36,15 @@
 
     var btn = form.querySelector('button[type=submit]'), eticheta = btn.textContent;
     btn.textContent = 'Se trimite...'; btn.disabled = true;
-    var sursa = ''; try { sursa = sessionStorage.getItem('mao_sursa') || ''; } catch (_) {}
+    var sursa = ''; try { sursa = sessionStorage.getItem('mao_sursa') || sessionStorage.getItem('mao_ref') || ''; } catch (_) {}
+    sursa = sursa || 'direct';
+    var aflat = $('aflat') ? v('aflat') : '';
     var numeTip = tip === 'antreprenor' ? 'Antreprenor' : 'Freelancer';
     var date = {
       nume: v('nume'), email: v('email'), telefon: v('telefon'),
       firma: 'Lista de așteptare Academia de Dirijori',
       domeniu: numeTip, angajati: '-',
-      mesaj: 'Înscriere pe lista de așteptare Academia de Dirijori. Tip: ' + numeTip + '. Pagina: ' + location.pathname,
+      mesaj: 'Înscriere pe lista de așteptare Academia de Dirijori. Tip: ' + numeTip + '. Pagina: ' + location.pathname + (aflat ? '. Cum ai aflat de Dirijor: ' + aflat : ''),
       programe: '', sursa: sursa, interes: 'academie', tip: tip, pornit: String(pornit), website: ''
     };
     ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (n) { if (form.elements[n]) date[n] = form.elements[n].value; });

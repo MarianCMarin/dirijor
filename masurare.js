@@ -67,6 +67,13 @@
   });
   var sursa = 'direct';
   try { if (document.referrer) sursa = new URL(document.referrer).hostname; } catch (_) { /* referrer invalid */ }
+  // Referrerul extern din prima pagina a sesiunii (sau „direct”): sursa formularului cand nu exista mao_sursa.
+  try {
+    if (!sessionStorage.getItem('mao_ref')) {
+      var fw = function (h) { return h.replace(/^www\./, ''); };
+      sessionStorage.setItem('mao_ref', fw(sursa) === fw(location.hostname) ? 'direct' : sursa);
+    }
+  } catch (_) { /* fara sessionStorage */ }
   var p = new URLSearchParams(location.search);
   // Eticheta campaniei (ex. linkedin/dec2026/l1) stă doar în sesiunea browserului și pleacă împreună cu formularul,
   // ca să știm ce postare a adus cererea. Prima etichetă din sesiune rămâne; fără date personale.

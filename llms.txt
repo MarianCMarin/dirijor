@@ -1,0 +1,22 @@
+# Dirijor
+
+> Academia de Dirijori: program de 3 luni în care îți construiești departamentele AI ale afacerii, live cu Marian Marin în fiecare săptămână, plus 3 luni de comunitate gratuită. Pentru antreprenori și freelanceri. Site în limba română. Înscrierea se face pe lista de așteptare.
+
+Principiul de lucru: AI-ul pregătește, omul decide. Nu trebuie să știi programare.
+
+## Pagini
+
+- [Academia de Dirijori](https://dirijorai.com/): programul, departamentele AI, întrebări frecvente
+- [Pentru antreprenori](https://dirijorai.com/antreprenor.html)
+- [Pentru freelanceri](https://dirijorai.com/freelancer.html)
+- [Diagnostic gratuit](https://dirijorai.com/diagnostic/): 5 întrebări, 2 minute
+- [Harta agenților](https://dirijorai.com/harta/)
+- [Regulamentul agentului](https://dirijorai.com/regulament.html)
+- [Memoria firmei](https://dirijorai.com/memoria-firmei.html)
+- [Automatizări făcute pentru firma ta](https://dirijorai.com/servicii.html)
+- [Studii de caz](https://dirijorai.com/studii-de-caz.html)
+
+## Contact
+
+- Fondator: Marian Marin, https://www.linkedin.com/in/marian-cristian-marin/
+- Email: contact@dirijorai.com

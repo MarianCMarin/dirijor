@@ -120,8 +120,10 @@
     });
   }
 
+  function alegeDomenii(a) { C.domenii_alese = domenii(a); }
   function catreR(a) {
     a = a || {};
+    alegeDomenii(a);
     var r = {};
     var solo = a.marime === '1';
     r.sector = a.sector || null;
@@ -264,6 +266,7 @@
   }
   // Raspunsurile scurte devin raspunsurile pe care le citeste motorul (activitatile alese, cu timpul lor la durata de reper).
   function aplicaScurt(a) {
+    alegeDomenii(a);
     migreaza(a);
     var alese = arr(a.activitati);
     if (!alese.length) { if (a.activitati) { delete a.procese; delete a.det; delete a.alta; } return a; }
@@ -298,6 +301,8 @@
   // opt_: { tarif, acum (Date), prima (id-ul primei automatizari din motor) }
   function poveste(a, opt_) {
     var o = opt_ || {}, S = C.ui.scurt, T = S.poveste, u = C.umple;
+    alegeDomenii(a);
+    var incDom = ((C.variante || {}).poveste_incidente || {})[domenii(a)[0]] || {};
     var solo = a.marime === '1';
     var act = arr(a.activitati).map(function (id) {
       var k = a.ore_act && a.ore_act[id];
@@ -324,7 +329,7 @@
     scene.push({ id: 'cost', titlu: solo ? T.cost_titlu_solo : T.cost_titlu_echipa, tarif: tarif, cost: povesteCost(H, tarif), H: H, plus: plus,
       randuri: [solo ? T.cost_nota_solo : T.cost_nota_echipa] });
     var inc = arr(a.incidente).filter(function (x) { return T.incidente[x]; }).slice(0, 3);
-    if (inc.length) scene.push({ id: 'incidente', titlu: T.incidente_titlu, lista: inc.map(function (x) { return T.incidente[x]; }) });
+    if (inc.length) scene.push({ id: 'incidente', titlu: T.incidente_titlu, lista: inc.map(function (x) { return incDom[x] || T.incidente[x]; }) });
     var opr = arr(a.opriri).filter(function (x) { return x !== 'nimic'; });
     if (opr.length) {
       var etich = descriere({ tip: 'opriri' }, a).optiuni;
@@ -371,6 +376,7 @@
   function faraDetaliu(o) { return { v: o.v, eticheta: o.eticheta }; }
   function primele(t, n) { return String(t || '').split(/,\s*/).slice(0, n).join(', '); }
   function descriere(e, a) {
+    if (a && (a.sector || a.sectoare)) alegeDomenii(a);
     a = a || {};
     var U = C.ui;
     if (e.tip === 'q') {

@@ -252,7 +252,10 @@
     return p || (K.procese && K.procese[id]) || { nume: id, ajutor: '', azi: '', dupa: '', face_ai: [], ramane_om: [], nume_automatizare: id };
   }
   function listaOpt(qid) { return g(K, 'intrebari.' + qid + '.optiuni', []) || []; }
+  var sectorCurent = null; // domeniul raportului, pentru etichetele pe domeniu
   function eticheta(qid, v) {
+    var dom = g(K, 'variante.' + (qid === 'opriri' ? 'nume' : 'etichete') + '.' + qid + '.' + sectorCurent + '.' + v, '');
+    if (dom) { return dom; }
     var o = listaOpt(qid);
     for (var i = 0; i < o.length; i++) { if (o[i].v === v) { return o[i].nume || o[i].eticheta; } }
     return '';
@@ -321,6 +324,7 @@
     var M = { r: r, rez: rez, opt: opt };
     M.intrare = rez.intrare || {};
     M.sector = M.intrare.sector || r.sector || null;
+    sectorCurent = M.sector;
     M.solo = !!M.intrare.solo;
     M.procese = rez.procese || [];
     M.byId = {};

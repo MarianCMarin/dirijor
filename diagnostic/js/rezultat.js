@@ -74,7 +74,12 @@
     if (ar.length <= 1) return ar.join('');
     return ar.slice(0, -1).join(', ') + ' și ' + ar[ar.length - 1];
   }
-  function optEt(cheie, v) { var o = F.opt(C.intrebari[cheie], v); return o ? (o.nume || o.eticheta) : v; }
+  function optEt(cheie, v, a) {
+    var V = C.variante || {}, m = cheie === 'opriri' ? V.nume : V.etichete;
+    var dom = a && m && m[cheie] && m[cheie][a.sector] && m[cheie][a.sector][v];
+    if (dom) return dom;
+    var o = F.opt(C.intrebari[cheie], v); return o ? (o.nume || o.eticheta) : v;
+  }
   function numeProces(id, a) { return F.procesIn(id, a.sector).nume; }
   function sectorNume(a) { var s = C.sectoare[a.sector]; return s ? s.nume.replace(/\s*\(.*$/, '') : 'firma ta'; }
 
@@ -97,8 +102,8 @@
     if (a.raspuns_cereri === 'maine') motive.push('răspunzi de obicei a doua zi sau mai târziu');
     else if (a.raspuns_cereri === 'nustiu') motive.push('nu știi cât durează până răspunzi la o cerere nouă');
     else if (a.raspuns_cereri === 'zi') motive.push('răspunzi de obicei în aceeași zi');
-    if ((a.incidente || []).indexOf('cerere_uitata') >= 0) motive.push('o cerere de la un client a rămas fără răspuns');
-    if ((a.opriri || []).indexOf('raspunsuri') >= 0) motive.push('răspunsurile către clienți s-ar opri dacă lipsești');
+    if ((a.incidente || []).indexOf('cerere_uitata') >= 0) motive.push(jos(optEt('incidente', 'cerere_uitata', a)));
+    if ((a.opriri || []).indexOf('raspunsuri') >= 0) motive.push(jos(optEt('opriri', 'raspunsuri', a)) + ' s-ar opri dacă lipsești');
     if (motive.length) v.cereri_motiv = lista(motive.slice(0, 2));
     var bani = [];
     if ((a.incidente || []).indexOf('factura_neincasata') >= 0) bani.push('o factură a rămas neîncasată mult timp');
@@ -110,7 +115,7 @@
     var il = [].concat(a.info_loc || []).filter(function (x) { return locuri[x]; });
     if (il.length) v.loc_informatii = lista(il.map(function (x) { return locuri[x]; }));
     var greseli = (a.incidente || []).filter(function (x) { return ['oferta_gresita', 'termen_ratat', 'material_gresit', 'comanda_gresita'].indexOf(x) >= 0; });
-    if (greseli.length) v.lista_incidente = lista(greseli.map(function (x) { return jos(optEt('incidente', x)); }));
+    if (greseli.length) v.lista_incidente = lista(greseli.map(function (x) { return jos(optEt('incidente', x, a)); }));
     var idei = (a.idei || []).filter(function (x) { return x !== 'nimic'; });
     if (idei.length) v.lista_idei = lista(idei.map(function (x) { return jos(optEt('idei', x)); }));
     var frane = (a.frane || []).filter(function (x) { return x !== 'nimic'; });
@@ -124,7 +129,7 @@
     if (a.coord && a.coord !== '0') { var co = F.opt(C.intrebari.coord, a.coord); v.ore_coordonare = a.coord === 'peste20' ? '20 sau mai multe' : a.coord; if (co) v._coord = co.ore; }
     if ((a.opriri || []).filter(function (x) { return x !== 'nimic'; }).length) {
       var op = (a.opriri || []).filter(function (x) { return x !== 'nimic'; });
-      v.lista_opriri = lista(op.map(function (x) { return jos(optEt('opriri', x)); })); v.nr_opriri = op.length;
+      v.lista_opriri = lista(op.map(function (x) { return jos(optEt('opriri', x, a)); })); v.nr_opriri = op.length;
     }
     return v;
   }

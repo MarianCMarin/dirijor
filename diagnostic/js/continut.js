@@ -6186,11 +6186,262 @@
     });
   };
 
+  /* ---- texte pe domeniu (doar text: fara coeficienti, fara valori «v»). Verificate cu teste/domenii.test.js ---- */
+  (function () {
+    var magazin = {};
+    ['ajutor', 'intrebare_volum', 'azi', 'dupa', 'face_ai', 'ramane_om', 'resurse', 'instrumente', 'dependente', 'riscuri', 'control', 'primul_pas', 'exemplu'].forEach(function (k) { magazin[k] = continut.procese.a_comenzi[k]; });
+    function pune(sectoare, id, texte) {
+      sectoare.forEach(function (s) {
+        var sec = continut.sectoare[s];
+        sec.suprascrieri = sec.suprascrieri || {};
+        var o = sec.suprascrieri[id] = sec.suprascrieri[id] || {};
+        Object.keys(texte).forEach(function (k) { o[k] = texte[k]; });
+      });
+    }
+    function baza(id, texte) { Object.keys(texte).forEach(function (k) { continut.procese[id][k] = texte[k]; }); }
+
+    // Comenzile: baza e neutra (nu presupune magazin sau depozit); magazinul online pastreaza textele lui.
+    baza('a_comenzi', {
+      ajutor: 'Preluarea comenzilor, trimiterea lor mai departe și confirmările. Ce spui clientului despre starea comenzii e la «Starea comenzii sau a lucrării».',
+      azi: 'Comenzile vin pe email, pe mesaj sau prin telefon și se copiază de mână dintr-un loc în altul. Greșelile apar, de obicei, la copiat.',
+      dupa: 'Comenzile ajung într-o singură listă și pleacă mai departe în formatul cerut, după regulile tale. Departamentul îți arată comenzile neconfirmate sau cu date lipsă.',
+      face_ai: ['strânge comenzile din sursele tale într-o singură listă', 'le trimite mai departe în formatul cerut', 'urmărește confirmările', 'semnalează comenzile blocate sau cu date lipsă'],
+      ramane_om: ['comenzile neobișnuite sau foarte mari', 'aprobarea comenzilor care presupun o plată'],
+      resurse: 'Cineva care cunoaște fluxul comenzii și o zi pentru a stabili de unde vin comenzile și unde pleacă.',
+      instrumente: 'Căsuța de email, o foaie de calcul sau programul de gestiune și un asistent AI.',
+      dependente: 'Acces la evidența comenzilor și un format clar pentru datele trimise.',
+      primul_pas: 'Desenează pe o foaie drumul unei comenzi, de la primire până la confirmare. Marchează unde se copiază de mână.'
+    });
+    pune(['comert_online'], 'a_comenzi', magazin);
+    pune(['comert_fizic', 'horeca', 'productie', 'constructii', 'sanatate', 'salon'], 'a_comenzi', {
+      nume_automatizare: 'Pregătirea și trimiterea comenzilor către furnizori',
+      ajutor: 'Necesarul, comenzile trimise furnizorilor și confirmările lor.',
+      intrebare_volum: 'Câte comenzi dai furnizorilor într-o săptămână obișnuită?',
+      azi: 'Necesarul se notează din mers, iar comenzile se dau pe telefon, pe mesaj sau pe email. Se comandă uneori prea târziu sau de două ori.',
+      dupa: 'Departamentul pregătește comanda din lista de necesar și din pragurile stabilite de tine. După ce o aprobi, o trimite furnizorului și urmărește confirmarea.',
+      face_ai: ['pregătește comanda către furnizor din lista de necesar', 'o trimite furnizorului după ce o aprobi', 'urmărește confirmarea și termenul de livrare', 'semnalează comenzile neconfirmate sau cu diferențe'],
+      ramane_om: ['alegerea furnizorului și negocierea prețului', 'aprobarea comenzii și recepția mărfii'],
+      resurse: 'Cineva care face comenzile azi și o zi pentru a strânge furnizorii, produsele și pragurile într-un singur loc.',
+      instrumente: 'O foaie de calcul sau programul de gestiune, email sau WhatsApp pentru furnizori, un asistent AI.',
+      dependente: 'Lista de furnizori și produse, pragurile de comandă și un necesar notat la zi.',
+      riscuri: 'O cantitate greșită sau o comandă trimisă de două ori. Se acoperă prin aprobarea ta înainte de trimitere și printr-o singură listă de comenzi.',
+      control: 'Tu stabilești pragurile și aprobi fiecare comandă până decizi altfel.',
+      primul_pas: 'Scrie într-o foaie furnizorii, ce comanzi de la fiecare și în ce zi.',
+      exemplu: null
+    });
+
+    baza('a_facturi_emise', {
+      azi: 'Datele se iau din mai multe locuri și se trec de mână în programul de facturare. Apoi factura se trimite pe email, iar în e-Factura se transmite în termenul legal.',
+      dupa: 'Departamentul pregătește factura din datele vânzării sau ale serviciului, cu seria corectă și datele clientului. Tu sau contabilul o aprobați, iar trimiterea către client și către SPV se face după regulile firmei.',
+      face_ai: ['pregătește factura din datele vânzării sau ale serviciului', 'verifică datele clientului (CUI, adresă, serie)', 'trimite factura clientului pe email, după aprobare', 'îți arată facturile care așteaptă a fi emise'],
+      resurse: 'Contabilul sau omul care emite facturile azi, plus o zi pentru a lega programul de facturare de evidența vânzărilor.',
+      instrumente: 'Programul de facturare pe care îl folosești (de exemplu SmartBill, Oblio, FGO sau Keez), evidența vânzărilor sau a serviciilor, un asistent AI.',
+      dependente: 'Un program de facturare cu e-Factura și datele vânzărilor într-un format clar.',
+      primul_pas: 'Verifică în programul de facturare dacă poți emite o factură din date deja salvate. Multe programe au funcția deja.'
+    });
+
+    baza('c_stadiu', { instrumente: 'Programul sau foaia de calcul în care ții starea, email sau WhatsApp.' });
+    pune(['comert_online'], 'c_stadiu', { instrumente: 'Programul de comenzi sau o foaie de calcul, curierul (AWB), email sau WhatsApp.' });
+    pune(['servicii', 'constructii'], 'c_stadiu', {
+      nume_automatizare: 'Informarea clienților despre stadiul lucrării',
+      face_ai: ['citește stadiul lucrării din evidența firmei', 'răspunde la întrebarea clientului din datele reale', 'pregătește mesajul către client când apare o întârziere', 'îți arată lucrările blocate']
+    });
+
+    pune(['educatie'], 'v_cereri', { face_ai: ['adună cererile de pe toate canalele într-o listă', 'notează ce curs îl interesează și pentru cine', 'pregătește primul răspuns și întrebările de clarificare', 'marchează cererile care par urgente'] });
+    pune(['imobiliare'], 'v_cereri', { face_ai: ['adună cererile de pe toate canalele într-o listă', 'notează ce proprietate caută, în ce zonă și cu ce buget', 'pregătește primul răspuns și întrebările de clarificare', 'marchează cererile care par urgente'] });
+    pune(['agentii', 'cabinete', 'salon', 'altele'], 'v_cereri', { face_ai: ['adună cererile de pe toate canalele într-o listă', 'notează ce serviciu vrea omul și până când', 'pregătește primul răspuns și întrebările de clarificare', 'marchează cererile care par urgente'] });
+
+    pune(['horeca'], 'c_programari', {
+      nume_automatizare: 'Rezervări, confirmări și reamintiri',
+      face_ai: ['oferă orele libere din evidența rezervărilor', 'trimite confirmarea imediat', 'trimite reamintirea înainte de ora rezervată', 'mută rezervarea când clientul cere și te anunță']
+    });
+    pune(['imobiliare'], 'c_programari', {
+      nume_automatizare: 'Vizionări, confirmări și reamintiri',
+      face_ai: ['oferă intervalele libere pentru vizionare', 'trimite confirmarea imediat', 'trimite reamintirea înainte de vizionare', 'mută vizionarea când clientul cere și te anunță']
+    });
+    pune(['educatie'], 'c_programari', {
+      nume_automatizare: 'Orar, confirmări și reamintiri',
+      face_ai: ['trimite orarul și confirmările fiecărei grupe', 'trimite reamintirile înainte de lecție', 'primește cererile de mutare și te anunță', 'anunță grupa de schimbările aprobate de tine']
+    });
+
+    pune(['imobiliare'], 'v_oferte', {
+      nume_automatizare: 'Pregătirea propunerilor de proprietăți',
+      azi: 'Proprietățile potrivite se caută de mână în liste și portaluri, iar mesajul către client se scrie de fiecare dată de la zero.',
+      dupa: 'Din cererea clientului și din portofoliul tău, departamentul pregătește lista de proprietăți potrivite și mesajul de însoțire. Tu alegi ce pleacă.',
+      face_ai: ['alege din portofoliul tău proprietățile potrivite cu cererea', 'pregătește propunerea pentru client', 'scrie descrierea fiecărei proprietăți pe înțelesul clientului', 'îți arată ce date lipsesc'],
+      ramane_om: ['alegerea finală a proprietăților', 'prețul, negocierea și orice promisiune'],
+      resurse: 'Portofoliul de proprietăți într-un singur tabel și cam o zi pentru a-l pune la punct.',
+      instrumente: 'Tabelul cu proprietăți, email sau WhatsApp, un asistent AI.',
+      dependente: 'Portofoliu la zi și cererea clientului notată clar.',
+      riscuri: 'O proprietate deja vândută sau un preț vechi în propunere. Se acoperă prin portofoliul ținut la zi și prin verificarea ta.',
+      control: 'Nicio propunere nu pleacă fără aprobarea ta.',
+      primul_pas: 'Treci proprietățile active într-un tabel, cu zonă, preț, suprafață și stare.'
+    });
+    pune(['imobiliare'], 'v_reveniri', {
+      nume_automatizare: 'Reluarea propunerilor trimise',
+      face_ai: ['ține lista propunerilor trimise și a datei fiecăreia', 'pregătește mesajul de reluare în vocea ta', 'oprește reluările când omul a răspuns', 'îți arată dimineața ce propuneri așteaptă un semn']
+    });
+
+    pune(['imobiliare'], 'a_documente', {
+      nume_automatizare: 'Clasarea actelor din dosarul proprietății',
+      ajutor: 'Actele proprietății și ale părților, strânse pe fiecare dosar.',
+      azi: 'Actele vin pe email, pe mesaj sau pe hârtie și se caută de fiecare dată prin foldere. Ce lipsește se vede târziu.',
+      dupa: 'Departamentul clasează actele pe proprietate și îți arată ce lipsește din fiecare dosar. Verificarea juridică rămâne la specialist.',
+      face_ai: ['clasează actele pe proprietate și client', 'semnalează ce lipsește din dosar', 'urmărește termenele de valabilitate ale actelor', 'pregătește mesajul prin care ceri actele lipsă'],
+      ramane_om: ['verificarea juridică a actelor', 'trimiterea dosarului către notar sau bancă'],
+      resurse: 'Lista actelor cerute pentru fiecare tip de tranzacție.',
+      instrumente: 'Un folder partajat, o listă de verificare, un asistent AI care citește documentele.',
+      dependente: 'Un singur loc unde ajung actele.',
+      riscuri: 'Un act pus în dosarul greșit sau expirat. Se acoperă prin verificarea ta. Datele personale se păstrează în regim GDPR.',
+      control: 'Tu validezi dosarul înainte să plece.',
+      primul_pas: 'Scrie lista actelor cerute pentru o vânzare și pentru o închiriere.',
+      exemplu: null
+    });
+
+    pune(['sanatate'], 'a_contracte', { face_ai: ['completează șablonul cu datele partenerului', 'trimite contractul spre semnare, după aprobare', 'urmărește semnarea', 'ține registrul de contracte și termenele de reînnoire'],
+      dupa: 'Departamentul completează șablonul aprobat cu datele partenerului, urmărește semnarea și pune termenele de reînnoire în calendar. Clauzele noi merg la avocat.',
+      azi: 'Contractele și actele adiționale se pregătesc de mână, iar termenele de reînnoire se țin minte sau stau într-un calendar.',
+      dependente: 'Un șablon aprobat și datele partenerului completate.',
+      primul_pas: 'Treci într-o foaie contractele active, cu asigurătorul sau furnizorul și data la care expiră.' });
+
+    pune(['horeca'], 'a_teren', {
+      nume_automatizare: 'Programul personalului și pontajul',
+      azi: 'Turele se aranjează pe mesaje, iar pontajul se ține pe hârtie și se trece apoi în calculator.',
+      dupa: 'Turele și pontajul stau într-un singur loc. Departamentul adună orele și semnalează ce lipsește, iar tu aprobi.',
+      face_ai: ['adună turele și pontajul într-un singur tabel', 'semnalează turele neacoperite și pontajele lipsă', 'trimite echipei programul aprobat de tine', 'totalizează orele pentru fiecare om'],
+      ramane_om: ['cine lucrează în fiecare tură', 'aprobarea pontajului pentru salarii'],
+      resurse: 'Șeful de tură și o jumătate de zi pentru a stabili modelul de program.',
+      instrumente: 'Un formular pe telefon, o foaie de calcul, un asistent AI.',
+      dependente: 'Echipa e de acord să ponteze pe telefon.',
+      riscuri: 'Ore trecute greșit. Se acoperă prin verificarea ta înainte de salarii. Datele angajaților se păstrează în regim GDPR.',
+      primul_pas: 'Ține o săptămână programul și pontajul într-un singur tabel.'
+    });
+    pune(['productie'], 'a_teren', {
+      nume_automatizare: 'Fișele de producție și pontajul',
+      face_ai: ['pregătește fișa de producție cu câmpurile cerute', 'verifică dacă fișa e completă', 'o clasează pe comandă și dată', 'adună pontajele într-un tabel']
+    });
+
+    pune(['horeca'], 'q_verificare', {
+      nume_automatizare: 'Urmărirea fișelor HACCP și de igienă',
+      azi: 'Fișele de temperaturi, igienă și recepție se completează pe hârtie, iar golurile se văd abia la control.',
+      dupa: 'Fișele se completează pe telefon, iar departamentul semnalează ce lipsește sau iese din limitele scrise de tine.',
+      face_ai: ['amintește echipei ce fișe HACCP are de completat', 'semnalează fișele lipsă și valorile ieșite din limite', 'clasează fișele pe zi', 'pregătește dosarul pentru control'],
+      ramane_om: ['verificarea fizică și măsurătorile', 'deciziile HACCP și măsurile luate'],
+      resurse: 'Responsabilul de igienă și o jumătate de zi pentru a trece fișele și limitele.',
+      instrumente: 'Un formular pe telefon, o foaie de calcul, un asistent AI.',
+      dependente: 'Echipa completează fișele pe telefon, iar limitele sunt scrise.',
+      riscuri: 'O valoare trecută greșit sau din memorie. Se acoperă prin verificarea responsabilului. Departamentul nu măsoară nimic singur.',
+      control: 'Tu primești lista a ce lipsește și decizi măsura.',
+      primul_pas: 'Fă lista fișelor care se completează azi și cine răspunde de fiecare.',
+      exemplu: null
+    });
+    pune(['productie'], 'q_verificare', {
+      nume_automatizare: 'Urmărirea fișelor de calitate și a neconformităților',
+      azi: 'Verificările se notează pe hârtie, iar neconformitățile se urmăresc din memorie.',
+      dupa: 'Fișele de control ajung într-un singur loc. Departamentul semnalează ce lipsește și ține registrul neconformităților.',
+      face_ai: ['verifică dacă fișele de control sunt complete', 'semnalează valorile ieșite din limitele scrise de tine', 'ține registrul neconformităților și termenele', 'pregătește raportul de calitate'],
+      ramane_om: ['controlul fizic al produsului', 'hotărârea ce se face cu o neconformitate'],
+      resurse: 'Responsabilul de calitate și o jumătate de zi pentru a scrie limitele și câmpurile fișei.',
+      instrumente: 'Un formular pe telefon sau tabletă, o foaie de calcul, un asistent AI.',
+      dependente: 'Fișele completate și limitele de acceptare scrise.',
+      riscuri: 'O valoare trecută greșit. Se acoperă prin controlul fizic făcut de om, pe care departamentul nu îl înlocuiește.',
+      control: 'Tu primești lista neconformităților și decizi ce se întâmplă.',
+      primul_pas: 'Alege cele mai dese cinci neconformități și scrie cum le recunoști.',
+      exemplu: null
+    });
+    pune(['educatie', 'sanatate', 'cabinete'], 'q_verificare', {
+      face_ai: ['aplică regulile tale fiecărui document și mesaj', 'caută contradicții între documente, facturi și mesaje', 'verifică dacă fiecare cifră are sursă', 'oprește materialul și spune motivul'],
+      azi: 'Cineva citește un document, o factură sau un mesaj înainte de trimitere, de obicei tu, când ai timp. Greșelile se văd uneori abia după ce au plecat.'
+    });
+
+    pune(['comert_fizic'], 'm_anunturi', { face_ai: ['scrie descrierea din datele produsului', 'o adaptează pentru fiecare platformă', 'actualizează prețurile după lista ta', 'semnalează câmpurile lipsă'],
+      ajutor: 'Anunțurile și descrierile de produs. Postările de pe rețele sunt la «Postările».' });
+    pune(['comert_online'], 'm_anunturi', { face_ai: ['scrie descrierea din datele produsului', 'o adaptează pentru fiecare platformă', 'actualizează prețurile după lista ta', 'semnalează câmpurile lipsă'] });
+    baza('m_anunturi', { ajutor: 'Anunțurile și descrierile de produs sau de ofertă. Postările de pe rețele sunt la «Postările».',
+      face_ai: ['scrie descrierea din datele pe care i le dai', 'o adaptează pentru fiecare platformă', 'actualizează prețurile după lista ta', 'semnalează câmpurile lipsă'],
+      instrumente: 'Un tabel cu produsele sau serviciile, platformele de publicare, un asistent AI.',
+      dependente: 'Date corecte și complete despre ce anunți.',
+      primul_pas: 'Alege un produs sau un serviciu și scrie într-un tabel toate datele reale care apar în anunț.' });
+    pune(['imobiliare'], 'm_anunturi', { instrumente: 'Tabelul cu proprietăți, portalurile de publicare, un asistent AI.', dependente: 'Date corecte și complete despre proprietăți.', primul_pas: 'Alege o proprietate și scrie într-un tabel toate datele reale care apar în anunț.' });
+    pune(['imobiliare'], 'm_anunturi', { nume_automatizare: 'Scrierea anunțurilor pentru portaluri', face_ai: ['scrie anunțul din datele proprietății', 'îl adaptează pentru fiecare portal', 'actualizează prețurile după lista ta', 'semnalează câmpurile lipsă'] });
+    pune(['horeca'], 'm_anunturi', {
+      nume: 'Anunțurile și descrierile de meniu',
+      nume_automatizare: 'Scrierea anunțurilor și a descrierilor de meniu',
+      ajutor: 'Descrierile din meniu și anunțurile despre oferte și evenimente. Postările de pe rețele sunt la «Postările».',
+      face_ai: ['scrie descrierea din datele preparatului sau ale ofertei', 'o adaptează pentru fiecare platformă', 'actualizează prețurile după lista ta', 'semnalează câmpurile lipsă'],
+      azi: 'Descrierile și anunțurile se scriu pe rând, cu prețuri copiate din alte locuri.',
+      dupa: 'Departamentul scrie textul din datele tale și îl adaptează pentru fiecare platformă. Tu verifici prețurile și alergenii înainte de publicare.',
+      ramane_om: ['verificarea ingredientelor și a alergenilor', 'prețul și poza de prezentare'],
+      resurse: 'Lista de preparate cu ingrediente și prețuri.',
+      instrumente: 'Un tabel cu preparatele, platformele de publicare, un asistent AI.',
+      dependente: 'Date corecte despre preparate, ingrediente și prețuri.',
+      riscuri: 'Un ingredient sau un alergen trecut greșit. Se acoperă prin lucru doar din datele tale și prin verificarea ta.',
+      primul_pas: 'Treci într-un tabel cinci preparate, cu ingrediente, alergeni și preț.'
+    });
+
+    /* incidente si opriri: aceleasi valori «v», alte cuvinte pe domeniu */
+    var V = continut.variante;
+    function et(cheie, s, texte) { var m = V.etichete[cheie]; m[s] = m[s] || {}; Object.keys(texte).forEach(function (k) { m[s][k] = texte[k]; }); }
+    et('incidente', 'horeca', { cerere_uitata: 'O rezervare sau un mesaj a rămas fără răspuns', oferta_gresita: 'O ofertă pentru un eveniment a plecat cu un preț greșit', termen_ratat: 'O rezervare s-a ratat sau s-a suprapus', material_gresit: 'Un meniu sau un anunț a ieșit cu o greșeală', comanda_gresita: 'O comandă către furnizor a fost transmisă greșit' });
+    et('incidente', 'comert_online', { cerere_uitata: 'Un mesaj de la un client a rămas fără răspuns', oferta_gresita: 'Un preț a apărut greșit pe site', termen_ratat: 'Un termen de livrare s-a ratat', material_gresit: 'O fișă de produs sau o reclamă a ieșit cu o greșeală' });
+    et('incidente', 'comert_fizic', { oferta_gresita: 'Un preț a fost afișat sau spus greșit', termen_ratat: 'Un termen de plată sau de livrare s-a ratat', comanda_gresita: 'O comandă către furnizor a fost transmisă greșit' });
+    et('incidente', 'constructii', { oferta_gresita: 'Un deviz a plecat cu un preț greșit', termen_ratat: 'Un termen de lucrare sau o vizită s-a ratat', material_gresit: 'Un document a ieșit cu o greșeală', comanda_gresita: 'O comandă de materiale a fost transmisă greșit' });
+    et('incidente', 'productie', { comanda_gresita: 'O comandă de materiale sau de producție a fost transmisă greșit' });
+    et('incidente', 'educatie', { cerere_uitata: 'O cerere de înscriere sau un mesaj a rămas fără răspuns', oferta_gresita: 'Un preț de curs a fost comunicat greșit', termen_ratat: 'O lecție sau o programare s-a ratat' });
+    et('incidente', 'imobiliare', { oferta_gresita: 'O proprietate a fost prezentată cu un preț greșit', termen_ratat: 'O vizionare sau un termen s-a ratat' });
+    et('incidente', 'sanatate', { comanda_gresita: 'O comandă de consumabile a fost transmisă greșit' });
+    V.ascunde.incidente.educatie = ['comanda_gresita'];
+    V.ascunde.incidente.imobiliare = ['comanda_gresita'];
+
+    et('opriri', 'servicii', { productie: 'Lucrările pentru clienți se blochează' });
+    et('opriri', 'comert_online', { productie: 'Livrarea comenzilor se blochează', verificari: 'Comenzi și materiale pleacă neverificate' });
+    et('opriri', 'comert_fizic', { productie: 'Aprovizionarea sau vânzarea se blochează', verificari: 'Marfa și documentele trec neverificate' });
+    et('opriri', 'productie', { verificari: 'Produsele pleacă neverificate' });
+    et('opriri', 'constructii', { oferte: 'Devizele nu mai pleacă', productie: 'Lucrările pe șantier se blochează', verificari: 'Lucrări și documente se predau neverificate' });
+    et('opriri', 'horeca', { oferte: 'Ofertele pentru evenimente nu mai pleacă', raspunsuri: 'Clienții și rezervările rămân fără răspuns', productie: 'Bucătăria sau servirea se blochează', verificari: 'Verificările de calitate și igienă nu se mai fac' });
+    et('opriri', 'educatie', { raspunsuri: 'Părinții și cursanții rămân fără răspuns', productie: 'Cursurile se blochează', verificari: 'Materialele ajung la cursanți neverificate' });
+    et('opriri', 'sanatate', { verificari: 'Documentele pleacă neverificate' });
+    et('opriri', 'imobiliare', { oferte: 'Propunerile de proprietăți nu mai pleacă', productie: 'Vizionările și tranzacțiile se blochează', verificari: 'Anunțuri și acte pleacă neverificate' });
+    et('opriri', 'agentii', { productie: 'Livrarea către clienți se blochează', verificari: 'Materiale pleacă la clienți neverificate' });
+    et('opriri', 'salon', { verificari: 'Nimeni nu mai verifică ce iese din salon' });
+
+    // numele scurt folosit in raport, unde difera de cel general
+    V.nume = { opriri: {
+      horeca: { productie: 'Bucătăria sau servirea', raspunsuri: 'Răspunsurile către clienți și rezervările' },
+      constructii: { productie: 'Lucrările pe șantier', oferte: 'Devizele și ofertele' },
+      servicii: { productie: 'Lucrările pentru clienți' },
+      comert_online: { productie: 'Livrarea comenzilor' },
+      comert_fizic: { productie: 'Aprovizionarea sau vânzarea' },
+      educatie: { productie: 'Cursurile', raspunsuri: 'Răspunsurile către părinți și cursanți' },
+      sanatate: { raspunsuri: 'Răspunsurile către pacienți' },
+      imobiliare: { productie: 'Vizionările și tranzacțiile', oferte: 'Propunerile de proprietăți' },
+      agentii: { productie: 'Livrarea către clienți' }
+    } };
+
+    var inc = {
+      horeca: { cerere_uitata: 'O rezervare sau un mesaj a rămas fără răspuns. Unde s-a dus clientul?', oferta_gresita: 'O ofertă pentru un eveniment a plecat cu un preț greșit. Cine a suportat diferența?', termen_ratat: 'O rezervare s-a ratat sau s-a suprapus. Cine a aflat primul, tu sau clientul?', material_gresit: 'Un meniu sau un anunț a ieșit cu o greșeală. Cine a observat-o?', comanda_gresita: 'O comandă către furnizor a fost transmisă greșit. Cât a durat reparația?' },
+      comert_online: { oferta_gresita: 'Un preț a apărut greșit pe site. Cine a suportat diferența?', termen_ratat: 'Un termen de livrare s-a ratat. Cine a aflat primul, tu sau clientul?' },
+      comert_fizic: { oferta_gresita: 'Un preț a fost afișat sau spus greșit. Cine a suportat diferența?', termen_ratat: 'Un termen de plată sau de livrare s-a ratat. Cine a observat primul?', comanda_gresita: 'O comandă către furnizor a fost transmisă greșit. Cât a durat reparația?' },
+      constructii: { oferta_gresita: 'Un deviz a plecat cu un preț greșit. Cine a suportat diferența?', comanda_gresita: 'O comandă de materiale a fost transmisă greșit. Cât a durat reparația?' },
+      educatie: { cerere_uitata: 'O cerere de înscriere a rămas fără răspuns. Unde s-a dus omul?', oferta_gresita: 'Un preț de curs a fost comunicat greșit. Cine a suportat diferența?', termen_ratat: 'O lecție sau o programare s-a ratat. Cine a aflat primul?' },
+      imobiliare: { oferta_gresita: 'O proprietate a fost prezentată cu un preț greșit. Cine a lămurit situația?', termen_ratat: 'O vizionare sau un termen s-a ratat. Cine a aflat primul, tu sau clientul?' },
+      sanatate: { cerere_uitata: 'Un pacient a rămas fără răspuns. Unde s-a dus?', oferta_gresita: 'Un preț sau o programare a fost comunicat greșit. Cine a reparat?', termen_ratat: 'O programare s-a ratat sau s-a suprapus. Cine a aflat primul, tu sau pacientul?', comanda_gresita: 'O comandă de consumabile a fost transmisă greșit. Cât a durat reparația?' },
+      salon: { cerere_uitata: 'Un mesaj sau o programare a rămas fără răspuns. Unde s-a dus clientul?', oferta_gresita: 'Un preț a fost spus greșit unui client. Cine a suportat diferența?', termen_ratat: 'O programare s-a ratat sau s-a suprapus. Cine a aflat primul, tu sau clientul?', material_gresit: 'O lucrare a ieșit cu o greșeală. Cine a observat-o?' },
+      cabinete: { oferta_gresita: 'O ofertă de onorariu a plecat greșită. Cine a suportat diferența?', termen_ratat: 'Un termen legal s-a depășit. Cine a aflat primul, tu sau clientul?' }
+    };
+    V.poveste_incidente = inc;
+  })();
+
   // Procesul așa cum arată într-un domeniu: definiția de bază peste care se pun suprascrierile domeniului.
   continut.proces_in_sector = function (procesId, sectorId) {
     var baza = continut.procese[procesId];
     if (!baza) return null;
+    // activitate dintr-al doilea sau al treilea domeniu bifat: se foloseste varianta domeniului din care vine
     var sec = continut.sectoare[sectorId];
+    if (sectorId && !(sec && sec.procese.indexOf(procesId) >= 0)) {
+      var al = (continut.domenii_alese || []).filter(function (s) { return continut.sectoare[s] && continut.sectoare[s].procese.indexOf(procesId) >= 0; })[0];
+      if (al) sec = continut.sectoare[al];
+    }
     var sup = sec && sec.suprascrieri && sec.suprascrieri[procesId];
     var rez = {};
     Object.keys(baza).forEach(function (k) { rez[k] = baza[k]; });

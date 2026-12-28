@@ -474,3 +474,13 @@
   .hn-btn .btn{min-height:50px;font-size:16px;white-space:normal;text-align:center}
   .hn-dov{padding:18px}
 }
+
+/* Hero 28.12.2026: titlul, subtitlul si cele doua butoane de dinainte de 27.12 (reguli reluate din hero_s1s2.css) */
+.hx.hn h1 .hx-acc{color:var(--coral);text-decoration:none}
+.hn .hx-rute{grid-auto-rows:1fr}
+.hn .hx-rute a{display:flex;flex-direction:column;justify-content:center}
+@media (min-width:1101px){
+  .hn .hx-rute a{padding:12px 54px 12px 18px}
+  .hn .hx-rute b{font-size:16px;line-height:22px;white-space:nowrap}
+  .hn .hx-sag{right:12px}
+}

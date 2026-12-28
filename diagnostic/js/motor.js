@@ -67,7 +67,7 @@
   /* ------------------------------------------------------------------ curatare / validare */
   var CHEI_R = ['sector', 'marime', 'procese', 'det', 'coord', 'opriri', 'incidente', 'raspuns_cereri', 'pierdute10',
     'val_client', 'directie', 'idei', 'frane', 'extern', 'extern_suma', 'info_loc', 'proceduri', 'ai', 'scop',
-    'cost_om', 'cost_eu', 'nemasurate', 'cost_eu_nimeni', 'nemasurate_motiv', 'alta_activitate'];
+    'cost_om', 'cost_eu', 'nemasurate', 'cost_eu_nimeni', 'nemasurate_motiv', 'alta_activitate', 'domenii_extra'];
 
   function listaMulti(v, lista, max, camp, ciud) {
     var out = [];
@@ -148,6 +148,10 @@
     }
     var c = {};
     c.sector = scalar(o.sector, L.sectoare, 'sector', ciud);
+    // domeniile 2-3 aleg doar textele; nu intra in calcul, iar valorile necunoscute se ignora
+    c.domenii_extra = (Array.isArray(o.domenii_extra) ? o.domenii_extra : []).filter(function (x, i, l) {
+      return L.sectoare.indexOf(x) >= 0 && x !== c.sector && l.indexOf(x) === i;
+    }).slice(0, 2);
     c.marime = scalar(o.marime, L.marimi, 'marime', ciud);
     c.procese = listaMulti(o.procese, L.procese_selectabile, LIM.procese_max, 'procese', ciud);
     // munci bifate, dar nemasurate: nu intra in ore si totaluri, apar doar ca bifate
@@ -1622,7 +1626,7 @@
   var CODURI = {
     sector: 's', marime: 'm', procese: 'p', det: 'd', coord: 'c', opriri: 'o', incidente: 'i', raspuns_cereri: 'rc',
     pierdute10: 'pd', val_client: 'vc', directie: 'di', idei: 'id', frane: 'fr', extern: 'ex', extern_suma: 'es',
-    info_loc: 'il', proceduri: 'pr', ai: 'ai', scop: 'sc', cost_om: 'co', cost_eu: 'ce', nemasurate: 'nm', cost_eu_nimeni: 'cn', nemasurate_motiv: 'nx', alta_activitate: 'aa'
+    info_loc: 'il', proceduri: 'pr', ai: 'ai', scop: 'sc', cost_om: 'co', cost_eu: 'ce', nemasurate: 'nm', cost_eu_nimeni: 'cn', nemasurate_motiv: 'nx', alta_activitate: 'aa', domenii_extra: 'd2'
   };
   var INVERS = {};
   Object.keys(CODURI).forEach(function (k) { INVERS[CODURI[k]] = k; });
@@ -1661,6 +1665,7 @@
       o.nx = nx;
     }
     if (c.alta_activitate) { o.aa = true; }
+    if (c.domenii_extra.length) { o.d2 = c.domenii_extra; }
     if (c.coord) { o.c = c.coord.ore; }
     if (c.extern_suma) { o.es = intervalCompact(c.extern_suma); }
     if (c.procese.length) {

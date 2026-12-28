@@ -325,6 +325,7 @@
     M.intrare = rez.intrare || {};
     M.sector = M.intrare.sector || r.sector || null;
     sectorCurent = M.sector;
+    K.domenii_alese = [M.sector].concat(Array.isArray(r.domenii_extra) ? r.domenii_extra : []);
     M.solo = !!M.intrare.solo;
     M.procese = rez.procese || [];
     M.byId = {};
@@ -1921,7 +1922,8 @@
     out += '<div class="rg-layout"><nav class="rg-toc" aria-label="Cuprins"><p class="rg-toc-t">Cuprins</p><ol>' + SECTIUNI.map(function (s, i) { return '<li><a href="#' + s[0] + '"><span>' + (i + 1) + '</span>' + esc(s[1]) + '</a></li>'; }).join('') + '</ol></nav>';
     out += '<main class="rg-main">' + sRezumat(M) + sInvitatie(M) + sEconomie(M) + sFise(M) + sPlan(M) + sCosturi(M) + sDepartamente(M) + sRiscuri(M) + sHarta(M) + sIdei(M) + sMetoda(M) + '</main></div>';
     out += '<footer class="rg-foot"><p>Raportul e calculat din răspunsurile tale, cu reguli fixe, fără model AI.</p><p class="rg-mic">Dirijor · dirijorai.com</p></footer>';
-    return capCit(out + '</div>');
+    out = capCit(out + '</div>');
+    return M.sector === 'sanatate' ? K.pacientiHtml(out) : out;
   }
 
   /* ------------------------------------------------------------------ interactiuni */

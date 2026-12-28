@@ -5633,6 +5633,8 @@
         "prima": "Prima automatizare recomandată",
         "prima_alta": "O săptămână de măsurat activitatea, ca să alegem ce merită automatizat",
         "preia": "Ce ar prelua Dirijor: un departament AI {unu} și {doi}, iar tu aprobi.",
+        "preia_dupa": "Ce ar prelua Dirijor: un departament AI {unu} și {doi}.",
+        "preia_final": "Ce ar prelua Dirijor: un departament AI {unu} și {doi}, iar ultimul cuvânt e al tău.",
         "preia_alta": "Ce ar prelua Dirijor: pașii care se repetă din activitatea ta, iar tu aprobi.",
         "poveste": {
           "domenii": { "servicii": "servicii", "comert_online": "comerț online", "comert_fizic": "comerț cu magazin", "productie": "producție", "constructii": "construcții", "horeca": "HoReCa", "educatie": "educație", "sanatate": "sănătate", "imobiliare": "imobiliare", "agentii": "activități de agenție", "cabinete": "servicii de cabinet", "salon": "înfrumusețare", "altele": "un alt domeniu" },
@@ -6432,6 +6434,32 @@
     V.poveste_incidente = inc;
   })();
 
+  /* ---- la sanatate, oamenii serviti sunt pacienti. Declinarea e identica (client/pacient, clienți/pacienți), deci se schimba doar radacina.
+     Raman «client» locurile despre clientii Dirijor sau despre sursele citate. Verificat cu teste/scapari.test.js ---- */
+  var RAMAN = /(client(?:ul|ului)? plătitor|clienți(?:i|lor)? plătitori|rezultate ale unor clienți|măsurată pe clienți|suportul(?:ui)? pentru clienți)/i;
+  function pacienti(s) {
+    return String(s).split(RAMAN).map(function (t, i) {
+      return i % 2 ? t : t.replace(/(^|[^A-Za-z0-9_\-])([Cc])lien(?=[tț])/g, function (m, inainte, c) { return inainte + (c === 'C' ? 'P' : 'p') + 'acien'; });
+    }).join('');
+  }
+  // doar textul vizibil: etichetele HTML raman, cu exceptia atributelor citite de om
+  continut.pacientiHtml = function (html) {
+    return String(html).split(/(<[^>]*>)/).map(function (t, i) {
+      return i % 2 ? t.replace(/(aria-label|title|alt|data-label)="([^"]*)"/g, function (m, n, v) { return n + '="' + pacienti(v) + '"'; }) : pacienti(t);
+    }).join('');
+  };
+  // copie cu toate textele schimbate; identificatorii (v, id, cheie) raman
+  function pacientiTot(x) {
+    if (typeof x === 'string') return /^[a-z0-9_]+$/.test(x) ? x : pacienti(x);
+    if (Array.isArray(x)) return x.map(pacientiTot);
+    if (!x || typeof x !== 'object') return x;
+    var o = {};
+    Object.keys(x).forEach(function (k) { o[k] = k === 'v' || k === 'id' || k === 'cheie' ? x[k] : pacientiTot(x[k]); });
+    return o;
+  }
+  continut.pacienti = pacienti;
+  continut.pacientiTot = pacientiTot;
+
   // Procesul așa cum arată într-un domeniu: definiția de bază peste care se pun suprascrierile domeniului.
   continut.proces_in_sector = function (procesId, sectorId) {
     var baza = continut.procese[procesId];
@@ -6446,7 +6474,7 @@
     var rez = {};
     Object.keys(baza).forEach(function (k) { rez[k] = baza[k]; });
     if (sup) Object.keys(sup).forEach(function (k) { rez[k] = sup[k]; });
-    return rez;
+    return sec && sec === continut.sectoare.sanatate ? pacientiTot(rez) : rez;
   };
 
   root.DG = root.DG || {};

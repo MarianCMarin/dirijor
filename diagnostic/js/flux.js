@@ -128,6 +128,8 @@
     var solo = a.marime === '1';
     r.sector = a.sector || null;
     r.marime = a.marime || null;
+    var extra = domenii(a).filter(function (s) { return s !== r.sector; }).slice(0, 2);
+    if (extra.length) r.domenii_extra = extra;
     var ids = cuCifre(a);
     r.procese = ids.slice();
     r.det = {};
@@ -298,6 +300,11 @@
     var luna = Math.round(H * tarif / 10) * 10;
     return { luna: luna, an: luna * 12 };
   }
+  // Daca pasii spun deja ca omul aproba, fraza nu mai repeta «iar tu aprobi».
+  function formaPreia(S, P) {
+    var t = P.face_ai[0] + ' ' + P.face_ai[1];
+    return !/aprob/i.test(t) ? S.preia : (/aprobat/i.test(t) ? S.preia_final : S.preia_dupa);
+  }
   // opt_: { tarif, acum (Date), prima (id-ul primei automatizari din motor) }
   function poveste(a, opt_) {
     var o = opt_ || {}, S = C.ui.scurt, T = S.poveste, u = C.umple;
@@ -344,8 +351,9 @@
     var id = o.prima || (act.filter(function (x) { return x.id !== 'alta'; }).sort(function (x, y) { return y.ore - x.ore; })[0] || {}).id;
     var P = id ? procesIn(id, sectorPt(a, id)) : null;
     scene.push({ id: 'prima', titlu: T.prima_titlu, eticheta: S.prima, nume: P ? P.nume_automatizare : S.prima_alta,
-      randuri: [P ? u(S.preia, { unu: P.face_ai[0], doi: P.face_ai[1] }) : S.preia_alta] });
+      randuri: [P ? u(formaPreia(S, P), { unu: P.face_ai[0], doi: P.face_ai[1] }) : S.preia_alta] });
     scene.push({ id: 'trecere', titlu: T.trecere_titlu, randuri: [T.trecere_text], nota: T.estimare });
+    if (domenii(a)[0] === 'sanatate') scene = C.pacientiTot(scene);
     return { H: H, plus: plus, putin: putin, tarif: tarif, scene: scene };
   }
   function numaraIntrebari(lista) {
@@ -525,6 +533,8 @@
   /* ---- raspunsuri complete pe baza unui obiect r al motorului (pentru teste si modelul de durata) */
   function dinR(r) {
     var a = { sector: r.sector, marime: r.marime, procese: (r.procese || []).slice(), det: {} };
+    if (r.domenii_extra && r.domenii_extra.length) a.sectoare = [r.sector].concat(r.domenii_extra);
+    alegeDomenii(a);
     (r.procese || []).forEach(function (id) {
       var d = r.det && r.det[id] || {};
       var p = procesIn(id, r.sector);

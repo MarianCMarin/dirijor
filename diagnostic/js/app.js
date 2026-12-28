@@ -1041,5 +1041,16 @@
     stare: function () { return { ecran: st.ecran, a: JSON.parse(JSON.stringify(a)), r: F.catreR(a), deblocat: st.deblocat }; },
     seteaza: function (nou) { a = nou; }
   };
+  // la sanatate, textele de pe ecran spun «pacienți» (ecranul de domenii ramane cum e)
+  function pacientiPeEcran() {
+    if (!a || a.sector !== 'sanatate' || st.ecran === 'sector') return;
+    var K = window.DG.continut, w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n;
+    while ((n = w.nextNode())) {
+      if (/^(SCRIPT|STYLE|TEXTAREA)$/.test(n.parentNode.nodeName)) continue;
+      var t = K.pacienti(n.nodeValue);
+      if (t !== n.nodeValue) n.nodeValue = t;
+    }
+  }
+  new MutationObserver(pacientiPeEcran).observe(document.body, { childList: true, subtree: true, characterData: true });
   init();
 })();

@@ -326,6 +326,7 @@
   }
   function alege(e, v) {
     a[e.cheie] = v;
+    if (e.cheie === 'sector' && !a._p2) F.alegeDomeniu(a, v);
     if (!a._p2) F.aplicaScurt(a);
     if (e.cheie === 'sector') { a.procese = a.procese ? a.procese.filter(function (x) { return x === 'niciunul' || procesValid(x); }) : a.procese; }
     if (e.cheie === 'marime' && v === '1') delete a.coord;
@@ -344,10 +345,6 @@
   // partea 1: ce se schimba in restul raspunsurilor cand se bifeaza ceva
   function dupaMultiplu(cheie) {
     if (a._p2) return;
-    if (cheie === 'sectoare') {
-      if (a.sectoare && a.sectoare.length) a.sector = a.sectoare[0]; else delete a.sector;
-      if (a.activitati) a.activitati = a.activitati.filter(function (x) { return x === 'alta' || procesValid(x); });
-    }
     if (a.activitati && a.ore_act) Object.keys(a.ore_act).forEach(function (k) { if (a.activitati.indexOf(k) < 0) delete a.ore_act[k]; });
     F.aplicaScurt(a);
   }

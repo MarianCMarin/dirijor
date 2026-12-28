@@ -242,9 +242,9 @@
 
   /* ---- partea 1: sase intrebari, apoi povestea si formularul; partea 2 (optionala): restul intrebarilor */
   var ORE_SCURT = { '1': 1.5, '2-5': 3.5, '5-10': 7.5, '10-20': 15, '20+': 20 }; // mijlocul intervalului, ore pe saptamana; «peste 20» = cel putin 20
-  var MAX_DOMENII = 3, MAX_ACTIVITATI = 4;
+  var MAX_ACTIVITATI = 4;
   function ecraneScurt() {
-    return [{ id: 'start', tip: 'start' }, { id: 'sector', tip: 'domenii', cheie: 'sectoare' }, { id: 'marime', tip: 'q', cheie: 'marime' },
+    return [{ id: 'start', tip: 'start' }, { id: 'sector', tip: 'domenii', cheie: 'sector' }, { id: 'marime', tip: 'q', cheie: 'marime' },
       { id: 'activitati', tip: 'activitati', cheie: 'activitati' }, { id: 'greseli', tip: 'greseli', cheie: 'incidente' },
       { id: 'opriri', tip: 'opriri', cheie: 'opriri' }, { id: 'ore', tip: 'ore', cheie: 'ore_act' },
       { id: 'scurt', tip: 'scurt' }, { id: 'salvat', tip: 'salvat' }, { id: 'rezultat', tip: 'rezultat' }];
@@ -257,13 +257,40 @@
   // Progresul salvat de versiunea cu 5 intrebari (un domeniu, o activitate, un interval de ore) trece in forma noua.
   function migreaza(a) {
     if (!a) return a;
-    if (a.sector && !a.sectoare) a.sectoare = [a.sector];
     if (a.principala && !a.activitati) {
       a.activitati = [a.principala];
       if (a.ore_sapt) { a.ore_act = {}; a.ore_act[a.principala] = a.ore_sapt; }
       if (a._p2 && !a.opriri) a._opriri_p2 = true;
     }
     delete a.principala; delete a.ore_sapt;
+    return a;
+  }
+  // Un singur domeniu: activitatile care nu sunt in lista lui (si orele lor) se scot; fara niciuna, se aleg din nou.
+  function alegeDomeniu(a, v) {
+    a.sector = v;
+    delete a.sectoare;
+    if (!a.activitati) return a;
+    var lista = procesDisponibile(v).din_sector;
+    a.activitati = a.activitati.filter(function (x) { return x === 'alta' || lista.indexOf(x) >= 0; });
+    if (a.ore_act) Object.keys(a.ore_act).forEach(function (k) { if (a.activitati.indexOf(k) < 0) delete a.ore_act[k]; });
+    if (!a.activitati.length) { delete a.activitati; delete a.ore_act; delete a.procese; delete a.det; delete a.alta; }
+    return a;
+  }
+  // Progres salvat cu 2-3 domenii: ramane primul. Fara nicio activitate in el, omul reia de la activitati.
+  function unSingurDomeniu(a) {
+    var l = arr(a && a.sectoare);
+    if (!l.length) return a;
+    if (l.length === 1) { a.sector = l[0]; delete a.sectoare; return a; }
+    var ramase = procesDisponibile(l[0]).din_sector;
+    var scoase = [];
+    l.slice(1).forEach(function (s) { scoase = scoase.concat(procesDisponibile(s).din_sector.filter(function (x) { return ramase.indexOf(x) < 0; })); });
+    function ramane(x) { return scoase.indexOf(x) < 0; }
+    var aveaActivitati = !!a.activitati;
+    alegeDomeniu(a, l[0]);
+    if (a.procese) a.procese = a.procese.filter(ramane);
+    if (a.top) a.top = a.top.filter(ramane);
+    if (a.det) Object.keys(a.det).forEach(function (k) { if (!ramane(k)) delete a.det[k]; });
+    if (aveaActivitati && !a.activitati) { delete a._salvat; delete a._p2; delete a._opriri_p2; delete a.top; }
     return a;
   }
   // Raspunsurile scurte devin raspunsurile pe care le citeste motorul (activitatile alese, cu timpul lor la durata de reper).
@@ -442,7 +469,7 @@
     }
     if (e.tip === 'domenii') {
       var ds = descriere({ tip: 'q', cheie: 'sector' }, {});
-      return { tip: 'multiplu', cheie: 'sectoare', titlu: U.scurt.q_domenii, ajutor: U.scurt.aj_domenii, de_ce: ds.de_ce, optiuni: ds.optiuni, exclusiva: null, max: MAX_DOMENII };
+      return { tip: 'unic', cheie: 'sector', titlu: U.scurt.q_domenii, ajutor: U.scurt.aj_domenii, de_ce: ds.de_ce, optiuni: ds.optiuni };
     }
     if (e.tip === 'activitati') {
       var op = procesDisponibile(domenii(a)).din_sector.map(function (id) { return { v: id, eticheta: procesIn(id, sectorPt(a, id)).nume }; });
@@ -525,7 +552,7 @@
       var s = JSON.parse(root.localStorage.getItem(K.STORAGE_KEY) || 'null');
       if (!s || s.v !== 1 || !s.a || typeof s.a !== 'object') return null;
       if (Date.now() - s.la > K.VALABILITATE_ZILE * 86400000) { root.localStorage.removeItem(K.STORAGE_KEY); return null; }
-      return migreaza(s.a);
+      return unSingurDomeniu(migreaza(s.a));
     } catch (e) { return null; }
   }
   function sterge() { try { root.localStorage.removeItem(K.STORAGE_KEY); } catch (e) { /* localStorage blocat */ } }
@@ -601,7 +628,7 @@
   }
 
   var flux = {
-    ecraneScurt: ecraneScurt, ecraneDetalii: ecraneDetalii, aplicaScurt: aplicaScurt, migreaza: migreaza, poveste: poveste, povesteCost: povesteCost, insiruire: insiruire, domenii: domenii, sectorPt: sectorPt, ORE_SCURT: ORE_SCURT,
+    ecraneScurt: ecraneScurt, ecraneDetalii: ecraneDetalii, aplicaScurt: aplicaScurt, migreaza: migreaza, alegeDomeniu: alegeDomeniu, unSingurDomeniu: unSingurDomeniu, poveste: poveste, povesteCost: povesteCost, insiruire: insiruire, domenii: domenii, sectorPt: sectorPt, ORE_SCURT: ORE_SCURT,
     procesDisponibile: procesDisponibile, procesIn: procesIn, catreR: catreR, oreProces: oreProces,
     ecrane: ecrane, numaraIntrebari: numaraIntrebari, pozitie: pozitie, descriere: descriere, cuvintePeEcran: cuvinteEcran,
     TOTAL_ESTIMAT: 15, cuCifre: cuCifre, faraCifre: faraCifre, nealese: nealese, motivNemasurata: motivNemasurata, alta: alta, dateInsuficiente: dateInsuficiente, subestimate: subestimate, sectoareDisponibile: sectoareDisponibile, faraVolum: faraVolum,

@@ -5619,7 +5619,7 @@
       "scurt": {
         "progres": "{n} din {total}",
         "q_domenii": "În ce domeniu lucrează firma ta?",
-        "aj_domenii": "Alege cel mult 3. Începe cu cel principal.",
+        "aj_domenii": "Dacă ai mai multe, alege-o pe cea care îți ia cel mai mult timp.",
         "q_activitati": "Ce activități îți consumă cel mai mult timp?",
         "aj_activitati": "Alege cel mult 4.",
         "de_ce_activitate": "De la ele pornește prima automatizare recomandată.",

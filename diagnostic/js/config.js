@@ -20,8 +20,8 @@
     STORAGE_KEY: 'dg_v2_raspunsuri',
     // Durata afisata la start, calculata de unelte/durata.js (modelul de citire). Estimare, nu masurare pe oameni.
     // @durata-start
-    DURATA_MINUTE: 2,
-    DURATA_TEXT: '5 întrebări, 2 minute'
+    DURATA_MINUTE: 3,
+    DURATA_TEXT: '6 întrebări, cam 3 minute'
     // @durata-sfarsit
   };
   root.DG = root.DG || {};

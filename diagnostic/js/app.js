@@ -80,7 +80,8 @@
   function raspunsuriGata() { return esteVal(a.scop); }
 
   function raspuns(e) {
-    if (e.tip === 'q' || e.tip === 'principala' || e.tip === 'greseli' || e.tip === 'ore') {
+    if (e.tip === 'ore') return (a.activitati || []).length > 0 && a.activitati.every(function (id) { return !!(a.ore_act && a.ore_act[id]); });
+    if (e.tip === 'q' || e.tip === 'domenii' || e.tip === 'activitati' || e.tip === 'opriri' || e.tip === 'greseli') {
       var v = a[e.cheie];
       if (Array.isArray(v)) return v.length > 0;
       return esteVal(v);
@@ -100,6 +101,7 @@
     return true;
   }
   function primulNeraspuns() {
+    if (a._salvat && !a._p2) return 'salvat';
     var l = lista();
     for (var i = 1; i < l.length; i++) {
       var e = l[i];
@@ -139,8 +141,8 @@
       }
     }
   }
-  // numele etapelor in masurare: p1_* sunt cele 5 intrebari, p2_* intrebarile optionale
-  var ETAPE_P1 = { sector: 'p1_domeniu', marime: 'p1_echipa', principala: 'p1_activitate', greseli: 'p1_greseli', ore: 'p1_ore' };
+  // numele etapelor in masurare: p1_* sunt cele 6 intrebari, p2_* intrebarile optionale
+  var ETAPE_P1 = { sector: 'p1_domeniu', marime: 'p1_echipa', activitati: 'p1_activitate', greseli: 'p1_greseli', opriri: 'p1_opriri', ore: 'p1_ore' };
   function etapa(id) { return a._p2 ? 'p2_' + id : (ETAPE_P1[id] || id); }
   function urmator() {
     if (st.inapoiLaRezultat && st.ecran !== 'rezultat') { st.inapoiLaRezultat = false; mergi('rezultat'); return; }
@@ -172,8 +174,8 @@
     var progres = $('progres');
     if (intrebare && !a._p2) {
       progres.hidden = false;
-      $('progres-text').textContent = umple(U.scurt.progres, { n: i, total: 5 });
-      $('progres-bara').style.width = (20 * i) + '%';
+      $('progres-text').textContent = umple(U.scurt.progres, { n: i, total: 6 });
+      $('progres-bara').style.width = Math.round(100 * i / 6) + '%';
     } else if (intrebare) {
       progres.hidden = false;
       $('progres-text').textContent = umple(U.progres, { n: p.n, total: st.totalMax });
@@ -241,6 +243,7 @@
     else if (e.tip === 'proces') el = ecranProces(e, l, i);
     else if (e.tip === 'interludiu') el = ecranInterludiu(l, i);
     else if (e.tip === 'verificare') el = ecranVerificare(l, i);
+    else if (e.tip === 'ore') el = ecranOre(e, F.descriere(e, a), l, i);
     else if (e.tip === 'top') el = ecranTop(e, F.descriere(e, a), l, i);
     else if (e.tip === 'combo') el = ecranCombo(e, F.descriere(e, a), l, i);
     else {
@@ -323,7 +326,6 @@
   }
   function alege(e, v) {
     a[e.cheie] = v;
-    if (e.cheie === 'sector' && !a._p2 && a.principala && a.principala !== 'alta' && !procesValid(a.principala)) { delete a.principala; delete a.procese; delete a.det; }
     if (!a._p2) F.aplicaScurt(a);
     if (e.cheie === 'sector') { a.procese = a.procese ? a.procese.filter(function (x) { return x === 'niciunul' || procesValid(x); }) : a.procese; }
     if (e.cheie === 'marime' && v === '1') delete a.coord;
@@ -335,8 +337,45 @@
     lista_.forEach(function (lb) { lb.classList.toggle('opt-sel', lb.querySelector('input').value === v); });
   }
   function procesValid(id) {
-    var d = F.procesDisponibile(a.sector);
+    var d = F.procesDisponibile(F.domenii(a));
     return d.din_sector.indexOf(id) >= 0 || d.alte.indexOf(id) >= 0;
+  }
+
+  // partea 1: ce se schimba in restul raspunsurilor cand se bifeaza ceva
+  function dupaMultiplu(cheie) {
+    if (a._p2) return;
+    if (cheie === 'sectoare') {
+      if (a.sectoare && a.sectoare.length) a.sector = a.sectoare[0]; else delete a.sector;
+      if (a.activitati) a.activitati = a.activitati.filter(function (x) { return x === 'alta' || procesValid(x); });
+    }
+    if (a.activitati && a.ore_act) Object.keys(a.ore_act).forEach(function (k) { if (a.activitati.indexOf(k) < 0) delete a.ore_act[k]; });
+    F.aplicaScurt(a);
+  }
+
+  /* ---- ore pe fiecare activitate, un singur ecran */
+  function ecranOre(e, d, l, i) {
+    var buton;
+    function gata() { buton.disabled = !raspuns(e); }
+    var blocuri = d.blocuri.map(function (b, k) {
+      var grup = h('div', { class: 'opt-lista opt-compact ore-optiuni', role: 'radiogroup', 'aria-labelledby': 'ore-' + k });
+      b.optiuni.forEach(function (o, n) {
+        grup.appendChild(optiune('radio', 'q-ore-' + b.id, o, n, !!a.ore_act && a.ore_act[b.id] === o.v, function (v) {
+          a.ore_act = a.ore_act || {};
+          a.ore_act[b.id] = v;
+          dupaMultiplu('ore_act');
+          schimbat();
+          grup.querySelectorAll('.opt').forEach(function (lb) { var inp = lb.querySelector('input'); inp.checked = inp.value === v; lb.classList.toggle('opt-sel', inp.value === v); });
+          gata();
+        }));
+      });
+      return h('div', { class: 'combo-bloc ore-bloc', 'data-activitate': b.id }, h('h2', { class: 'combo-et', id: 'ore-' + k, text: b.eticheta }), grup);
+    });
+    buton = h('button', { type: 'button', class: 'btn btn-petrol', id: 'btn-continua', onclick: urmator }, U.continua, h('span', { 'aria-hidden': 'true', text: ' →' }));
+    var s = h('section', { class: 'ecran ecran-q ecran-ore', 'aria-labelledby': 'q-titlu', 'data-cheie': e.id },
+      antet(d.titlu, d.ajutor, l, i), blocuri, deCe(d.de_ce),
+      h('div', { class: 'q-nav q-nav-lipit' }, h('p', { class: 'taste', text: U.taste }), buton));
+    gata();
+    return s;
   }
 
   /* ---- alegere multipla */
@@ -346,8 +385,14 @@
     var nume = 'q-' + e.cheie;
     var grup = h('div', { class: 'opt-lista' + (d.optiuni.length > 7 ? ' opt-2col' : ''), role: 'group', 'aria-labelledby': 'q-titlu' });
     var buton;
+    var contor = d.max ? h('p', { class: 'q-contor', 'aria-live': 'polite' }) : null;
     function reface() {
-      grup.querySelectorAll('.opt').forEach(function (lb) { lb.classList.toggle('opt-sel', cur.indexOf(lb.querySelector('input').value) >= 0); lb.querySelector('input').checked = cur.indexOf(lb.querySelector('input').value) >= 0; });
+      var plin = !!d.max && cur.length >= d.max;
+      grup.querySelectorAll('.opt').forEach(function (lb) {
+        var inp = lb.querySelector('input'), sel = cur.indexOf(inp.value) >= 0;
+        lb.classList.toggle('opt-sel', sel); inp.checked = sel; inp.disabled = plin && !sel;
+      });
+      if (contor) contor.textContent = plin ? umple(U.procese.maxim, { max: d.max }) : umple(U.procese.contor, { n: cur.length });
       buton.disabled = cur.length === 0;
     }
     d.optiuni.forEach(function (o, n) {
@@ -358,15 +403,16 @@
         } else cur = cur.filter(function (x) { return x !== v; });
         a[e.cheie] = cur.slice();
         if (!cur.length) delete a[e.cheie];
+        dupaMultiplu(e.cheie);
         schimbat();
         reface();
       }));
     });
     buton = h('button', { type: 'button', class: 'btn btn-petrol', id: 'btn-continua', onclick: urmator }, U.continua, h('span', { 'aria-hidden': 'true', text: ' →' }));
     var s = h('section', { class: 'ecran ecran-q', 'aria-labelledby': 'q-titlu', 'data-cheie': e.cheie },
-      antet(d.titlu, d.ajutor, l, i), grup, deCe(d.de_ce),
-      h('div', { class: 'q-nav' }, h('p', { class: 'taste', text: U.taste }), buton));
-    buton.disabled = cur.length === 0;
+      antet(d.titlu, d.ajutor, l, i), grup, contor, deCe(d.de_ce),
+      h('div', { class: 'q-nav q-nav-lipit' }, h('p', { class: 'taste', text: U.taste }), buton));
+    reface();
     return s;
   }
 
@@ -819,7 +865,7 @@
       eveniment: eveniment,
       reia: function () { reincepe(); },
       rezumat: rezumatRaspunsuri,
-      schimba: function (id) { st.deLaLink = false; st.raportDeschis = false; st.inapoiLaRezultat = true; delete a._ok; mergi(id); },
+      schimba: function (id) { if (!a._p2 && indexDe(lista(), id) < 0) a._p2 = true; st.deLaLink = false; st.raportDeschis = false; st.inapoiLaRezultat = true; delete a._ok; mergi(id); },
       precis: st.precis,
       // un raspuns optional dupa rezultat: recalculeaza pe loc, pastrand pozitia si focusul
       recalculeaza: function (chei, focusId) {
@@ -865,7 +911,7 @@
       }).join(', ');
     }
     F.ecrane(a, {}).forEach(function (e, idx, arr) {
-      if (!F.INTREBARE[e.tip] || (a._p2 && (e.id === 'sector' || e.id === 'marime' || e.id === 'incidente'))) return;
+      if (!F.INTREBARE[e.tip] || (a._p2 && (e.id === 'sector' || e.id === 'marime' || e.id === 'incidente' || e.id === 'opriri'))) return;
       if (e.tip === 'proces') {
         var o = F.oreProces(a, e.proces);
         var P = F.procesIn(e.proces, a.sector);
@@ -891,16 +937,18 @@
   }
 
   /* ---------------------------------------------------------------- schimbari, salvare */
-  var tSalvare = null;
+  var tSalvare = null, salvareInAsteptare = null;
   function schimbat(tacut) {
     clearTimeout(tSalvare);
-    tSalvare = setTimeout(function () {
+    salvareInAsteptare = function () {
+      salvareInAsteptare = null;
       var cheiePrezenta = Object.keys(a).some(function (k) { return k.charAt(0) !== '_' || k === '_ok'; });
       if (cheiePrezenta) {
         var ok = F.salveaza(a);
         $('subsol-salvat').textContent = ok ? U.progres_salvat.nota_footer : '';
       }
-    }, 150);
+    };
+    tSalvare = setTimeout(function () { if (salvareInAsteptare) salvareInAsteptare(); }, 150);
     // harta se actualizeaza live
     if (!document.body.classList.contains('dg-start')) actualizeazaHarta({});
   }
@@ -917,7 +965,11 @@
       var sec = document.querySelector('#ecran .ecran-q');
       if (!sec) return;
       var tinta;
-      if (sec.classList.contains('ecran-combo')) {
+      if (sec.classList.contains('ecran-ore')) {
+        var gr = [].slice.call(sec.querySelectorAll('.ore-bloc'));
+        var liber = gr.filter(function (x) { return !x.querySelector('input:checked'); })[0] || gr[0];
+        tinta = liber ? liber.querySelectorAll('.opt-in')[n] : null;
+      } else if (sec.classList.contains('ecran-combo')) {
         var blk = [].slice.call(sec.querySelectorAll('.combo-bloc')).filter(function (x) { return !x.hidden; });
         var prim = blk.filter(function (x) { var v = a[x.getAttribute('data-bloc-cheie')]; return Array.isArray(v) ? !v.length : !esteVal(v); })[0] || blk[0];
         tinta = prim ? prim.querySelectorAll('.opt-in')[n] : null;
@@ -942,6 +994,7 @@
 
   /* ---------------------------------------------------------------- abandon, istoric */
   window.addEventListener('pagehide', function () {
+    if (salvareInAsteptare) salvareInAsteptare(); // raspunsul dat chiar inainte de inchidere nu se pierde
     if (st.ecran !== 'rezultat' && st.ecran !== 'start') eveniment('diag_abandon_punct', { pas: st.ecran });
   });
   window.addEventListener('popstate', function (ev) {

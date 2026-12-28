@@ -9,7 +9,7 @@ Principiul de lucru: AI-ul pregătește, omul decide. Nu trebuie să știi progr
 - [Academia de Dirijori](https://dirijorai.com/): programul, departamentele AI, întrebări frecvente
 - [Pentru antreprenori](https://dirijorai.com/antreprenor.html)
 - [Pentru freelanceri](https://dirijorai.com/freelancer.html)
-- [Diagnostic gratuit](https://dirijorai.com/diagnostic/): 5 întrebări, 2 minute
+- [Diagnostic gratuit](https://dirijorai.com/diagnostic/): 6 întrebări, cam 3 minute
 - [Harta agenților](https://dirijorai.com/harta/)
 - [Regulamentul agentului](https://dirijorai.com/regulament.html)
 - [Memoria firmei](https://dirijorai.com/memoria-firmei.html)

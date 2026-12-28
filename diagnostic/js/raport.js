@@ -254,7 +254,7 @@
   function listaOpt(qid) { return g(K, 'intrebari.' + qid + '.optiuni', []) || []; }
   function eticheta(qid, v) {
     var o = listaOpt(qid);
-    for (var i = 0; i < o.length; i++) { if (o[i].v === v) { return o[i].eticheta; } }
+    for (var i = 0; i < o.length; i++) { if (o[i].v === v) { return o[i].nume || o[i].eticheta; } }
     return '';
   }
   function numeSector(id) {
@@ -513,7 +513,7 @@
         else if (d.raspuns_cereri === 'nustiu') { parts.push('nu ai măsurat cât de repede răspunzi'); }
         if (esteNr(d.pierdute10)) { parts.push('din 10 cereri, ' + nr(d.pierdute10, 0) + ' rămân fără răspuns sau fără revenire'); }
         // doar bifa de la „ce se oprește”: dovada citează întrebarea și alegerea, ca să nu repete titlul cardului
-        if (!parts.length && op.length) { return 'Ai bifat ' + listaTxt(op.map(function (x) { return '«' + cap1(x) + '»'; })) + ' la întrebarea despre ce se oprește dacă lipsești două săptămâni, fără telefon.'; }
+        if (!parts.length && op.length) { return 'Ai bifat ' + listaTxt(op.map(function (x) { return '«' + cap1(x) + '»'; })) + ' la întrebarea despre ce se întâmplă în firmă dacă lipsești o săptămână, fără telefon.'; }
         if (op.length) { parts.push(listaTxt(op) + ' se opresc dacă lipsești'); }
         if (parts.length) { return 'Ai răspuns că ' + listaTxt(parts) + '.'; }
         break;

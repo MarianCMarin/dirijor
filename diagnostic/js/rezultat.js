@@ -74,7 +74,7 @@
     if (ar.length <= 1) return ar.join('');
     return ar.slice(0, -1).join(', ') + ' și ' + ar[ar.length - 1];
   }
-  function optEt(cheie, v) { var o = F.opt(C.intrebari[cheie], v); return o ? o.eticheta : v; }
+  function optEt(cheie, v) { var o = F.opt(C.intrebari[cheie], v); return o ? (o.nume || o.eticheta) : v; }
   function numeProces(id, a) { return F.procesIn(id, a.sector).nume; }
   function sectorNume(a) { var s = C.sectoare[a.sector]; return s ? s.nume.replace(/\s*\(.*$/, '') : 'firma ta'; }
 
@@ -102,7 +102,7 @@
     if (motive.length) v.cereri_motiv = lista(motive.slice(0, 2));
     var bani = [];
     if ((a.incidente || []).indexOf('factura_neincasata') >= 0) bani.push('o factură a rămas neîncasată mult timp');
-    if ((a.opriri || []).indexOf('facturi') >= 0) bani.push('facturile și încasările s-ar opri dacă lipsești două săptămâni');
+    if ((a.opriri || []).indexOf('facturi') >= 0) bani.push('facturile și încasările s-ar opri dacă lipsești o săptămână');
     if (bani.length) v.bani_motiv = lista(bani.slice(0, 2));
     var inc = rez.procese.filter(function (p) { return p.id === 'a_incasari'; })[0];
     if (inc && inc.volum && inc.minute && inc.minute.de_la_om) { v.nr_facturi = oreInt(inc.volum.mid); v.minute = inc.minute.valoare; }
@@ -946,20 +946,46 @@
   }
 
   /* ---------------------------------------------------------------- partea 1: rezultat gratuit, formular, confirmare */
+  function scena(s, n, ctx) {
+    var T = U.scurt.poveste;
+    var el = h('section', { class: 'sc ' + (n % 2 ? 'sc-petrol' : 'sc-deschis'), 'data-scena': s.id, 'aria-labelledby': 'sc-' + s.id });
+    function p(clasa, text) { el.appendChild(h('p', { class: clasa, text: text })); }
+    el.appendChild(h(n === 0 ? 'h1' : 'h2', { class: 'sc-h', id: 'sc-' + s.id, 'data-titlu': n === 0 ? '' : null, text: s.titlu }));
+    if (s.cifra) p('sc-cifra', s.cifra);
+    if (s.id === 'cost') {
+      var luna = h('p', { class: 'sc-cifra', id: 'cost-luna' }), an = h('p', { class: 'sc-cifra sc-cifra-2', id: 'cost-an' });
+      var pune = function (t) {
+        var c = F.povesteCost(s.H, t), pre = s.plus ? T.cel_putin : T.circa;
+        luna.textContent = umple(T.lei_luna, { cirea: pre, lei: fmt(c.luna) });
+        an.textContent = umple(T.lei_an, { cirea: pre, lei: fmt(c.an) });
+      };
+      var inp = h('input', { type: 'number', id: 'tarif', min: '1', max: '2000', step: '1', inputmode: 'numeric', value: String(s.tarif) });
+      inp.addEventListener('input', function () { var t = parseFloat(inp.value); if (isFinite(t) && t > 0 && t <= 2000) { ctx.a.tarif = t; pune(t); } });
+      pune(s.tarif);
+      el.appendChild(luna); el.appendChild(an);
+      el.appendChild(h('p', { class: 'sc-tarif' }, h('label', { for: 'tarif', text: T.tarif_et }), inp, h('span', { text: T.tarif_um })));
+    }
+    if (s.lista) el.appendChild(h('ul', { class: 'sc-lista' }, s.lista.map(function (t) { return h('li', { text: t }); })));
+    if (s.nume) { p('sc-et', s.eticheta); p('sc-aut', s.nume); }
+    (s.randuri || []).forEach(function (t) { p('sc-rand', t); });
+    if (s.bare) el.appendChild(h('ul', { class: 'sc-bare' }, s.bare.map(function (b) {
+      return h('li', null, h('span', { class: 'sc-bara-nume', text: cap1(b.nume) }), h('span', { class: 'sc-bara-ore', text: b.text }),
+        h('span', { class: 'sc-bara', 'aria-hidden': 'true' }, h('span', { style: 'width:' + b.latime + '%' })));
+    })));
+    if (s.verifica) el.appendChild(h('p', { class: 'sc-verifica', role: 'alert' }, s.verifica + ' ',
+      h('button', { type: 'button', class: 'text-buton', onclick: ctx.inapoi }, T.corectez)));
+    if (s.mare) p('sc-mare', s.mare);
+    if (s.nota) p('sc-nota', s.nota);
+    return el;
+  }
   function scurt(container, ctx) {
-    var a = ctx.a, S = U.scurt;
+    var a = ctx.a;
     container.textContent = '';
-    var ore = rotInt((F.ORE_SCURT[a.ore_sapt] || 0) * SL);
-    var P = a.principala && a.principala !== 'alta' ? F.procesIn(a.principala, a.sector) : null;
-    var fraza = P ? umple(S.preia, { unu: P.face_ai[0], doi: P.face_ai[1] }) : S.preia_alta;
-    container.appendChild(h('section', { class: 'rz-sectiune rz-scurt', id: 'rezultat-scurt', 'aria-labelledby': 'rz-titlu' },
+    var prima = alegeAutomatizari(ctx.rez)[0];
+    var pov = F.poveste(a, { tarif: a.tarif, prima: prima && prima.id !== 'k_coordonare' ? prima.id : null });
+    container.appendChild(h('div', { class: 'rz-sectiune rz-scurt poveste', id: 'rezultat-scurt' },
       h('button', { type: 'button', class: 'inapoi', onclick: ctx.inapoi }, '← ' + U.inapoi),
-      h('h1', { class: 'rz-verdict', 'data-titlu': '', id: 'rz-titlu', text: S.titlu }),
-      h('p', { class: 'scurt-cifra' }, h('span', { class: 'scurt-nr', text: '≈ ' + ore }), ' ', h('span', { class: 'scurt-un', text: C.unitate(ore, 'ore') + ' pe lună' })),
-      h('p', { class: 'rz-sub', text: umple(S.estimare, { activitate: P ? jos(P.nume) : S.alta_jos }) }),
-      h('h2', { class: 'rz-h2', text: S.prima }),
-      h('p', { class: 'scurt-aut', text: P ? P.nume_automatizare : S.prima_alta }),
-      h('p', { class: 'rz-sub scurt-preia', text: fraza })));
+      pov.scene.map(function (s, n) { return scena(s, n, ctx); })));
     container.appendChild(h('section', { class: 'rz-sectiune rz-invitatie', id: 'invitatie' }, formular(ctx)));
   }
   function salvat(container, ctx) {

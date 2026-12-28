@@ -655,3 +655,43 @@ body.dg-rezultat .scena{display:none}
 .scurt-butoane { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
 .scurt-butoane .btn { white-space: nowrap; }
 .rz-scurt .rz-h2 { margin-top: 1.5rem; font-size: 1.15rem; }
+
+/* povestea de dupa cele 6 intrebari: scene alternate deschis / petrol */
+.q-contor { margin-top: .75rem; color: var(--ink-muted); font-size: 14px; }
+.ore-bloc { margin-top: 1.25rem; }
+.ore-bloc .opt-lista { display: flex; flex-wrap: wrap; gap: .5rem; }
+.ore-bloc .opt { flex: 1 1 auto; justify-content: center; min-height: 48px; padding: 10px 14px; }
+.ore-bloc .opt-tasta, .ore-bloc .opt-bifa { display: none; }
+.ore-bloc .opt-et { font-size: 16px; white-space: nowrap; }
+.ore-bloc .opt-sel { background: var(--petrol-soft); }
+.poveste, .poveste + .rz-invitatie { max-width: 46rem; margin-left: auto; margin-right: auto; }
+.poveste .sc { border-radius: var(--r-lg); padding: clamp(1.5rem, 6vw, 3rem) clamp(1.25rem, 5vw, 3rem); margin-top: 1rem; overflow-wrap: break-word; }
+.sc-deschis { background: var(--mist); color: var(--ink); }
+.sc-petrol { background: var(--petrol); color: #FFFFFF; }
+.sc-petrol .sc-h { color: #FFFFFF; }
+.poveste .sc-h { font-size: clamp(1.5rem, 4.5vw, 2.1rem); line-height: 1.25; }
+.sc-rand { margin-top: .9rem; font-size: 1.125rem; line-height: 1.6; }
+.sc-cifra { margin-top: .75rem; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.2rem, 8vw, 3.6rem); line-height: 1.15; }
+.sc-cifra-2 { font-size: clamp(1.6rem, 6vw, 2.4rem); }
+.sc-tarif { display: flex; align-items: center; gap: .5rem; margin-top: 1rem; }
+.sc-tarif input { width: 6.5rem; min-height: var(--tinta); font: inherit; padding: .25rem .6rem; border: 1.5px solid var(--line-strong); border-radius: var(--r-sm); background: #FFFFFF; color: var(--ink); }
+.sc-lista, .sc-bare { list-style: none; margin-top: 1.25rem; }
+.sc-lista li { font-size: 1.125rem; line-height: 1.6; padding: .8rem 0; border-top: 1px solid var(--line); }
+.sc-bare li { display: grid; grid-template-columns: 1fr auto; gap: .25rem .75rem; margin-top: .9rem; }
+.sc-bara-ore { font-weight: 600; white-space: nowrap; }
+.sc-bara { grid-column: 1 / -1; height: 12px; border-radius: 6px; background: var(--petrol-soft); overflow: hidden; }
+.sc-bara span { display: block; height: 100%; background: var(--petrol); }
+.sc-petrol .sc-bara { background: rgba(255, 255, 255, .22); }
+.sc-petrol .sc-bara span { background: #FFFFFF; }
+.sc-verifica { margin-top: 1rem; font-weight: 600; }
+.sc-petrol .text-buton { color: #FFFFFF; }
+.sc-mare { margin-top: 2rem; font-family: var(--font-display); font-weight: 800; font-size: clamp(2.2rem, 8vw, 3.6rem); line-height: 1.15; }
+.sc-et { margin-top: 1.25rem; font-size: 14px; font-weight: 600; }
+.sc-aut { font-family: var(--font-display); font-weight: 700; font-size: 1.4rem; line-height: 1.35; margin-top: .25rem; }
+.sc-nota { margin-top: 1.25rem; font-size: 14px; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .poveste .sc { animation: sc-urca linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+    @keyframes sc-urca { from { transform: translateY(24px); } to { transform: none; } }
+  }
+}

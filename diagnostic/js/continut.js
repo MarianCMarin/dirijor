@@ -4300,9 +4300,9 @@
       },
       "etichete": {
         "opriri": {
-          "salon": { "raspunsuri": "Răspunsurile către clienți și programările" },
-          "sanatate": { "raspunsuri": "Răspunsurile către pacienți și programările" },
-          "cabinete": { "raspunsuri": "Răspunsurile către clienți", "verificari": "Verificarea documentelor înainte să plece" }
+          "salon": { "raspunsuri": "Clienții și programările rămân fără răspuns" },
+          "sanatate": { "raspunsuri": "Pacienții și programările rămân fără răspuns" },
+          "cabinete": { "raspunsuri": "Clienții rămân fără răspuns", "verificari": "Documentele pleacă neverificate" }
         },
         "incidente": {
           "salon": { "cerere_uitata": "Un mesaj sau o programare a rămas fără răspuns", "oferta_gresita": "Un preț a fost spus greșit unui client", "termen_ratat": "O programare s-a ratat sau s-a suprapus", "material_gresit": "O lucrare a ieșit cu o greșeală", "comanda_gresita": "O comandă de produse a fost transmisă greșit" },
@@ -4575,41 +4575,48 @@
       "opriri": {
         "tip": "multiplu",
         "apare": "După lista de activități.",
-        "titlu": "Dacă lipsești două săptămâni, fără telefon, ce se oprește?",
-        "ajutor": "Bifează tot ce s-ar opri sau ar aștepta să te întorci.",
+        "titlu": "Ce se întâmplă în firma ta dacă lipsești o săptămână?",
+        "ajutor": "Bifează tot ce s-ar întâmpla până te întorci.",
         "de_ce": "Arată ce depinde de tine și ce merge fără tine.",
         "optiuni": [
           {
             "v": "oferte",
-            "eticheta": "Ofertele și devizele"
+            "eticheta": "Ofertele nu mai pleacă",
+            "nume": "Ofertele și devizele"
           },
           {
             "v": "raspunsuri",
-            "eticheta": "Răspunsurile către clienți"
+            "eticheta": "Clienții rămân fără răspuns",
+            "nume": "Răspunsurile către clienți"
           },
           {
             "v": "facturi",
-            "eticheta": "Facturile și încasările"
+            "eticheta": "Banii de încasat stau pe loc",
+            "nume": "Facturile și încasările"
           },
           {
             "v": "promovare",
-            "eticheta": "Postările și promovarea"
+            "eticheta": "Postările și promovarea se opresc",
+            "nume": "Postările și promovarea"
           },
           {
             "v": "decizii",
-            "eticheta": "Deciziile care nu pot aștepta"
+            "eticheta": "Deciziile urgente rămân neluate",
+            "nume": "Deciziile care nu pot aștepta"
           },
           {
             "v": "verificari",
-            "eticheta": "Verificarea a ce iese din firmă"
+            "eticheta": "Lucrurile pleacă din firmă neverificate",
+            "nume": "Verificarea a ce iese din firmă"
           },
           {
             "v": "productie",
-            "eticheta": "Producția sau livrarea"
+            "eticheta": "Producția sau livrarea se blochează",
+            "nume": "Producția sau livrarea"
           },
           {
             "v": "nimic",
-            "eticheta": "Nimic, firma merge și fără mine"
+            "eticheta": "Merge totul și fără mine"
           }
         ]
       },
@@ -5172,7 +5179,7 @@
         ],
         "dovada": {
           "cu_cifre": "Ai răspuns că {ore_tu} din cele {ore_luna} ore pe lună sunt ale tale.",
-          "din_raspuns": "Ai răspuns că, dacă lipsești două săptămâni, s-ar opri sau ar aștepta: {lista_opriri}.",
+          "din_raspuns": "Ai răspuns că, dacă lipsești o săptămână, s-ar opri sau ar aștepta: {lista_opriri}.",
           "fara_dovada": "Din răspunsuri nu reiese că firma s-ar opri fără tine."
         }
       },
@@ -5483,7 +5490,7 @@
         },
         {
           "id": "h2",
-          "text": "Dacă lipsești două săptămâni, ce se oprește în firma ta?",
+          "text": "Ce se întâmplă în firma ta dacă lipsești o săptămână?",
           "scor": {
             "relevanta": 5,
             "tensiune": 4,
@@ -5546,7 +5553,7 @@
       "alternativa": "h2",
       "motiv_alegere": "Are cel mai bun scor fără risc de credibilitate și nu induce frică. h2 rămâne ca întrebare în formular.",
       "titlu": "Ce din firma ta ar putea merge și fără tine?",
-      "subtitlu": "5 întrebări, 2 minute. Vezi pe loc câte ore se duc într-o lună și ce ar putea prelua un departament AI.",
+      "subtitlu": "6 întrebări, cam 3 minute. Vezi pe loc câte ore se duc într-o lună și ce ar putea prelua un departament AI.",
       "nota": "Estimările diferă de la firmă la firmă și nu sunt promisiuni de rezultat.",
       "buton": "Începe diagnosticul gratuit",
       "sub_buton": "Fără cont. Primul rezultat apare pe ecran, fără date de contact. Raportul complet e gratuit și îți cere nume și email; telefonul e opțional.",
@@ -5611,22 +5618,72 @@
       "progres": "Pasul {n} din circa {total}",
       "scurt": {
         "progres": "{n} din {total}",
-        "q_activitate": "Ce activitate îți consumă cel mai mult timp?",
-        "de_ce_activitate": "De la ea pornește prima automatizare recomandată.",
+        "q_domenii": "În ce domeniu lucrează firma ta?",
+        "aj_domenii": "Alege cel mult 3. Începe cu cel principal.",
+        "q_activitati": "Ce activități îți consumă cel mai mult timp?",
+        "aj_activitati": "Alege cel mult 4.",
+        "de_ce_activitate": "De la ele pornește prima automatizare recomandată.",
         "alta": "Altă activitate",
-        "alta_jos": "activitatea aleasă",
         "q_greseli": "Unde apar greșeli sau întârzieri?",
         "aj_greseli": "Bifează ce s-a întâmplat anul ăsta.",
-        "q_ore": "Cât timp pe săptămână ia activitatea asta?",
+        "q_ore": "Cât timp pe săptămână ia fiecare activitate?",
         "aj_ore": "Adună timpul tuturor din firmă.",
-        "de_ce_ore": "Din acest răspuns estimăm orele pe lună.",
+        "de_ce_ore": "Din aceste răspunsuri estimăm orele pe lună.",
         "ore": { "1": "Sub 2 ore", "2-5": "2-5 ore", "5-10": "5-10 ore", "10-20": "10-20 de ore", "20+": "Peste 20 de ore" },
-        "titlu": "Rezultatul tău",
-        "estimare": "Estimare din răspunsurile tale: orele care se duc într-o lună pe {activitate}. Nu este o măsurare.",
         "prima": "Prima automatizare recomandată",
         "prima_alta": "O săptămână de măsurat activitatea, ca să alegem ce merită automatizat",
         "preia": "Ce ar prelua Dirijor: un departament AI {unu} și {doi}, iar tu aprobi.",
         "preia_alta": "Ce ar prelua Dirijor: pașii care se repetă din activitatea ta, iar tu aprobi.",
+        "poveste": {
+          "domenii": { "servicii": "servicii", "comert_online": "comerț online", "comert_fizic": "comerț cu magazin", "productie": "producție", "constructii": "construcții", "horeca": "HoReCa", "educatie": "educație", "sanatate": "sănătate", "imobiliare": "imobiliare", "agentii": "activități de agenție", "cabinete": "servicii de cabinet", "salon": "înfrumusețare", "altele": "un alt domeniu" },
+          "echipa": { "2-5": "2-5 oameni", "6-10": "6-10 oameni", "11-20": "11-20 de oameni", "21-50": "21-50 de oameni", "51-250": "51-250 de oameni", "250+": "peste 250 de oameni" },
+          "alta": "o altă activitate",
+          "oglinda_echipa": "Conduci o firmă din {domenii}, cu {echipa}.",
+          "oglinda_solo": "Lucrezi pe cont propriu, în {domenii}.",
+          "hartie": "Pe hârtie, treaba ta e să o crești.",
+          "hartie_solo": "Pe hârtie, treaba ta e să îți crești afacerea.",
+          "realitate": "În realitate, săptămâna se duce pe {activitati}.",
+          "circa": "circa",
+          "cel_putin": "cel puțin",
+          "luna_titlu": "Într-o lună, asta înseamnă",
+          "ore_luna": "{cirea} {h} ore pe lună",
+          "zile": "Adică vreo {z} zile de lucru de 8 ore.",
+          "putin": "E un volum mic. E bine că îl știi.",
+          "bara": "{h} ore",
+          "bara_plus": "cel puțin {h} ore",
+          "verifica": "Cifra trece de 160 de ore pe om într-o lună. Verifică orele alese.",
+          "corectez": "Corectez orele",
+          "cost_titlu_solo": "Timpul tău, în lei",
+          "cost_titlu_echipa": "Timpul echipei, în lei",
+          "lei_luna": "{cirea} {lei} lei pe lună",
+          "lei_an": "{cirea} {lei} lei pe an",
+          "tarif_et": "Tarif pe oră",
+          "tarif_um": "lei",
+          "cost_nota_solo": "Este echivalentul timpului tău, la un tarif de reper. Poți pune tariful tău. Banii aceștia nu apar pe nicio factură, de aceea se văd greu.",
+          "cost_nota_echipa": "Este echivalentul timpului, la un tarif de reper. Poți pune tariful vostru. Banii aceștia nu apar pe nicio factură, de aceea se văd greu.",
+          "incidente_titlu": "Ai mai bifat ceva, iar asta nu e în calcul",
+          "incidente": {
+            "cerere_uitata": "O cerere de la un client a rămas fără răspuns. Unde s-a dus clientul?",
+            "oferta_gresita": "O ofertă a plecat cu un preț greșit. Cine a suportat diferența?",
+            "termen_ratat": "Un termen sau o programare s-a ratat. Cine a aflat primul, tu sau clientul?",
+            "factura_neincasata": "O factură a rămas neîncasată mult timp. Cine a urmărit-o?",
+            "material_gresit": "Un material a ieșit cu o greșeală. Cine a observat-o?",
+            "comanda_gresita": "O comandă a fost transmisă greșit. Cât a durat reparația?",
+            "informatie_negasita": "O informație n-a fost găsită când era nevoie de ea. La cine era?"
+          },
+          "opriri_titlu": "Dacă lipsești o săptămână, {lista}.",
+          "opriri_intrebare": "Ai o firmă sau un loc de muncă din care nu poți lipsi?",
+          "opriri_nimic": "Ai răspuns că, dacă lipsești o săptămână, merge totul și fără tine.",
+          "opriri_nimic_intrebare": "E un punct de plecare bun. Ai încercat deja?",
+          "luni": ["ianuarie", "februarie", "martie", "aprilie", "mai", "iunie", "iulie", "august", "septembrie", "octombrie", "noiembrie", "decembrie"],
+          "an": "Dacă nu schimbi nimic, până în {luna} se mai duc {h} ore.",
+          "an_cel_putin": "Dacă nu schimbi nimic, până în {luna} se mai duc cel puțin {h} ore.",
+          "an_intrebare": "Ce ai fi construit cu ele?",
+          "prima_titlu": "Nu trebuie să le rezolvi pe toate. Se începe cu una.",
+          "trecere_titlu": "Vrei pașii, pe hârtie?",
+          "trecere_text": "Raportul complet îți arată automatizările, planul și costurile. Lasă numele și emailul mai jos.",
+          "estimare": "Estimare din răspunsurile tale, nu o măsurare."
+        },
         "salvat_titlu": "Am salvat datele",
         "salvat_text": "Mai sunt câteva întrebări detaliate, opționale, care completează raportul complet. Dacă te oprești aici, cererea ta rămâne înregistrată.",
         "detalii": "Completează raportul",
@@ -5668,7 +5725,7 @@
       "start": {
         "harta_nota": "Fiecare loc din orchestră e un departament. Vezi cine îl ține azi.",
         "pasi": [
-          "Răspunzi la 5 întrebări, în 2 minute.",
+          "Răspunzi la 6 întrebări, în cam 3 minute.",
           "Vezi pe loc orele pierdute și prima automatizare.",
           "Raportul complet, gratuit, îl primești cu nume și email."
         ]

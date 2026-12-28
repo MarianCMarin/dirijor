@@ -8,7 +8,7 @@
 (function () {
   // ID-ul site-ului din dashboard-ul Umami (Settings > Websites > Tracking code). Domeniile: cele pe care rulează site-ul.
   var UMAMI = {
-    id: '',
+    id: '6fb35aa8-ce71-4d2b-a6b8-e99dde6b8008',
     src: 'https://cloud.umami.is/script.js',
     domenii: 'dirijorai.com'
   };
@@ -30,6 +30,7 @@
     s.src = UMAMI.src;
     s.setAttribute('data-website-id', UMAMI.id);
     s.setAttribute('data-domains', UMAMI.domenii);
+    s.setAttribute('data-exclude-hash', 'true'); // #r=... din diagnostic contine raspunsurile: nu pleaca la Umami
     s.onload = function () {
       while (coada.length && window.umami) { var c = coada.shift(); window.umami.track(c[0], c[1]); }
     };

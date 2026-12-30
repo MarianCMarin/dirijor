@@ -1,8 +1,9 @@
 // Landing antreprenor (30.12.2026): programare, video, cerere de evaluare, cladirea si comanda care circula.
 var CONFIG = {
   PROGRAMARE_URL: '',          // linkul calendarului real; gol = CTA-urile duc la formularul din #programare
-  VSL_YOUTUBE_ID: '',          // ID-ul YouTube (nelistat); gol = pe live nu exista video
-  VSL_LOCAL: '/__vsl/vsl.mp4'  // doar pe 127.0.0.1 / localhost, servit de previzualizare.py
+  VSL_HLS: 'antreprenor/vsl/index.m3u8',           // filmul propriu (HLS); gol = YouTube sau fara video
+  HLS_JS: 'antreprenor/hls-1.7.5.light.min.js',    // incarcat doar dupa clic, unde nu reda Safari nativ
+  VSL_YOUTUBE_ID: ''           // ID-ul YouTube (nelistat), folosit doar daca VSL_HLS e gol
 };
 
 (function () {
@@ -53,23 +54,50 @@ var CONFIG = {
   (function () {
     var vsl = unu('#vsl'), cadru = unu('.vsl-cadru', vsl), buton = unu('.vsl-play', vsl), lipsa = unu('.vsl-lipsa', vsl);
     var id = /^[A-Za-z0-9_-]{6,20}$/.test(CONFIG.VSL_YOUTUBE_ID) ? CONFIG.VSL_YOUTUBE_ID : '';
-    var sursaLocala = local && CONFIG.VSL_LOCAL;
+    var hls = null;
     function indisponibil() {
+      if (hls) { hls.destroy(); hls = null; }
       vsl.classList.remove('porneste');
       var v = unu('video', cadru); if (v) v.remove();
       if (buton) buton.remove();
       lipsa.hidden = false;
     }
-    if (!sursaLocala && !id) return;   // blocul ramane ascuns, ca in HTML
+    function porneste(media) {
+      var p = media.play();
+      if (p && p.catch) p.catch(function () { /* raman controalele */ });
+    }
+    /* Safari reda HLS nativ; in rest, hls.js, incarcat abia acum */
+    function leaga(media) {
+      var nativ = !!media.canPlayType('application/vnd.apple.mpegurl');
+      var direct = function () { media.src = CONFIG.VSL_HLS; porneste(media); };
+      if (nativ && /Apple/.test(navigator.vendor)) { direct(); return; }
+      var s = document.createElement('script');
+      s.src = CONFIG.HLS_JS;
+      s.onload = function () {
+        if (!window.Hls || !window.Hls.isSupported()) { if (nativ) direct(); else indisponibil(); return; }
+        var reparat = false;
+        hls = new window.Hls();
+        hls.on(window.Hls.Events.ERROR, function (_, e) {
+          if (!e.fatal) return;
+          if (e.type === window.Hls.ErrorTypes.MEDIA_ERROR && !reparat) { reparat = true; hls.recoverMediaError(); return; }
+          indisponibil();
+        });
+        hls.on(window.Hls.Events.MANIFEST_PARSED, function () { porneste(media); });
+        hls.loadSource(CONFIG.VSL_HLS);
+        hls.attachMedia(media);
+      };
+      s.onerror = indisponibil;
+      document.head.appendChild(s);
+    }
+    if (!CONFIG.VSL_HLS && !id) return;   // blocul ramane ascuns, ca in HTML
     vsl.hidden = false;
     buton.addEventListener('click', function () {
       var media;
-      if (sursaLocala) {
+      if (CONFIG.VSL_HLS) {
         media = document.createElement('video');
-        media.controls = true; media.autoplay = true; media.playsInline = true;
+        media.controls = true; media.preload = 'none'; media.playsInline = true;
         media.setAttribute('playsinline', '');
         media.poster = 'antreprenor/vsl-poster.webp';
-        media.src = CONFIG.VSL_LOCAL;
         var praguri = [25, 50, 75, 100];
         var progres = function () {
           if (!media.duration) return;
@@ -90,6 +118,7 @@ var CONFIG = {
       cadru.appendChild(media);
       buton.remove(); buton = null;
       media.focus();
+      if (CONFIG.VSL_HLS) leaga(media);
       ev('vsl_pornit');
     });
   })();

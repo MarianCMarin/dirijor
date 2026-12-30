@@ -1,0 +1,34 @@
+{
+  "demo-brut.mp4": {
+    "durata": 37.0,
+    "sursa": "E:/dirijor-video/inbox/2026-12-14/RAW/VID_20261214_102018.mp4",
+    "durata_sursa": 194.31,
+    "interval": [
+      65.5,
+      102.45
+    ],
+    "voce_clonata": false,
+    "text": "Aveam o idee pe care vreau... aveam o idee pe care voiam să o implementez astăzi, dar până discutam cu toată lumea, până primeam materialele, făceam modificările. Și până făceam modificările, treceau zile. Trebuia să mă ocup de promovare, de postări, de filmări, de editare, de publicare și de toate celelalte activități. Toate acestea îmi consumau creativitatea. Ajunsesem să-mi folosesc foarte mult din energia... ajunsesem să-mi folosesc foarte mult din energie administrând afacerile, în loc să dezvolt serviciile prin care ajutăm oamenii."
+  },
+  "demo-montat.mp4": {
+    "durata": 25.47,
+    "sursa": "E:/dirijor-video/final/Dirijor_clip5_YouTube_final_v3_rep.mp4",
+    "durata_sursa": 143.13,
+    "interval": [
+      52.1,
+      77.55
+    ],
+    "voce_clonata": false,
+    "text": "Aveam o idee pe care voiam să o implementez astăzi, dar până discutam cu toată lumea, până primeam materialele și până făceam modificările, treceau zile. Trebuia să mă ocup de promovare, de postări, de filmări, de editare, de publicare și de toate celelalte activități. Toate acestea îmi consumau creativitatea. Ajunsesem să-mi folosesc foarte mult din energie, administrând afacerile, în loc să dezvolt serviciile prin care ajutăm oamenii."
+  },
+  "demo-reel.mp4": {
+    "durata": 21.16,
+    "sursa": "D:/projects/automatizareAI_work/media/tiktok/N06_regie.mp4",
+    "durata_sursa": 21.16,
+    "interval": [
+      0,
+      21.16
+    ],
+    "text": "Ajunsesem să lucrez 12-13 ore pe zi. Eram lângă soția mea, eram lângă copilul meu, dar cu gândul eram tot la muncă. Mă gândeam la ce nu terminasem, la ce trebuia să fac a doua zi și la toate ideile pe care voiam să le implementez. Indiferent cât munceam, aveam senzația că tot nu sunt la zi."
+  }
+}

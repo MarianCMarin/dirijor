@@ -261,6 +261,24 @@
     };
   }
 
+  /* ---------- povestea clientului ---------- */
+  var CL = node ? require('./client.js') : root.DG.client;
+  // fiecare usa care nu e deschisa, cu raspunsul omului; folosit de raport si de email
+  function usiClient(S) {
+    var c = S.client;
+    if (!c) { return null; }
+    if (c.toate) { return { titlu: CL.T.toate, usi: [] }; }
+    return { titlu: CL.T.titlu, usi: [c.principala].concat(c.rest).map(function (u) {
+      return { nume: u.nume + ' · ușa ' + CL.STARE[u.stare], randuri: [u.titlu, CL.T.raspuns + u.raspuns, u.usa, CL.T.reparatie + u.reparatie] };
+    }) };
+  }
+  function sClient(m) {
+    var x = usiClient(m.S);
+    if (!x) { return ''; }
+    return '<section class="rg-sec" id="rg-client" data-sec="client"><h2>' + esc(x.titlu) + '</h2>' +
+      x.usi.map(function (u) { return '<article class="rg-card"><h3>' + esc(u.nume) + '</h3>' + u.randuri.map(function (t) { return p(t); }).join('') + '</article>'; }).join('') + '</section>';
+  }
+
   /* ---------- sectiunile ---------- */
   var SECTIUNI = [['rezumat', 'Rezumatul diagnosticului'], ['prima', 'Departamentul recomandat'], ['pasi', 'Pașii pentru a începe: ce faci săptămâna asta'], ['plan', 'Planul pe 30, 60 și 90 de zile'], ['situatia', 'Situația actuală'], ['cladire', 'Clădirea firmei tale'], ['activitati', 'Activitățile analizate'],
     ['estimari', 'Timp și cost, estimat'], ['procese', 'Procesele automatizabile'], ['ordine', 'Ordinea implementării'],
@@ -439,7 +457,7 @@
     var h = '<div class="rg" data-raport><div class="rg-bara rg-fara-tipar"><a class="rg-btn" href="#rg-discutie" data-salt>Vreau discuția 1:1</a>' +
       '<button type="button" class="rg-btn" data-tipareste>Tipărește sau salvează PDF</button></div>' + sCoperta(m) +
       sec('rezumat', propozitii(m).map(function (t) { return p(t); }).join('')) +
-      sPrima(m) + sec('pasi', ul(pasiConcreti(m), 'ol')) + sPlan(m) + sSituatia(m) + sCladire(m) + sActivitati(m) + sEstimari(m) + sProcese(m) + sOrdine(m) + sResurse(m) + sRiscuri(m) +
+      sClient(m) + sPrima(m) + sec('pasi', ul(pasiConcreti(m), 'ol')) + sPlan(m) + sSituatia(m) + sCladire(m) + sActivitati(m) + sEstimari(m) + sProcese(m) + sOrdine(m) + sResurse(m) + sRiscuri(m) +
       det('limite', 'cum am calculat și ce nu știm', ul(limite(m))) + sDiscutie(m) + '</div>';
     return m.S.firma.sector === 'sanatate' ? K.pacientiHtml(h) : h;
   }
@@ -505,7 +523,7 @@
     return { distruge: el.__rg };
   }
 
-  var api = { departament: departament, pasiConcreti: pasiConcreti, html: html, deseneaza: deseneaza, model: model, plan: plan, propozitii: propozitii, invitatie: invitatie, titluPrima: titluPrima,
+  var api = { usiClient: usiClient, departament: departament, pasiConcreti: pasiConcreti, html: html, deseneaza: deseneaza, model: model, plan: plan, propozitii: propozitii, invitatie: invitatie, titluPrima: titluPrima,
     texte: { ore: textOre, valoare: textValoare, recuperabil: textRecuperabil, intOre: intOre, intValoare: intValoare, intRecuperabil: intRecuperabil, notaBani: NOTA_BANI }, sectiuni: SECTIUNI };
   if (node) { module.exports = api; }
   root.DG = root.DG || {};

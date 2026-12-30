@@ -192,7 +192,7 @@
     },
     raspunsuri: {
       titlu: 'Schimbă un răspuns',
-      pas: { sector: 'Domeniul', marime: 'Mărimea firmei', activitati: 'Activitățile', ore: 'Orele', act: 'Cine și cum', greseli: 'Greșelile', opriri: 'Ce se oprește', vreau: 'Pentru afacere', dorinta: 'Ce vrei' },
+      pas: { sector: 'Domeniul', marime: 'Mărimea firmei', poveste: 'Clientul prin firmă', activitati: 'Activitățile', ore: 'Orele', act: 'Cine și cum', greseli: 'Greșelile', opriri: 'Ce se oprește', vreau: 'Pentru afacere', dorinta: 'Ce vrei' },
       reia: 'Ia diagnosticul de la început'
     },
     precizie: {

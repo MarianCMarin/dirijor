@@ -1,5 +1,5 @@
 /* flux.js - fluxul v3 al diagnosticului, fara DOM (contract: docs/07_arhitectura_v3.md, sectiunile 1, 2, 10).
-   9 pasi: sector, marime, activitati, ore, act, greseli, opriri, vreau, dorinta. Raspunsurile sunt in obiectul `a`.
+   10 pasi: sector, marime, poveste, activitati, ore, act, greseli, opriri, vreau, dorinta. Raspunsurile sunt in obiectul `a`.
    API v3: PASI, ecrane, aplica, valid, primulPas, salveaza, incarca, migreaza.
    VECHI (catreR, dinR, aplicaScurt, poveste, optionale, descriere pe «q/proces/combo»): folosite inca de
    rezultat.js, raport.js si testele lor; se sterg cand acestea trec pe `Sumar`. Script clasic: window.DG.flux si module.exports. */
@@ -10,6 +10,7 @@
   var K = node ? require('./config.js') : root.DG.config;
   var CO = node ? require('./coeficienti.js') : (root.DG && root.DG.coef);
   var Q = C.intrebari;
+  var CL = node ? require('./client.js') : root.DG.client;
   var SAPT_LUNA = 4.33;
 
   function are(arr, x) { return Array.isArray(arr) && arr.indexOf(x) >= 0; }
@@ -192,7 +193,7 @@
   }
 
   /* ---- v3: pasi, raspunsuri, ramificatii */
-  var PASI = ['sector', 'marime', 'activitati', 'ore', 'act', 'greseli', 'opriri', 'vreau', 'dorinta'];
+  var PASI = ['sector', 'marime', 'poveste', 'activitati', 'ore', 'act', 'greseli', 'opriri', 'vreau', 'dorinta'];
   var IN_ORICE_DOMENIU = ['f_clipuri', 'r_concurenta'];
   var MARIMI = ['1', '2-5', '6-10', '11-20', '21-50', '51-250', '250+'];
   var ORE_V = ['1', '2-5', '5-10', '10-20', '20+', 'nustiu'];
@@ -240,6 +241,7 @@
   }
   function aplica(a, cheie, v) {
     if (cheie === 'sector') {
+      if (a.sector && a.sector !== v) { delete a.poveste; delete a.oprit; } // alt domeniu, alte scene
       a.sector = v; delete a.sectoare;
       if (a.activitati) { a.activitati = a.activitati.filter(function (id) { return activitateValida(id, v); }); curataActivitati(a); }
     } else if (cheie === 'activitati') {
@@ -254,6 +256,14 @@
       var l = arr(v);
       if (l.length > 1) l = l.filter(function (x) { return x !== 'nimic'; });
       if (l.length) a[cheie] = l.slice(); else delete a[cheie];
+    } else if (cheie === 'marime') {
+      if (a.marime && (a.marime === '1') !== (v === '1') && a.poveste) delete a.poveste.oameni; // alta scena la solo
+      if (v) a.marime = v; else delete a.marime;
+    } else if (cheie === 'scena') { // v = {id, v}
+      if (CL.valid(v.id, v.v)) { a.poveste = a.poveste || {}; a.poveste[v.id] = v.v; }
+      if (CL.complet(a) && !CL.pierderi(a).length) delete a.oprit;
+    } else if (cheie === 'oprit') {
+      if (CL.OPRIT[v]) a.oprit = v; else delete a.oprit;
     } else if (cheie === 'alta') {
       var t = alta({ alta: v });
       if (t) a.alta = t; else delete a.alta;
@@ -283,6 +293,7 @@
     var act = arr(a.activitati);
     if (pas === 'sector') return sectorValid(a.sector);
     if (pas === 'marime') return MARIMI.indexOf(a.marime) >= 0;
+    if (pas === 'poveste') return CL.gata(a);
     if (pas === 'activitati') return act.length > 0 && act.every(function (id) { return activitateValida(id, a.sector); });
     if (pas === 'ore') return act.length > 0 && act.every(function (id) { return !!a.ore_act && oreValide(a.ore_act[id]); });
     if (pas === 'act') return act.length > 0 && act.every(function (id) { return actGata(a, id); });
@@ -292,15 +303,16 @@
     if (pas === 'dorinta') return DORINTE.indexOf(a.dorinta) >= 0;
     return true;
   }
-  function primulPas(a) { return PASI.filter(function (p) { return !valid(p, a); })[0] || 'rezultat'; }
+  // Cine a ajuns deja la rezultat fara poveste (link sau progres vechi) nu e trimis inapoi la ea.
+  function primulPas(a) { return PASI.filter(function (p) { return !valid(p, a) && !(p === 'poveste' && a._gata && !a.poveste); })[0] || 'rezultat'; }
   // Prima activitate de la pasul «act» care mai are intrebari (0 daca toate sunt gata).
   function primaActivitate(a) {
     var act = arr(a && a.activitati);
     for (var i = 0; i < act.length; i++) if (!actGata(a, act[i])) return i;
     return 0;
   }
-  var TIP_PAS = { sector: 'unic', marime: 'unic', activitati: 'activitati', ore: 'ore', act: 'act', greseli: 'multiplu', opriri: 'multiplu', vreau: 'unic', dorinta: 'unic' };
-  var CHEIE_PAS = { sector: 'sector', marime: 'marime', activitati: 'activitati', ore: 'ore_act', act: 'mod_act', greseli: 'incidente', opriri: 'opriri', vreau: 'vreau', dorinta: 'dorinta' };
+  var TIP_PAS = { sector: 'unic', marime: 'unic', poveste: 'poveste', activitati: 'activitati', ore: 'ore', act: 'act', greseli: 'multiplu', opriri: 'multiplu', vreau: 'unic', dorinta: 'unic' };
+  var CHEIE_PAS = { sector: 'sector', marime: 'marime', poveste: 'poveste', activitati: 'activitati', ore: 'ore_act', act: 'mod_act', greseli: 'incidente', opriri: 'opriri', vreau: 'vreau', dorinta: 'dorinta' };
   function ecrane(a) {
     return [{ id: 'start', tip: 'start' }].concat(PASI.map(function (p) {
       var e = { id: p, tip: TIP_PAS[p], cheie: CHEIE_PAS[p] };

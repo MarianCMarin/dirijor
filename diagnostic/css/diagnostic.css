@@ -725,3 +725,20 @@ body.dg-rezultat .scena{display:none}
 /* ferestre scunde: cladirea se micsoreaza ca parterul sa ramana pe ecran (cladire.js ramane neschimbat) */
 @media (min-width:1061px) and (max-height:1040px){.panou .dgc-cladire{zoom:.86}}
 @media (min-width:1061px) and (max-height:880px){.panou .dgc-cladire{zoom:.74}}
+
+/* pasul «poveste»: scena si banda cu cele 8 usi (telefon) */
+.ecran-poveste .q-titlu{font-size:clamp(23px,2.6vw,32px)}
+.ecran-poveste .opt-lista{margin-top:22px}
+.banda-etaje.banda-usi{display:flex;border:0;padding:0;flex-direction:row;align-items:flex-end;gap:5px;width:154px;height:30px;flex:none}
+.q-usa{margin-top:12px;font-size:15px;line-height:21px;font-weight:600;color:var(--petrol);min-height:21px}
+@media (max-width:600px){.banda-etaje.banda-usi{gap:3px;width:101px}.banda-usi .usa{width:10px}.banda-usi .usa-om{left:0;width:7px}
+  .banda-etaje.banda-usi~.banda-text p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}}
+.banda-usi .usa{position:relative;width:14px;height:24px;border:1.5px solid #0F4C4A;border-bottom-width:2px;border-radius:3px 3px 0 0;background:#fff;box-sizing:border-box}
+.banda-usi .usa-merge{background:linear-gradient(90deg,#0F4C4A 30%,#FFE9A8 30%)}
+.banda-usi .usa-scapa{background:linear-gradient(90deg,#0F4C4A 65%,#FF6B4A 65%)}
+.banda-usi .usa-nevazut{background:#5C706E;border-style:dashed;border-color:#0E2F2E}
+.banda-usi .usa-acum{height:30px;border-color:#0E2F2E;border-width:2px}
+.banda-usi .usa-om{position:absolute;left:2px;bottom:0;width:8px;height:11px;background:#0E2F2E;border-radius:4px 4px 0 0;box-shadow:0 0 0 1px #fff;animation:om-pas .5s ease-out both}
+.banda-usi .usa-om::before{content:"";position:absolute;left:1px;top:-7px;width:6px;height:6px;border-radius:50%;background:#0E2F2E;box-shadow:0 0 0 1px #fff}
+@keyframes om-pas{from{transform:translateX(-14px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.banda-usi .usa-om{animation:none}}

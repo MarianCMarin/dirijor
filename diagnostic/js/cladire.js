@@ -91,6 +91,7 @@
     radacina.appendChild(cap); radacina.appendChild(sim); radacina.appendChild(scena); radacina.appendChild(legenda);
     el.textContent = ''; el.appendChild(radacina);
 
+    var usi = null, usaAcum = null, G0 = null; /* usile clientului, doar la pasul «poveste» */
     var memo = null;
     function afisat() {
       if (!S) { return null; }
@@ -151,6 +152,8 @@
       poli(g, [[x0, yb], [xr + dx, yb - dy], [x1, yb - dy], [x1, yb]], 'dgc-podea');
 
       var act = activitatiEtaj(S, e);
+      G0 = G;
+      var cuUsi = !!usi && usi.some(function (u) { return u.etaj === n; });
       var liber = x1 - xr - dx, camere = !compact && liber > 230 ? 3 : liber > 54 ? 2 : 1;
       var lc = liber / camere, i, cx, piese = mobilier(n), viu = stare === 'masurat' || stare === 'identificat';
       for (i = 0; i < camere; i++) {
@@ -158,13 +161,15 @@
         if (stare === 'masurat' || (stare === 'identificat' && i === 0)) {
           poli(g, [[cx + lc * 0.5 - 5, y0 + 3], [cx + lc * 0.5 + 5, y0 + 3], [cx + lc * 0.86, yb - dy], [cx + lc * 0.14, yb - dy]], 'dgc-lumina');
         }
-        if (stare !== 'in_afara_analizei') {
+        if (stare !== 'in_afara_analizei' && !cuUsi) {
           if (viu) { linie(g, [[cx + lc * 0.36, y0 + 3], [cx + lc * 0.64, y0 + 3]], 'dgc-lampa'); }
           var m = Math.min(G.m, (lc - 3) / 30);
           incapere(g, piese[i % piese.length], cx + lc * 0.5 - 15 * m, yb - dy * 0.25, m);
         }
         if (i > 0) { poli(g, [[cx - dx * 0.6, yb], [cx, yb - dy], [cx, y0 + 4], [cx - dx * 0.6, y0 + 4 + dy]], 'dgc-despartitor'); }
       }
+
+      if (cuUsi) { usiEtaj(g, n, xr, y0, yb); } // peste peretii incaperilor
 
       if (vedere === 'sisteme' && stare === 'masurat') {
         var nr = 0;
@@ -519,6 +524,7 @@
         stanga.appendChild(col);
       }
       panoul(); legendaDesen();
+      if (usi && !compact) { legenda.appendChild(listaUsi()); }
       if (cheie) { focus(cheie); }
       if (pasSim >= 0) { aratapas(); }
       if (tranzitie) { tranzitie = false; radacina.querySelector('.dgc-leg').classList.add('intra'); }
@@ -602,6 +608,40 @@
       if (!compact && latime < 900) { sim.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
     }
 
+    /* ---------- usile clientului (pasul «poveste») ---------- */
+    function usiEtaj(g, n, xr, y0, yb) {
+      var aici = usi.filter(function (u) { return u.etaj === n; });
+      if (!aici.length) { return false; }
+      var loc = (G0.x + G0.w - xr - 4) / Math.max(5, aici.length);
+      var w = Math.min(compact ? 11 : 20, loc * 0.78), hh = (yb - y0) * 0.8;
+      aici.forEach(function (u, i) {
+        var x = xr + 3 + i * loc, y = yb - hh - 1, acum = usi.indexOf(u) === usaAcum;
+        var d = s('g', { 'class': 'dgc-usa u-' + (u.stare || 'gol') + (acum ? ' acum' : ''), 'data-scena': u.id }, g);
+        dreptunghi(d, x, y, w, hh, 'dgc-toc');
+        if (u.stare === 'merge') { poli(d, [[x, y], [x + w * 0.28, y + hh * 0.12], [x + w * 0.28, y + hh * 0.92], [x, y + hh]], 'dgc-canat'); }
+        else if (u.stare === 'scapa') { dreptunghi(d, x, y, w * 0.68, hh, 'dgc-canat'); }
+        else if (u.stare !== 'nevazut') { dreptunghi(d, x, y, w, hh, 'dgc-canat'); cerc(d, x + w * 0.76, y + hh * 0.55, compact ? 0.8 : 1.4, 'dgc-maner'); }
+        if (acum) { silueta(d, x + w * (u.stare === 'merge' ? 0.62 : 0.34), yb - 1, hh * 0.82); }
+      });
+      return true;
+    }
+    function silueta(g, cx, baza, inalt) {
+      var r = inalt * 0.17, l = inalt * 0.3, o = s('g', { 'class': 'dgc-client' }, g);
+      cerc(o, cx, baza - inalt + r, r, 'dgc-client-cap');
+      s('path', { d: 'M' + (cx - l) + ' ' + baza + 'v' + (-inalt * 0.38) + 'a' + l + ' ' + l + ' 0 0 1 ' + (2 * l) + ' 0v' + (inalt * 0.38) + 'z', 'class': 'dgc-client-corp' }, o);
+    }
+    function listaUsi() {
+      var z = h('div', 'dgc-usi'), ol = h('ol'), CL = DG.client;
+      z.appendChild(h('h5', null, CL.T.usi));
+      usi.forEach(function (u, i) {
+        var li = h('li', 'u-' + (u.stare || 'gol'), u.nume + ': ' + (u.stare ? CL.STARE[u.stare] : CL.T.fara));
+        if (i === usaAcum) { li.setAttribute('aria-current', 'step'); }
+        ol.appendChild(li);
+      });
+      z.appendChild(ol);
+      return z;
+    }
+
     var obs = null;
     if (window.ResizeObserver) {
       obs = new ResizeObserver(function () { if (el.clientWidth && Math.abs(el.clientWidth - latime) > 2) { randeaza(); } });
@@ -618,6 +658,10 @@
         oprireSim(); tranzitie = v !== vedere; vedere = v; randeaza();
       },
       simuleaza: simuleaza,
+      usi: function (l, k) {
+        if (!l && !usi) { return; }
+        usi = l; usaAcum = k; randeaza();
+      },
       distruge: function () { oprireSim(); if (obs) { obs.disconnect(); } el.textContent = ''; }
     };
     if (compact) { var n0 = etajNou(null, S); if (n0 != null) { curent = n0; } }

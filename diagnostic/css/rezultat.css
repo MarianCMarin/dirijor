@@ -117,3 +117,5 @@
 .rzv .rg-cover h1{color:#fff} /* .rzv h1 batea culoarea copertei raportului (contrast 1,47) */
 .rzv-sari button,.rzv-ingust button{min-height:44px}
 .rzv-raport,.rzv-s{scroll-margin-top:84px} /* antetul lipit sus nu mai acopera titlul la salt */
+.rzv-client h3{margin:4px 0 6px}
+.rzv-client .rzv-reparatie{font-weight:600}

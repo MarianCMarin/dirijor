@@ -418,6 +418,22 @@
     if (lat && root.DG.cladire) { boxSus = h('div', { class: 'rzv-hero-cladire' }); cap.appendChild(boxSus); }
     pagina.appendChild(cap);
 
+    /* 1b. povestea clientului: usa principala (restul sunt in raport si email) */
+    var cl = S.client;
+    if (cl) {
+      var CL = root.DG.client, X0 = CL.T, sc = sectiune('client', X0.titlu);
+      if (cl.toate) { sc.appendChild(p('rzv-usa-toate', X0.toate)); }
+      else {
+        var u = cl.principala;
+        sc.appendChild(h('p', { class: 'rzv-eticheta', text: u.nume + ' · ușa ' + CL.STARE[u.stare] }));
+        sc.appendChild(h('h3', { text: u.titlu }));
+        sc.appendChild(p('rzv-mic', X0.raspuns + u.raspuns));
+        sc.appendChild(p(null, u.usa));
+        sc.appendChild(p('rzv-reparatie', X0.reparatie + u.reparatie));
+      }
+      pagina.appendChild(sc);
+    }
+
     /* 2. timpul */
     var t = m.timp, s = sectiune('timp', t.titlu);
     var st1 = h('div'), st2 = h('div', { class: 'rzv-valoare' });

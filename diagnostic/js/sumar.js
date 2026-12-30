@@ -9,6 +9,7 @@
   var C = node ? require('./coeficienti.js') : root.DG.coef;
   var K = node ? require('./continut.js') : root.DG.continut;
   var M = node ? require('./motor.js') : root.DG.motor;
+  var CL = node ? require('./client.js') : root.DG.client;
 
   var SL = C.general.saptamani_pe_luna.valoare;
   var ORE = { '1': [0, 1, 2], '2-5': [2, 3.5, 5], '5-10': [5, 7.5, 10], '10-20': [10, 15, 20], '20+': [20, 20, 20] };
@@ -477,6 +478,7 @@
       prima: { tip: prima.tip, id: prima.id, motive: prima.motive, net: prima.net, control: prima.control, pasi: prima.pasi, etape: prima.etape, departament: departamentPrima(prima, acts, etaje) },
       dorinta: DORINTE.indexOf(a.dorinta) >= 0 ? a.dorinta : null,
       vreau: a.vreau || null,
+      client: CL.rezumat(a), // doar texte; nicio ora sau suma din scene
       vreau_alt: a.vreau === 'altceva' && a.vreau_alt ? String(a.vreau_alt).replace(/\s+/g, ' ').trim().slice(0, 120) : '',
       simulare: calcSimulare(sector, etaje),
       implementare: prima.impl,
@@ -556,6 +558,7 @@
       ' | Dependență: ' + S.dependenta.nivel +
       ' | Blocaje: ' + (S.blocaje.map(function (b) { return b.id; }).join(', ') || 'niciunul') +
       ' | Vrea: ' + (S.dorinta || '-') +
+      (S.client ? ' | Client: ' + CL.textScurt(S.client) : '') +
       (S.vreau ? ' | Pentru afacere: ' + S.vreau + (S.vreau_alt ? ' „' + S.vreau_alt + '”' : '') : '') +
       ' | Prima: ' + S.prima.tip + (numePrima ? ', ' + numePrima.nume : '') +
       ' | Recuperabil: ' + (r.motiv ? r.motiv : r.lo + '-' + r.hi + ' h') +

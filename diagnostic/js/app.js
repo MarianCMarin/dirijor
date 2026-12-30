@@ -6,14 +6,14 @@
    onDiscutie(), schimba(pas), reia()}). */
 (function () {
   'use strict';
-  var C = DG.continut, U = C.ui, T = U.v3, K = DG.config, F = DG.flux, M = DG.motor;
+  var C = DG.continut, U = C.ui, T = U.v3, K = DG.config, F = DG.flux, M = DG.motor, CL = DG.client;
   var reduse = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mqMobil = window.matchMedia('(max-width: 1060px)');
 
   var a = {};
   var S = null;
   // act = indexul activitatii de la pasul «act»; editare = omul a venit din rezultat ca sa schimbe un raspuns
-  var st = { ecran: 'start', act: 0, editare: false, deblocat: false, nume: '', timer: null, rezultatVazut: false, cladire: null, sertar: false, semne: null, nou: [], mesaj: null };
+  var st = { ecran: 'start', act: 0, scena: 0, editare: false, deblocat: false, nume: '', timer: null, rezultatVazut: false, cladire: null, sertar: false, semne: null, nou: [], mesaj: null };
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---------------------------------------------------------------- utilitare */
@@ -94,18 +94,45 @@
       st.mesaj = numai ? [T.nume_noi, [7, 6].map(function (n) { return S.etaje.filter(function (e) { return e.nivel === n; })[0].nume; }).join(' · ')] : [numeEtaj(ch[0].e), stareEtaj(ch[0].e, f) || T.fara_date];
     }
     var total = f.ore ? umple(T.total, { h: f.ore.total.mid }) : '';
+    var z = $('banda-etaje');
+    z.textContent = '';
+    z.classList.toggle('banda-usi', st.ecran === 'poveste');
+    if (st.ecran === 'poveste') { bandaUsi(z); return; }
     var mesaj = st.mesaj || [T.cladire, U.harta_sub];
     $('banda-ce').textContent = C.acorda(mesaj[0]);
     $('banda-ore').textContent = C.acorda(mesaj[1] + (total ? ' · ' + total : ''));
-    var z = $('banda-etaje');
-    z.textContent = '';
     S.etaje.slice().sort(function (x, y) { return y.nivel - x.nivel; }).forEach(function (e) {
       z.appendChild(h('span', { class: 'et et-' + e.stare + (e.blocaje.length ? ' et-blocaj' : '') + (st.nou.indexOf(e.nivel) >= 0 ? ' et-nou' : ''), 'data-nivel': String(e.nivel) }));
     });
   }
+  /* ---- usile clientului (pasul «poveste») */
+  // scena de acum; la «ce te-a oprit», usa principala
+  function scenaAcum(usi) {
+    if (st.scena < usi.length) return st.scena;
+    var p = CL.pierderi(a)[0];
+    return p ? CL.IDS.indexOf(p.id) : usi.length - 1;
+  }
+  // starea in cuvinte, sub variante (nu le impinge): usa de acum, sau cea de dinainte cat inca nu ai raspuns
+  function textUsaScena(k) {
+    var usi = CL.usi(a), u = usi[k] && usi[k].stare ? usi[k] : usi[k - 1];
+    return u && u.stare ? u.nume + ': ușa ' + CL.STARE[u.stare] : '';
+  }
+  // pe telefon banda ramane la aceeasi inaltime: in locul etajelor, cele 8 usi si clientul la usa de acum
+  function bandaUsi(z) {
+    var usi = CL.usi(a), k = scenaAcum(usi), u = usi[k], inainte = k > 0 ? usi[k - 1] : null;
+    $('banda-ce').textContent = 'Ușa ' + (k + 1) + ' din ' + usi.length;
+    $('banda-ore').textContent = u.stare ? CL.STARE[u.stare] : (inainte && inainte.stare ? 'ușa ' + k + ': ' + CL.STARE[inainte.stare] : CL.T.fara);
+    usi.forEach(function (x, i) {
+      z.appendChild(h('span', { class: 'usa usa-' + (x.stare || 'gol') + (i === k ? ' usa-acum' : ''), 'data-scena': x.id }, i === k ? h('span', { class: 'usa-om' }) : null));
+    });
+  }
   function actualizeaza() {
     sumar();
-    if (st.cladire) st.cladire.actualizeaza(S);
+    if (st.cladire) {
+      st.cladire.actualizeaza(S);
+      var usi = st.ecran === 'poveste' ? CL.usi(a) : null;
+      st.cladire.usi(usi, usi ? scenaAcum(usi) : null);
+    }
     banda();
   }
 
@@ -127,7 +154,10 @@
 
   /* ---------------------------------------------------------------- navigare */
   function indexPas(id) { return F.PASI.indexOf(id); }
-  function idPas() { return st.ecran === 'act' ? 'act_' + (st.act + 1) : st.ecran; }
+  function idPas() {
+    if (st.ecran === 'poveste') return st.scena < CL.IDS.length ? 'poveste_' + (st.scena + 1) : 'poveste_oprit';
+    return st.ecran === 'act' ? 'act_' + (st.act + 1) : st.ecran;
+  }
   function linkRaport() { // #r= doar daca motorul stie forma v3 ({ok, a}); altfel nu punem un link care nu se reface
     try { var c = M.codeaza(a), d = M.decodeaza(c); return d.ok && d.a ? '#r=' + c : ''; } catch (e) { return ''; }
   }
@@ -140,9 +170,15 @@
       var n = (a.activitati || []).length;
       st.act = Math.max(0, Math.min(n - 1, o.act != null ? o.act : F.primaActivitate(a)));
     }
+    if (id === 'poveste') {
+      var r = a.poveste || {};
+      var prima = CL.IDS.filter(function (x) { return !r[x]; })[0];
+      var ultima = CL.complet(a) && CL.pierderi(a).length ? CL.IDS.length : CL.IDS.length - 1;
+      st.scena = Math.max(0, Math.min(ultima, o.scena != null ? o.scena : (prima ? CL.IDS.indexOf(prima) : ultima)));
+    }
     if (id === 'rezultat') { st.editare = false; a._gata = true; inAsteptare = true; scrie(); }
     if (o.istoric !== false) {
-      try { history.pushState({ id: id, act: st.act }, '', location.pathname + location.search + (id === 'rezultat' && st.deblocat ? linkRaport() : '')); } catch (e) { /* fara history */ }
+      try { history.pushState({ id: id, act: st.act, scena: st.scena }, '', location.pathname + location.search + (id === 'rezultat' && st.deblocat ? linkRaport() : '')); } catch (e) { /* fara history */ }
     }
     deseneaza();
     window.scrollTo(0, 0);
@@ -151,6 +187,7 @@
     if (t && id !== 'start') { // cititorul de ecran afla intrebarea noua si pasul
       var live = $('stare-live');
       var txt = (indexPas(id) >= 0 ? $('progres-text').textContent + '. ' : '') + t.textContent;
+      if (id === 'poveste') txt += '. ' + $('banda-ce').textContent + '. ' + $('banda-ore').textContent;
       live.textContent = '';
       setTimeout(function () { live.textContent = txt; }, 40);
     }
@@ -163,6 +200,16 @@
       if (!F.actGata(a, act[st.act])) return;
       eveniment('diag_pas', { pas: idPas() });
       if (st.act + 1 < act.length) { mergi('act', { act: st.act + 1 }); return; }
+    } else if (id === 'poveste') {
+      if (st.scena < CL.IDS.length) {
+        if (!(a.poveste && a.poveste[CL.IDS[st.scena]])) return;
+        eveniment('diag_pas', { pas: idPas() });
+        if (st.scena + 1 < CL.IDS.length) { mergi('poveste', { scena: st.scena + 1 }); return; }
+        if (!F.valid('poveste', a)) { mergi('poveste', { scena: CL.complet(a) ? CL.IDS.length : null }); return; }
+      } else {
+        if (!F.valid('poveste', a)) return;
+        eveniment('diag_pas', { pas: idPas() });
+      }
     } else {
       if (!F.valid(id, a)) return;
       eveniment('diag_pas', { pas: id });
@@ -174,15 +221,16 @@
   }
   function inapoi() {
     if (st.ecran === 'act' && st.act > 0) { mergi('act', { act: st.act - 1 }); return; }
+    if (st.ecran === 'poveste' && st.scena > 0) { mergi('poveste', { scena: st.scena - 1 }); return; }
     if (st.editare && F.primulPas(a) === 'rezultat') { mergi('rezultat'); return; }
     var i = indexPas(st.ecran);
     if (i <= 0) { mergi('start'); return; }
-    mergi(F.PASI[i - 1], { act: (a.activitati || []).length - 1 });
+    mergi(F.PASI[i - 1], { act: (a.activitati || []).length - 1, scena: CL.IDS.length });
   }
   function schimba(pas) { st.editare = true; mergi(pas, { act: 0 }); }
 
   /* ---------------------------------------------------------------- desenare */
-  var ECRANE = { sector: ecranUnic, marime: ecranUnic, activitati: ecranActivitati, ore: ecranOre, act: ecranAct, greseli: ecranMultiplu, opriri: ecranMultiplu, vreau: ecranUnic, dorinta: ecranUnic };
+  var ECRANE = { sector: ecranUnic, marime: ecranUnic, poveste: ecranPoveste, activitati: ecranActivitati, ore: ecranOre, act: ecranAct, greseli: ecranMultiplu, opriri: ecranMultiplu, vreau: ecranUnic, dorinta: ecranUnic };
   function deseneaza() {
     var id = st.ecran, i = indexPas(id), rez = id === 'rezultat';
     document.body.className = 'dg-' + (id === 'start' ? 'start' : (rez ? 'rezultat' : 'flux'));
@@ -314,6 +362,34 @@
       grup.appendChild(lb);
     });
     return sectiune(pas, '', antet(d.titlu, d.ajutor), grup, libBloc, deCe(d.de_ce), h('div', { class: 'q-nav' }, buton, h('p', { class: 'taste', text: U.taste })));
+  }
+
+  /* ---- povestea clientului: o scena pe ecran, o atingere duce la urmatoarea; apoi, daca e cazul, «ce te-a oprit» */
+  function ecranPoveste(pas) {
+    var oprit = st.scena >= CL.IDS.length, k = st.scena;
+    var s = oprit ? null : CL.lista(a.sector, a.marime)[k];
+    var nume = oprit ? 'q-oprit' : 'q-scena-' + s.id;
+    var ales = oprit ? a.oprit : a.poveste && a.poveste[s.id];
+    var optiuni = oprit ? Object.keys(CL.OPRIT).map(function (v) { return { v: v, eticheta: CL.OPRIT[v] }; }) : s.variante;
+    var grup = h('div', { class: 'opt-lista', role: 'radiogroup', 'aria-labelledby': 'q-titlu' });
+    var stare = h('p', { class: 'q-usa', text: oprit ? '' : textUsaScena(k) });
+    var alege = function (v) {
+      if (oprit) raspunde('oprit', v); else raspunde('scena', { id: s.id, v: v });
+      marcheaza(grup, function (x) { return x === v; });
+      if (!oprit) stare.textContent = textUsaScena(k);
+      clearTimeout(st.timer);
+      st.timer = setTimeout(urmator, reduse ? 80 : 420);
+    };
+    optiuni.forEach(function (o, n) {
+      var lb = optiune('radio', nume, o, n, ales === o.v, alege);
+      var inp = lb.querySelector('input');
+      if (inp.checked) inp.addEventListener('click', function () { alege(o.v); });
+      grup.appendChild(lb);
+    });
+    var sec = sectiune(pas, 'ecran-poveste', antet(oprit ? CL.T.oprit : s.titlu, '', CL.T.serie + (oprit ? '' : ' · ' + (k + 1) + ' din ' + CL.IDS.length)),
+      grup, stare, h('div', { class: 'q-nav' }, h('p', { class: 'taste', text: U.taste })));
+    sec.setAttribute('data-scena', oprit ? 'oprit' : s.id);
+    return sec;
   }
 
   /* ---- activitati: cele ale domeniului, «Alte activitati» si una scrisa liber; cel mult 4 */
@@ -496,7 +572,7 @@
     // nu sarim peste un pas fara raspuns (de exemplu dupa schimbarea domeniului)
     var p = F.primulPas(a);
     if (p !== 'rezultat' && !(id === 'rezultat' && a._gata) && (id === 'rezultat' || indexPas(id) > indexPas(p))) id = p;
-    mergi(id, { istoric: false, act: s.act });
+    mergi(id, { istoric: false, act: s.act, scena: s.scena });
   });
 
   function init() {

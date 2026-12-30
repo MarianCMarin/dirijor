@@ -1691,6 +1691,7 @@
   var OPT_LISTA = { idei: 'idei', frane: 'frane', extern: 'extern' };
   var OPT_NUMAR = { tarif_eu: 100000, tarif_om: 100000, pierdute10: 10, val_client: 10000000 };
   var ACT_MAX = 9;
+  var CL = (typeof module !== 'undefined' && module.exports && typeof require === 'function') ? require('./client.js') : root.DG.client;
   var VREAU = ['promovare', 'calitate', 'furnizori', 'extindere', 'fonduri', 'lansare', 'clienti', 'oameni', 'altceva'];
 
   function esteRaspunsV3(x) {
@@ -1722,6 +1723,11 @@
     });
     if (DORINTE.indexOf(a.dorinta) >= 0) { o.dz = a.dorinta; }
     if (VREAU.indexOf(a.vreau) >= 0) { o.vr = a.vreau; } // doar alegerea; textul liber nu intra in link
+    // povestea clientului: cate un indice de varianta pe scena («-» = fara raspuns), in ordinea scenelor
+    var pv = CL.IDS.map(function (id) { var i = CL.VALORI[id].indexOf((a.poveste || {})[id]); return i < 0 ? '-' : String(i); }).join('');
+    if (/\d/.test(pv)) { o.pv = pv; }
+    var po = Object.keys(CL.OPRIT).indexOf(a.oprit);
+    if (po >= 0) { o.po = po; }
     var opt = {};
     Object.keys(OPT_SCALAR).forEach(function (k) { if (L[OPT_SCALAR[k]].indexOf(a[k]) >= 0) { opt[k] = a[k]; } });
     Object.keys(OPT_LISTA).forEach(function (k) { var l = (Array.isArray(a[k]) ? a[k] : []).filter(function (v) { return L[OPT_LISTA[k]].indexOf(v) >= 0; }); if (l.length) { opt[k] = l; } });
@@ -1741,7 +1747,7 @@
       return v.slice();
     }
     var a = { activitati: [], ore_act: {}, cine_act: {}, pondere_act: {}, mod_act: {}, incidente: [], opriri: [] };
-    Object.keys(o).forEach(function (k) { if (['v', 's', 'm', 'ac', 'oa', 'cn', 'pd', 'md', 'in', 'op', 'dz', 'vr', 'opt', 'lv'].indexOf(k) < 0) { rau(k, 'cheie_necunoscuta'); } });
+    Object.keys(o).forEach(function (k) { if (['v', 's', 'm', 'ac', 'oa', 'cn', 'pd', 'md', 'in', 'op', 'dz', 'vr', 'pv', 'po', 'opt', 'lv'].indexOf(k) < 0) { rau(k, 'cheie_necunoscuta'); } });
     if (o.s !== undefined) { if (L.sectoare.indexOf(o.s) >= 0) { a.sector = o.s; } else { rau('s'); } }
     if (o.m !== undefined) { if (L.marimi.indexOf(o.m) >= 0) { a.marime = o.m; } else { rau('m'); } }
     if (o.ac !== undefined) {
@@ -1764,6 +1770,13 @@
     if (o.op !== undefined) { a.opriri = listaDin(o.op, L.opriri, 'op'); }
     if (o.dz !== undefined) { if (DORINTE.indexOf(o.dz) >= 0) { a.dorinta = o.dz; } else { rau('dz'); } }
     if (o.vr !== undefined) { if (VREAU.indexOf(o.vr) >= 0) { a.vreau = o.vr; } else { rau('vr'); } }
+    if (o.pv !== undefined) {
+      if (typeof o.pv === 'string' && o.pv.length === CL.IDS.length && CL.IDS.every(function (id, i) { return o.pv[i] === '-' || (/\d/.test(o.pv[i]) && CL.VALORI[id][+o.pv[i]] !== undefined); })) {
+        a.poveste = {};
+        CL.IDS.forEach(function (id, i) { if (o.pv[i] !== '-') { a.poveste[id] = CL.VALORI[id][+o.pv[i]]; } });
+      } else { rau('pv'); }
+    }
+    if (o.po !== undefined) { var cheiOprit = Object.keys(CL.OPRIT); if (cheiOprit.indexOf(cheiOprit[o.po]) === o.po) { a.oprit = cheiOprit[o.po]; } else { rau('po'); } }
     if (o.opt !== undefined) {
       if (!obi(o.opt)) { rau('opt', 'nu_obiect'); }
       else {

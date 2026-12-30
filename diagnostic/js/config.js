@@ -11,6 +11,10 @@
     PRODUCTIE_ACTIVA: true,
     URL_TEST: 'http://127.0.0.1:8772/diagnostic',
     URL_PRODUCTIE: '/api/formular',
+    // Emailul cu raportul. false = nu exista expeditor: formularul nu promite niciun email.
+    EMAIL_ACTIV: false,
+    // Link https de programare. Gol = butonul nu apare.
+    LINK_PROGRAMARE: '',
     // Decizia lui Marian (26.12.2026): telefonul e optional. Pune true ca sa devina obligatoriu.
     TELEFON_OBLIGATORIU: false,
     // Timp minim intre aparitia formularului si trimitere (capcana anti-spam), in milisecunde.
@@ -18,10 +22,9 @@
     PROCESE_MAX: 8,
     VALABILITATE_ZILE: 14,
     STORAGE_KEY: 'dg_v2_raspunsuri',
-    // Durata afisata la start, calculata de unelte/durata.js (modelul de citire). Estimare, nu masurare pe oameni.
+    // Nicio durata pe pagina pana la cronometrare cu oameni; unelte/durata.js e doar un model de estimare.
     // @durata-start
-    DURATA_MINUTE: 3,
-    DURATA_TEXT: '6 întrebări, cam 3 minute'
+    DURATA_TEXT: '' // fara durata pe pagina pana la cronometrare (docs/07, sectiunea 1)
     // @durata-sfarsit
   };
   root.DG = root.DG || {};

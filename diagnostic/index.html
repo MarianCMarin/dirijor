@@ -4,16 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Diagnostic gratuit pentru firma ta - Dirijor</title>
-  <meta name="description" content="6 întrebări, cam 3 minute: vezi pe loc câte ore se duc într-o lună și ce ar putea prelua departamentele AI. Raportul complet e gratuit." />
+  <meta name="description" content="Descoperă cât timp și câte resurse consumă procesele din firma ta, ce ai putea automatiza și de unde merită să începi. Planul complet e gratuit." />
   <link rel="canonical" href="https://dirijorai.com/diagnostic/" />
   <meta property="og:title" content="Diagnostic gratuit pentru firma ta - Dirijor" />
   <meta property="og:url" content="https://dirijorai.com/diagnostic/" />
   <meta property="og:image" content="https://dirijorai.com/og-image.png" />
   <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-  <link href="../fonts.css?v=20261228e" rel="stylesheet" />
-  <link href="../brand.css?v=20261228e" rel="stylesheet" />
-  <link href="css/diagnostic.css?v=20261228e" rel="stylesheet" />
-  <link href="css/raport.css?v=20261228e" rel="stylesheet" />
+  <link href="../fonts.css?v=20261230a" rel="stylesheet" />
+  <link href="../brand.css?v=20261230a" rel="stylesheet" />
+  <link href="css/diagnostic.css?v=20261230a" rel="stylesheet" />
+  <link href="css/raport.css?v=20261230a" rel="stylesheet" />
+  <link href="css/cladire.css?v=20261230a" rel="stylesheet" />
+  <link href="css/rezultat.css?v=20261230a" rel="stylesheet" />
 </head>
 <body class="dg-start">
   <a class="sari" href="#main">Sari la conținut</a>
@@ -31,9 +33,14 @@
 
   <div class="banda-mobil" id="banda-mobil" hidden>
     <div class="banda-mobil-in">
-      <span class="banda-mini" id="banda-mini" aria-hidden="true"></span>
-      <p class="banda-ore" id="banda-ore"></p>
+      <span class="banda-etaje" id="banda-etaje" aria-hidden="true"></span>
+      <div class="banda-text" aria-live="polite">
+        <p class="banda-ce" id="banda-ce"></p>
+        <p class="banda-ore" id="banda-ore"></p>
+      </div>
+      <button type="button" class="banda-btn" id="btn-cladire" aria-expanded="false" aria-controls="sertar"></button>
     </div>
+    <div class="sertar" id="sertar" hidden><div id="cladire-mobil"></div></div>
   </div>
 
   <div class="scena" id="scena">
@@ -41,14 +48,8 @@
       <div id="ecran"></div>
     </main>
 
-    <aside class="panou" id="panou" aria-labelledby="panou-titlu">
-      <div class="panou-in">
-        <h2 class="panou-titlu" id="panou-titlu"></h2><span class="badge-ex" id="panou-exemplu" hidden></span>
-        <p class="panou-sub" id="panou-sub"></p>
-        <div class="panou-harta" id="panou-harta"></div>
-        <div class="panou-ore" id="panou-ore" aria-live="polite"></div>
-        <div id="panou-legenda"></div>
-      </div>
+    <aside class="panou" id="panou">
+      <div class="panou-in" id="cladire-panou"></div>
     </aside>
   </div>
 
@@ -68,16 +69,18 @@
     </div>
   </footer>
 
-  <script src="../masurare.js?v=20261228e"></script>
-  <script src="js/config.js?v=20261228e"></script>
-  <script src="js/continut.js?v=20261228e"></script>
-  <script src="js/coeficienti.js?v=20261228e"></script>
-  <script src="js/motor.js?v=20261228e"></script>
-  <script src="js/flux.js?v=20261228e"></script>
-  <script src="js/harta.js?v=20261228e"></script>
-  <script src="js/trimitere.js?v=20261228e"></script>
-  <script src="js/raport.js?v=20261228e"></script>
-  <script src="js/rezultat.js?v=20261228e"></script>
-  <script src="js/app.js?v=20261228e"></script>
+  <script src="../masurare.js?v=20261230a"></script>
+  <script src="js/config.js?v=20261230a"></script>
+  <script src="js/continut.js?v=20261230a"></script>
+  <script src="js/coeficienti.js?v=20261230a"></script>
+  <script src="js/motor.js?v=20261230a"></script>
+  <script src="js/flux.js?v=20261230a"></script>
+  <script src="js/sumar.js?v=20261230a"></script>
+  <script src="js/cladire.js?v=20261230a"></script>
+  <script src="js/trimitere.js?v=20261230a"></script>
+  <script src="js/raport.js?v=20261230a"></script>
+  <script src="js/texte_rezultat.js?v=20261230a"></script>
+  <script src="js/rezultat.js?v=20261230a"></script>
+  <script src="js/app.js?v=20261230a"></script>
 </body>
 </html>

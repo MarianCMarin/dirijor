@@ -1,0 +1,183 @@
+/* Cladirea clientului. Culori din brand book; coral doar pentru prima zona si drumul comenzii. */
+.dgc{--p:#0F4C4A;--ps:#CFE7DF;--mist:#F2F7F5;--ink:#0E2F2E;--muted:#4A6260;--line:#C9DAD6;--tare:#7A9692;--coral:#FF6B4A;--cs:#FFE6DF;
+  color:var(--ink);font-family:Inter,"Segoe UI",Arial,sans-serif;text-align:left}
+.dgc h3,.dgc h4,.dgc h5{font-family:"Plus Jakarta Sans","Segoe UI",Arial,sans-serif;color:var(--ink);margin:0}
+.dgc h3{font-size:22px;line-height:28px;font-weight:800}
+.dgc h4{font-size:18px;line-height:24px;font-weight:800}
+.dgc h5{font-size:14px;line-height:20px;font-weight:700}
+.dgc p{margin:0}
+.dgc-cap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:8px}
+.dgc-titlu{flex:1 1 280px}
+.dgc-mesaj{color:var(--muted);font-size:15px;line-height:22px;max-width:56ch;margin-top:4px}
+.dgc-bara{display:flex;flex-wrap:wrap;gap:8px}
+.dgc button{font-family:inherit;cursor:pointer;color:var(--ink)}
+.dgc button:focus-visible{outline:2px solid var(--p);outline-offset:2px;box-shadow:none}
+.dgc-comutator{display:inline-flex;padding:3px;background:var(--mist);border:1px solid var(--line);border-radius:12px}
+.dgc .dgc-comutator button{min-height:44px;padding:0 16px;border:0;border-radius:9px;background:transparent;font-size:14px;font-weight:600;color:var(--muted)}
+.dgc .dgc-comutator button[aria-pressed="true"]{background:var(--p);color:#fff}
+.dgc .dgc-btn{min-height:44px;min-width:44px;padding:0 14px;background:#fff;border:1.5px solid var(--p);border-radius:10px;color:var(--p);font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.dgc .dgc-btn:hover{background:var(--ps)}
+.dgc-cladire{display:flex;align-items:flex-start;min-width:0}
+.dgc-lat .dgc-scena{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:start}
+.dgc-svg{display:block;flex:none;overflow:visible}
+.dgc-etaje{list-style:none;margin:0;padding:0;flex:1;min-width:0}
+.dgc-etaje li{height:var(--rand);margin:0;padding:0}
+.dgc .dgc-rand{display:flex;gap:8px;align-items:center;width:calc(100% - 4px);height:calc(var(--rand) - 2px);margin-left:4px;padding:0 4px 0 6px;
+  background:transparent;border:0;border-bottom:1px solid var(--line);border-left:3px solid transparent;text-align:left;overflow:hidden}
+.dgc .dgc-rand:hover{background:var(--mist)}
+.dgc .dgc-rand[aria-expanded="true"]{background:var(--mist);border-left-color:var(--p)}
+.dgc .dgc-rand.prioritar{border-left-color:var(--coral)}
+.dgc .dgc-rand.in-sim{background:var(--cs);border-left-color:var(--coral)}
+.dgc .dgc-rand.trecut{background:var(--mist);border-left-color:var(--coral)}
+.dgc .dgc-rand.in-sim-punctat{border-left:3px dashed var(--coral)}
+.dgc-nume{display:block;font-size:14px;line-height:17px;font-weight:600}
+.dgc-stare{display:block;font-size:12.5px;line-height:15px;font-weight:500;color:var(--muted)}
+.dgc-rand.st-neanalizat .dgc-nume,.dgc-rand.st-in_afara_analizei .dgc-nume{font-weight:500;color:var(--muted)}
+.dgc-semne{display:flex;flex-wrap:wrap;gap:0 4px}
+.dgc-semn{display:inline-block;font-size:11.5px;line-height:14px;font-weight:600;padding:0 5px;border:1px solid var(--tare);border-radius:4px;color:var(--ink)}
+.dgc-semn.coral{background:var(--coral);border-color:var(--coral)}
+.dgc-nr{flex:none;width:22px;height:22px;border:1.5px solid var(--p);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--p)}
+.dgc-rand.st-neanalizat .dgc-nr,.dgc-rand.st-in_afara_analizei .dgc-nr,.dgc-rand.st-gol .dgc-nr{border-color:var(--line);color:var(--muted)}
+.dgc-rand.st-masurat .dgc-nr{background:var(--p);color:#fff}
+.dgc-rand.prioritar .dgc-nr{background:var(--coral);border-color:var(--coral);color:var(--ink)}
+.dgc-text{display:block;min-width:0}
+.dgc-etaje li.dgc-antet{display:flex;flex-direction:column;justify-content:center;padding-left:36px;box-sizing:border-box}
+.dgc-antet strong{font:800 22px/26px "Plus Jakarta Sans","Segoe UI",Arial,sans-serif}
+@media (min-width:600px){
+  .dgc .dgc-rand{gap:12px}
+  .dgc-rand .dgc-nume{font-size:15px}
+  .dgc-rand .dgc-text{display:flex;flex-wrap:wrap;align-items:center;gap:0 10px}
+  .dgc-rand .dgc-text .dgc-nume{flex-basis:100%}
+}
+.dgc-panou{background:var(--mist);border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px}
+.dgc-lat .dgc-panou{margin-top:148px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+.dgc-panou[hidden]{display:none}
+.dgc-panou-cap{display:flex;gap:12px;justify-content:space-between;align-items:flex-start}
+.dgc-mini-nivel{display:block;font-size:12px;line-height:16px;font-weight:600;color:var(--p)}
+.dgc-indemn,.dgc-lipsa{color:var(--muted);font-size:14px;line-height:21px}
+.dgc-panou>.dgc-lipsa{margin-top:10px}
+.dgc .dgc-prima{margin-top:12px;padding:8px 10px;background:var(--cs);border-left:3px solid var(--coral);font-size:14px;line-height:20px;font-weight:600}
+.dgc-sec{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.dgc-sec ul{margin:6px 0 0;padding:0 0 0 18px;font-size:14px;line-height:21px}
+.dgc-sec ul.dgc-act{list-style:none;padding:0}
+.dgc-act li{margin-bottom:8px}
+.dgc-act-nume{display:block;font-weight:600}
+.dgc-legenda{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:12.5px;line-height:16px;color:var(--muted)}
+.dgc-legenda:empty{display:none}
+.dgc-legenda span{display:inline-flex;align-items:center;gap:6px}
+.dgc-sim.plin{margin:4px 0 12px;border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:#fff;font-size:14px;line-height:21px}
+.dgc-sim strong{display:block;margin-top:6px}
+.dgc-sim ol{margin:8px 0 0;padding-left:20px}
+.dgc-sim li{color:var(--ink);padding:1px 0}
+.dgc-sim li.urmeaza{color:var(--muted)}
+.dgc-sim li.acum{background:var(--cs);border-radius:4px;padding:2px 6px}
+.dgc-sim li.final{background:var(--ps);border-radius:4px;padding:2px 6px}
+.dgc-sim .dgc-btn{margin-top:10px}
+.dgc-sim .dgc-btn[hidden]{display:none}
+@media (max-width:599px){
+  .dgc-sim:not(.static) li:not(.acum):not(.final) span{display:none}
+}
+.dgc-insigna{display:inline-block;background:var(--p);color:#fff;font-size:12px;line-height:18px;font-weight:600;padding:2px 8px;border-radius:5px}
+
+/* compact: sub 40% din inaltimea telefonului */
+.dgc-compact .dgc-cladire{gap:14px;align-items:center}
+.dgc-mini{flex:1;min-width:0}
+.dgc-mini .dgc-nume{font-size:16px;line-height:20px;margin:2px 0}
+.dgc-mini .dgc-semn{margin-top:4px}
+.dgc-mini-butoane{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dgc .dgc-sageata{padding:0;width:44px}
+.dgc .dgc-det{padding:0 10px}
+.dgc-ic{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+
+/* desen */
+.dgc svg polygon,.dgc svg rect,.dgc svg circle,.dgc svg path,.dgc svg polyline,.dgc svg ellipse{vector-effect:non-scaling-stroke}
+.dgc svg polyline{fill:none}
+.dgc-spate{fill:#fff}
+.dgc-lateral{fill:#E4EEEB}
+.dgc-podea{fill:#EDF4F2}
+.st-masurat .dgc-spate{fill:var(--ps)}
+.st-identificat .dgc-spate{fill:#E4F1ED}
+.st-masurat .dgc-lateral,.st-identificat .dgc-lateral{fill:#A9CFC4}
+.st-masurat .dgc-podea,.st-identificat .dgc-podea{fill:#B9DACF}
+.st-neanalizat .dgc-spate,.st-in_afara_analizei .dgc-spate{fill:#FAFCFB}
+.st-neanalizat .dgc-lateral,.st-in_afara_analizei .dgc-lateral{fill:var(--mist)}
+.dgc-lumina{fill:#fff;opacity:.6}
+.dgc-lampa{stroke:#fff;stroke-width:3}
+.dgc-mobila{fill:#fff;stroke:var(--tare);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+.dgc-mobila polyline{fill:none}
+.dgc-mobila .plin{fill:var(--ps)}
+.st-masurat .dgc-mobila,.st-identificat .dgc-mobila{stroke:var(--p);stroke-width:1.3}
+.st-masurat .dgc-mobila .plin,.st-identificat .dgc-mobila .plin{fill:var(--p)}
+.st-neanalizat .dgc-mobila{stroke:var(--line);fill:none}
+.st-neanalizat .dgc-mobila .plin{fill:none}
+.dgc-despartitor{fill:#fff;fill-opacity:.6;stroke:var(--line);stroke-width:1}
+.st-masurat .dgc-despartitor,.st-identificat .dgc-despartitor{stroke:var(--tare)}
+.dgc-exterior{fill:var(--p);stroke:var(--ink);stroke-width:.8}
+.dgc-geam{fill:#3D7673}
+.st-masurat .dgc-geam{fill:var(--ps)}
+.dgc-placa{fill:var(--ink)}
+.dgc-placa-lat{fill:#06201F}
+.dgc-contur{fill:none;stroke:var(--p);stroke-width:1}
+.st-neanalizat .dgc-contur,.st-in_afara_analizei .dgc-contur{stroke:var(--line)}
+.dgc-etaj.ales .dgc-contur{stroke:var(--ink);stroke-width:2.5}
+.dgc-etaj.prioritar .dgc-contur,.dgc-etaj.in-sim .dgc-contur{stroke:var(--coral);stroke-width:3}
+.dgc-etaj.trecut .dgc-contur{stroke:var(--coral);stroke-width:2}
+.dgc-etaj.in-sim-punctat .dgc-contur{stroke:var(--coral);stroke-width:2.5;stroke-dasharray:6 4}
+.dgc-etaj.in-sim .dgc-spate,.dgc-etaj.trecut .dgc-spate{fill:var(--cs)}
+.dgc-control,.dgc-ok{display:none}
+.control .dgc-control,.aprobat .dgc-ok{display:inline}
+.dgc-control-fond{fill:var(--ink);stroke:#fff;stroke-width:1.5}
+.dgc-control-bif{stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.dgc-tinta{fill:transparent;cursor:pointer}
+.dgc-etaj:hover .dgc-contur{stroke-width:2}
+.dgc-teren{stroke:var(--tare);stroke-width:1.5}
+.dgc-fundatie{fill:var(--line)}
+.dgc-acoperis{fill:var(--ps);stroke:var(--p);stroke-width:1}
+.dgc-turn{fill:#E8F3F0;stroke:var(--p);stroke-width:2}
+.dgc-turn-lat{fill:var(--p);stroke:var(--ink);stroke-width:1}
+.dgc-turn-capac{fill:var(--ink)}
+.dgc-montant{stroke:var(--tare);stroke-width:1}
+.dgc-ecran-mare{fill:var(--p)}
+.dgc-grafic{stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
+.dgc-mobila.dgc-mobila-tu{stroke:var(--ink);stroke-width:1.5}
+.dgc-mobila.dgc-mobila-tu .plin{fill:var(--ink)}
+.dgc-firma{fill:var(--p);stroke:#fff;stroke-width:1.5}
+.dgc-tu{font:800 19px "Plus Jakarta Sans","Segoe UI",Arial,sans-serif;fill:#fff;text-anchor:middle}
+.dgc-compact .dgc-tu{font-size:10px}
+.dgc-antena{stroke:var(--ink);stroke-width:1.5}
+.dgc-far{fill:var(--ps);stroke:var(--ink);stroke-width:1.5}
+.dgc-centru.in-sim .dgc-turn,.dgc-centru.aprobat .dgc-turn{stroke:var(--coral);stroke-width:4;fill:var(--cs)}
+.dgc-lift{fill:var(--mist);stroke:var(--tare);stroke-width:1}
+.dgc-cablu{stroke:var(--tare);stroke-width:1.2}
+.dgc-prag{fill:var(--ink)}
+.dgc-om{stroke:var(--p);stroke-width:1.6;fill:#fff}
+.om-tu{fill:var(--p)}
+.om-neconfirmat{stroke-dasharray:2 2}
+.dgc-om-plin{fill:var(--p)}
+.dgc-leg path{fill:none;stroke-linecap:round}
+.dgc-leg{pointer-events:none}
+.dgc-posibil{stroke:var(--tare);stroke-dasharray:1 4}
+.dgc-spre-tu{stroke:var(--p);opacity:.92}
+.dgc-spre-tu.coral{stroke:var(--coral);opacity:1}
+.dgc-dunga{stroke:#fff}
+.dgc-nod-tu,.dgc-nod{fill:var(--ink);stroke:#fff;stroke-width:1.5}
+.dgc-rupt{fill:#fff}
+.dgc-rupt-bara{stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+.dgc-intre{stroke:var(--p)}
+.dgc-intre.subtire{stroke:var(--tare)}
+.dgc-spre-aprobare{stroke:var(--p);stroke-dasharray:4 4}
+.dgc-drum{stroke:var(--coral)}
+.dgc-flux{stroke:var(--p);stroke-width:1.4}
+.dgc-manager{fill:var(--ink)}
+.dgc-agent{fill:#fff;stroke:var(--p);stroke-width:1.6}
+.dgc-aprobare{fill:#fff;stroke:var(--ink);stroke-width:1.8}
+.prioritar .dgc-flux{stroke:var(--ink)}
+.dgc-blocaj{fill:var(--ink);stroke:#fff;stroke-width:1.5}
+.dgc-blocaj-bara{stroke:#fff;stroke-width:2}
+.dgc-cab{fill:var(--coral);fill-opacity:.85;stroke:var(--ink);stroke-width:1}
+.dgc-cabina{transition:transform .8s ease-in-out}
+.dgc-leg.intra{animation:dgc-intra .6s ease-out both}
+@keyframes dgc-intra{from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.dgc-cabina{transition:none}.dgc-leg.intra{animation:none}}
+/* Telefoane inguste: acelasi text mai mic, ca numele etajului sa nu fie taiat. */
+@media (max-width:379px){.dgc .dgc-rand{gap:5px;padding:0 0 0 3px}.dgc .dgc-nume{font-size:12px;line-height:14px}.dgc .dgc-stare{font-size:11px;line-height:12px}.dgc .dgc-semn{font-size:10.5px;line-height:12px}.dgc .dgc-nr{width:18px;height:18px;font-size:11px}}

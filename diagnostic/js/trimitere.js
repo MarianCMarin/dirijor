@@ -70,6 +70,20 @@
     try { return new URLSearchParams(root.location.search).get('mao') === '1'; } catch (e) { return false; }
   }
 
+  // modulele de calcul se cer la nevoie: formularul merge si fara ele (mod test)
+  function modul(nume, fisier) { return node ? require(fisier) : (root.DG && root.DG[nume]); }
+
+  // raspunsurile, Sumarul si codul unui lead. Textul «alta» nu intra in cod si nu pleaca.
+  function date(l) {
+    var M = modul('motor', './motor.js'), SM = modul('sumar', './sumar.js');
+    var cod = l.raport || '';
+    var a = l.a || null;
+    if (!a && cod && M) { var d = M.decodeaza(cod); if (d.ok) a = d.a; }
+    if (!cod && a && M) cod = M.codeaza(a);
+    var S = l.S || (a && SM ? SM.construieste(a) : null);
+    return { cod: cod, S: S, SM: SM };
+  }
+
   // Forma ceruta de Worker-ul /api/formular (dirijor-formular): campuri text, fiecare taiat la 2000 de caractere.
   // Linkul raportului sta primul in mesaj, ca sa nu fie taiat niciodata.
   function pentruWorker(l) {
@@ -77,14 +91,20 @@
     try { utm = JSON.parse(root.sessionStorage.getItem('mao_utm') || '{}'); } catch (e) { /* fara sessionStorage */ }
     var baza = root.location ? root.location.origin + root.location.pathname : 'https://dirijorai.com/diagnostic/';
     var mk = l.marketing || {};
-    var parti = ['Raport: ' + baza + '#r=' + (l.raport || ''),
-      'Mesaje in plus: ' + (mk.acord ? 'DA, bifat la ' + mk.la + ' («' + mk.text + '»)' : 'nu')];
-    if (l.discutie) parti.push('CERE DISCUTIE 1:1. Intervale: ' + (l.intervale || []).map(function (i) { return i.zi + ' ' + i.parte; }).join('; '));
+    var d = date(l);
+    var url = baza + '#r=' + d.cod;
+    var intervale = (l.intervale || []).map(function (i) { return i.zi + ' ' + i.parte; });
+    var mesaj = d.S ? d.SM.rezumatLead(d.S, { url: url, cere: !!l.discutie, intervale: intervale, marketing: !!mk.acord })
+      : 'Raport: ' + url + ' | 1:1: ' + (l.discutie ? 'da, ' + intervale.join(', ') : 'nu') + ' | Marketing: ' + (mk.acord ? 'da' : 'nu');
+    // dovada acordului (momentul bifei), doar daca incape
+    var dovada = mk.acord && mk.la ? ' (bifat la ' + mk.la + ')' : '';
+    if (mesaj.length + dovada.length < 2000) mesaj += dovada;
     var out = {
       nume: l.nume, email: l.email, telefon: l.telefon || '',
       tip: l.discutie ? 'diagnostic, cere discutie' : (l.completat ? 'diagnostic, raport completat' : 'diagnostic'), interes: 'diagnostic',
-      firma: 'Diagnostic dirijorai.com', domeniu: l.sector || '', angajati: l.marime || '',
-      sursa: l.sursa || 'direct', mesaj: parti.join(' | '), website: ''
+      firma: 'Diagnostic dirijorai.com',
+      domeniu: l.sector || (d.S && d.S.firma.sector) || '', angajati: l.marime || (d.S && d.S.firma.marime) || '',
+      sursa: l.sursa || 'direct', mesaj: mesaj, website: ''
     };
     ['utm_source', 'utm_medium', 'utm_campaign'].forEach(function (n) { out[n] = utm[n] || ''; });
     return out;
@@ -95,20 +115,32 @@
     l.la = new Date().toISOString();
     if (K.MOD === 'productie') {
       if (!K.PRODUCTIE_ACTIVA || !K.URL_PRODUCTIE) return Promise.reject(new Error('productie_dezactivata'));
-      return post(K.URL_PRODUCTIE, pentruWorker(l)).then(function () { return { ok: true, mod: 'productie', trimis: true }; });
+      return post(K.URL_PRODUCTIE, pentruWorker(l)).then(function (email) { return { ok: true, mod: 'productie', trimis: true, email: email }; });
     }
+    var cod = date(l).cod;
+    if (cod) l.raport = cod;
+    delete l.a; delete l.S;
     leaduri.push(l);
     try { console.info('[diagnostic:test] lead pastrat doar in memorie', mascheaza(l)); } catch (e) { /* fara consola */ }
     if (esteLocal() && cuMao()) {
-      return post(K.URL_TEST, l).then(function () { return { ok: true, mod: 'test', trimis: true }; });
+      return post(K.URL_TEST, l).then(function (email) { return { ok: true, mod: 'test', trimis: true, email: email }; });
     }
     return Promise.resolve({ ok: true, mod: 'test', trimis: false });
   }
 
+  // Intoarce starea emailului spusa de server: 'trimis', 'eroare' sau undefined (serverul nu trimite email).
   function post(url, corp) {
     if (typeof fetch !== 'function') return Promise.reject(new Error('fara_fetch'));
     return fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corp), mode: 'cors', credentials: 'omit' })
-      .then(function (r) { if (!r.ok) throw new Error('http_' + r.status); return r; });
+      
+      .then(function (r) {
+        if (!r.ok) throw new Error('http_' + r.status);
+        var corpRaspuns;
+        try { corpRaspuns = r.json(); } catch (e) { return undefined; }
+        return Promise.resolve(corpRaspuns).then(function (j) {
+          return j && typeof j.email_trimis === 'boolean' ? (j.email_trimis ? 'trimis' : 'eroare') : undefined;
+        }, function () { return undefined; }); // raspuns fara JSON: leadul a ajuns, despre email nu stim
+      });
   }
 
   var trimitere = { valideaza: valideaza, mascheaza: mascheaza, trimite: trimite, telefonCurat: telefonCurat, pentruWorker: pentruWorker, leaduri: leaduri };

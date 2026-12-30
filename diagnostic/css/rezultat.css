@@ -1,0 +1,119 @@
+/* rezultat.css - ecranul de rezultat v3. Culorile vin din brand.css. Coral doar pe butonul principal. */
+.rzv{max-width:1080px;margin:0 auto;padding:0 14px 56px;overflow-wrap:break-word}
+.rzv [hidden]{display:none!important}
+.rzv h1,.rzv h2,.rzv h3{font-family:var(--font-display);color:var(--ink)}
+.rzv h2{font-size:24px;line-height:30px;font-weight:800;margin-bottom:12px}
+.rzv h3{font-size:17px;line-height:24px;font-weight:700;margin:22px 0 8px}
+.rzv p{margin:0 0 10px}
+.rzv ul,.rzv ol{margin:0 0 12px 20px}
+.rzv li{margin-bottom:6px}
+.rzv-hero{background:var(--mist);border-radius:20px;padding:14px 16px 6px}
+.rzv .rzv-eticheta{font-size:13px;font-weight:600;color:var(--ink-muted);margin-bottom:6px}
+.rzv h1{font-weight:800;margin-bottom:8px}
+.rzv-cifra{font-size:68px;line-height:72px;color:var(--petrol);letter-spacing:-.02em}
+.rzv-unitate{font-size:28px;line-height:34px;color:var(--petrol)}
+.rzv-h1-sub{display:block;font-size:19px;line-height:25px}
+.rzv .rzv-h1-gol{font-size:28px;line-height:34px}
+.rzv-cifre{margin:6px 0 14px;border-top:1px solid var(--line)}
+.rzv-cifre>div{padding:9px 0;border-bottom:1px solid var(--line)}
+.rzv-cifre dt{font-size:13px;line-height:18px;font-weight:600;color:var(--ink-muted)}
+.rzv-cifre dd{font-family:var(--font-display);font-size:21px;line-height:27px;font-weight:700}
+.rzv-cifre dd .rzv-mic{display:block;font-family:var(--font-text);font-weight:400}
+.rzv-cifre dd.rzv-motiv{font-family:var(--font-text);font-size:15px;line-height:21px;font-weight:400}
+.rzv .rzv-mic,.rzv-mic{font-size:13px;line-height:18px;color:var(--ink-muted)}
+.rzv .rzv-mare{font-family:var(--font-display);font-size:19px;line-height:27px;font-weight:700}
+.rzv .rzv-intro{font-weight:600}
+.rzv .rzv-atentie{border-left:3px solid var(--error);padding-left:10px;font-size:14px;line-height:20px}
+.rzv .rzv-btn{width:100%;margin:4px 0 8px;text-align:center}
+.rzv details summary{cursor:pointer;color:var(--petrol);font-weight:600;min-height:44px;display:flex;align-items:center;gap:6px}
+.rzv details summary::before{content:'+'}
+.rzv details[open] summary::before{content:'-'}
+.rzv-camp{margin:0 0 12px}
+.rzv-camp label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.rzv input[type=text],.rzv input[type=email],.rzv input[type=tel],.rzv input[type=number]{width:100%;min-height:48px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--white);border:1.5px solid var(--line-strong);border-radius:var(--r-sm)}
+.rzv input[aria-invalid=true]{border-color:var(--error)}
+.rzv .rzv-eroare{color:var(--error);font-size:14px;line-height:20px;margin:4px 0}
+.rzv-form,.rzv-deschis{background:var(--mist);border-radius:var(--r-lg);padding:18px;margin:10px 0 18px;scroll-margin-top:12px}
+.rzv-acord{display:flex;gap:10px;align-items:flex-start;margin:4px 0 12px;font-size:14px;line-height:20px}
+.rzv-acord input{width:22px;height:22px;flex:none;accent-color:var(--petrol)}
+.rzv .rzv-capcana{position:absolute;left:-9999px;width:1px;height:1px;min-height:0;opacity:0}
+.rzv-rand{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+.rzv-comutator{display:inline-flex;border:1.5px solid var(--petrol);border-radius:var(--r-sm);overflow:hidden;margin:4px 0 10px}
+.rzv-comutator button{min-height:44px;padding:8px 18px;border:0;background:var(--white);color:var(--petrol);font:inherit;font-weight:600;cursor:pointer}
+.rzv-comutator button[aria-pressed=true]{background:var(--petrol);color:var(--white)}
+.rzv-desen{scroll-margin-top:12px}
+.rzv-insigna{display:inline-block;border:1.5px dashed var(--line-strong);border-radius:6px;padding:0 8px;font-size:12px;font-weight:600;color:var(--ink-muted)}
+/* in diagnostic.html zona are deja margini */
+.rezultat-zona .rzv{padding-left:0;padding-right:0}
+.dg-rezultat .rezultat-zona{padding-top:8px}
+.rzv .rzv-recup dd{font-size:27px;line-height:33px;font-weight:800;color:var(--petrol)}
+.rzv-ingust{background:var(--white);border-radius:var(--r-sm);padding:10px 12px;margin:4px 0 10px;font-size:14px;line-height:20px}
+.rzv .rzv-ingust p{margin:0}
+.rzv-ingust button,.rzv-sari button{background:none;border:0;padding:0;min-height:40px;font:inherit;font-weight:600;color:var(--petrol);text-decoration:underline;cursor:pointer}
+.rzv .rzv-sari{display:flex;flex-wrap:wrap;gap:0 18px;font-size:14px;margin:0}
+.rzv-hero .rzv-form,.rzv-hero .rzv-deschis{background:var(--white)}
+.rzv-s{padding:40px 0 24px}
+.rzv .rzv-s>h2{font-size:28px;line-height:34px;margin-bottom:16px}
+.rzv-bara{display:flex;gap:3px;height:28px;border-radius:8px;overflow:hidden;margin-bottom:10px}
+.rzv-bara span{flex-basis:0;min-width:6px}
+.rzv-b-antreprenor{background:var(--petrol)}
+.rzv-b-echipa{background:var(--line-strong)}
+.rzv-b-necunoscut{background:repeating-linear-gradient(45deg,var(--line),var(--line) 4px,var(--white) 4px,var(--white) 8px)}
+.rzv .rzv-legenda,.rzv .rzv-act,.rzv .rzv-firul,.rzv .rzv-blocaje{list-style:none;margin-left:0;padding:0}
+.rzv-legenda{display:flex;flex-wrap:wrap;gap:4px 18px;font-weight:600;font-size:14px}
+.rzv-legenda i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.rzv .rzv-act li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:12px 14px;margin-bottom:6px;background:var(--mist);border-radius:var(--r-sm)}
+.rzv-act b{grid-column:1/-1}
+.rzv .rzv-dep{font-weight:700;font-size:18px}
+.rzv-act span{font-size:14px;color:var(--ink-muted)}
+@media (max-width:480px){.rzv .rzv-act li{grid-template-columns:1fr}.rzv-act em{justify-self:start}}
+.rzv-act em{font-style:normal;font-size:12px;font-weight:600;border:1px solid var(--line-strong);border-radius:20px;padding:0 9px;align-self:center}
+.rzv .rzv-valoare{border:1.5px solid var(--line);border-radius:var(--r-lg);padding:4px 18px 10px;margin-top:14px;align-self:start}
+.rzv-comanda{margin:6px 0 14px}
+.rzv-comanda p{margin-bottom:8px}
+/* firul: zona petrol, pasi legati printr-o linie */
+.rzv-fir{background:var(--petrol);color:var(--white);border-radius:20px;padding:30px 18px 10px;margin-top:20px}
+.rzv .rzv-fir h2,.rzv .rzv-fir h3,.rzv .rzv-fir h4{color:var(--white)}
+.rzv .rzv-fir .rzv-mic,.rzv .rzv-fir .rzv-eticheta{color:var(--petrol-soft)}
+.rzv .rzv-pas{position:relative;padding:0 0 26px 22px;margin:0;border-left:2px solid var(--petrol-soft)}
+.rzv .rzv-pas:last-child{border-left-color:transparent}
+.rzv-pas::before{content:'';position:absolute;left:-9px;top:2px;width:16px;height:16px;border-radius:50%;background:var(--petrol-soft);border:3px solid var(--petrol)}
+.rzv .rzv-pas h3{font-size:23px;line-height:30px;margin:0 0 12px}
+.rzv h4{font-size:14px;margin:14px 0 6px}
+.rzv .rzv-blocaje li{border-top:1px solid #FFFFFF33;padding:9px 0;margin:0}
+.rzv-blocaje b,.rzv-blocaje span{display:block}
+.rzv-fir .rzv-form,.rzv-fir .btn-line{color:var(--ink)}
+.rzv .rzv-fir .btn-line{color:var(--petrol)}
+.rzv .rzv-fir .rzv-form h2{color:var(--ink)}
+.rzv .rzv-fir .rzv-form .rzv-mic{color:var(--ink-muted)}
+.rzv-fir a{color:inherit}
+.rzv-final .rzv-discutie{background:var(--mist);border-radius:var(--r-lg);padding:4px 18px 10px}
+.rzv .rzv-discutie h3{font-size:21px;line-height:27px}
+.rzv-unelte{border-top:1px solid var(--line);padding-top:8px}
+.rzv-unelte summary{font-size:15px}
+.rzv-unelte .btn{font-size:14px;min-height:44px;padding:8px 14px}
+.rzv select{width:100%;min-height:48px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--white);border:1.5px solid var(--line-strong);border-radius:var(--r-sm)}
+.rzv-raport{border-top:2px solid var(--petrol);margin-top:24px;scroll-margin-top:12px}
+@media (min-width:700px){
+  .rzv-cifre{display:grid;grid-template-columns:1fr 1.3fr;gap:0 24px}
+  .rzv .rzv-btn{width:auto;white-space:nowrap}
+  .rzv-coloane{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 26px}
+  .rzv-fir{padding:40px 36px 14px}
+}
+@media (min-width:960px){
+  .rzv-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center;padding:30px}
+  .rzv-hero-cladire{background:var(--white);border-radius:var(--r-lg);padding:14px;box-shadow:var(--shadow)}
+  .rzv-cifra{font-size:104px;line-height:104px}
+  .rzv-unitate{font-size:36px}
+  .rzv .rzv-cifre{grid-template-columns:1fr}
+  .rzv .rzv-doua{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
+  .rzv .rzv-valoare{margin-top:0}
+  .rzv .rzv-firul{display:block}
+  .rzv .rzv-pas{display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:24px}
+  .rzv .rzv-pas>*{grid-column:2}
+  .rzv .rzv-pas>.rzv-eticheta{grid-column:1;grid-row:1/span 12;font-size:16px;line-height:22px}
+  .rzv .rzv-pas h3{font-size:30px;line-height:37px}
+}
+.rzv .rg-cover h1{color:#fff} /* .rzv h1 batea culoarea copertei raportului (contrast 1,47) */
+.rzv-sari button,.rzv-ingust button{min-height:44px}
+.rzv-raport,.rzv-s{scroll-margin-top:84px} /* antetul lipit sus nu mai acopera titlul la salt */

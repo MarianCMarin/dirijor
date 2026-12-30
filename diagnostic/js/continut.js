@@ -5553,10 +5553,10 @@
       "alternativa": "h2",
       "motiv_alegere": "Are cel mai bun scor fără risc de credibilitate și nu induce frică. h2 rămâne ca întrebare în formular.",
       "titlu": "Ce din firma ta ar putea merge și fără tine?",
-      "subtitlu": "6 întrebări, cam 3 minute. Vezi pe loc câte ore se duc într-o lună și ce ar putea prelua un departament AI.",
+      "subtitlu": "Descoperă cât timp și câte resurse consumă procesele din firma ta, ce ai putea automatiza și de unde merită să începi. Dirijor te învață și te ghidează să construiești tu, fără programare, departamente AI care preiau din munca repetată, iar tu aprobi. Nu e un program pe care îl cumperi și nu face treaba în locul tău.",
       "nota": "Estimările diferă de la firmă la firmă și nu sunt promisiuni de rezultat.",
       "buton": "Începe diagnosticul gratuit",
-      "sub_buton": "Fără cont. Primul rezultat apare pe ecran, fără date de contact. Raportul complet e gratuit și îți cere nume și email; telefonul e opțional.",
+      "sub_buton": "Fără cont. Primul rezultat apare pe ecran, fără date de contact. Planul complet e gratuit și îți cere nume și email; telefonul e opțional.",
       "durata_text": "De obicei {minute} minute.",
       "nota_raport": "Raportul complet e gratuit și cere nume și email; telefonul e opțional."
     },
@@ -5575,7 +5575,7 @@
             "id": "email",
             "eticheta": "Email",
             "obligatoriu": true,
-            "de_ce": "Aici îți trimitem linkul raportului, ca să-l poți redeschide."
+            "de_ce": "Aici îți trimitem diagnosticul complet și planul, ca să le poți reciti."
           },
           {
             "id": "telefon",
@@ -5727,9 +5727,9 @@
       "start": {
         "harta_nota": "Fiecare loc din orchestră e un departament. Vezi cine îl ține azi.",
         "pasi": [
-          "Răspunzi la 6 întrebări, în cam 3 minute.",
-          "Vezi pe loc orele pierdute și prima automatizare.",
-          "Raportul complet, gratuit, îl primești cu nume și email."
+          "Spui cum lucrează firma ta, alegând din variante.",
+          "Vezi pe loc orele pe activități și prima automatizare.",
+          "Ceri, dacă vrei, planul complet: ce poți automatiza, în ce ordine și cum începi."
         ]
       },
       "sector": {
@@ -5762,7 +5762,7 @@
         "durata_reper": "Reper de lucru: {minute} de minute pentru o {unitate_sg}.",
         "min": "min",
         "chip_numar": "{n}",
-        "linie": "≈ {ore} ore pe {perioada}",
+        "linie": "circa {ore} ore pe {perioada}",
         "linie_luna": "circa {ore} ore pe lună",
         "linie_lipsa": "Alege cât de des și vezi cât se adună.",
         "linie_reper": "cu reperul nostru de {minute} minute",
@@ -6130,7 +6130,7 @@
           "echipa": "Echipa",
           "impartit": "Împărțit",
           "nimeni": "Nimeni",
-          "neanalizat": "Neanalizat",
+          "neanalizat": "Nu ne-ai spus despre el",
           "ai": "Departament AI"
         },
         "legenda_linii": "Linia de la «Tu» arată cât execuți direct. Cu departamente AI devine linie de aprobare.",
@@ -6475,6 +6475,63 @@
     Object.keys(baza).forEach(function (k) { rez[k] = baza[k]; });
     if (sup) Object.keys(sup).forEach(function (k) { rez[k] = sup[k]; });
     return sec && sec === continut.sectoare.sanatate ? pacientiTot(rez) : rez;
+  };
+
+  continut.ui.v3 = {
+    "progres": "Pasul {n} din {total}",
+    "q_activitati": "Ce activități îți consumă cel mai mult timp?",
+    "alte": "Alte activități",
+    "alte_inchide": "Ascunde celelalte activități",
+    "alta": "Altă activitate, scrisă de tine",
+    "ore_solo": "Timpul tău, într-o săptămână obișnuită.",
+    "ore_exact": "Scriu cifra exactă",
+    "ore_exact_et": "Ore pe săptămână (cel mult {max})",
+    "nu_stiu": "Nu știu",
+    "act_eticheta": "Activitatea {n} din {total}",
+    "act_cine": "Cine o face?",
+    "cine": {
+      "eu": "Eu",
+      "echipa": "Echipa",
+      "amandoi": "Și eu, și echipa"
+    },
+    "act_pondere": "Cât faci tu din ea?",
+    "pondere": {
+      "0.25": "Cam un sfert",
+      "0.5": "Cam jumătate",
+      "0.75": "Cam trei sferturi",
+      "nustiu": "Nu știu"
+    },
+    "act_mod": "Cum se face azi?",
+    "mod": {
+      "manual": "De mână",
+      "partial": "O parte merge în program",
+      "auto": "Merge aproape singură",
+      "nustiu": "Nu știu"
+    },
+    "memento": "La final, răspunsurile tale se adună într-un plan pentru firma ta.",
+    "q_dorinta": "Dacă ai putea recupera 10 ore în fiecare săptămână, ce ai face cu ele?",
+    "aj_dorinta": "Alege ce contează cel mai mult acum.",
+    "dorinta": {
+      "familie": "Aș petrece mai mult timp cu familia",
+      "dezvoltare": "Aș dezvolta afacerea",
+      "clienti": "Aș atrage mai mulți clienți",
+      "presiune": "Aș reduce presiunea asupra mea și a echipei",
+      "vacanta": "Aș pleca în vacanță fără să depindă totul de mine",
+      "venit_nou": "Aș construi o nouă sursă de venit"
+    },
+    "cladire": "Clădirea firmei tale",
+    "cladire_vezi": "Clădirea",
+    "etaj": "Etajul {n}",
+    "parter": "Parter",
+    "fara_ore": "ales, încă fără ore",
+    "fara_date": "Încă fără date",
+    "un_blocaj": "1 blocaj",
+    "blocaje": "{n} blocaje",
+    "nume_noi": "Etajele au primit numele firmei tale",
+    "total": "total {h} h",
+    "h_luna": "{h} h/lună",
+    "link_vechi": "Link mai vechi: unele răspunsuri lipsesc.",
+    "cladire_ascunde": "Închide"
   };
 
   root.DG = root.DG || {};

@@ -695,3 +695,33 @@ body.dg-rezultat .scena{display:none}
     @keyframes sc-urca { from { transform: translateY(24px); } to { transform: none; } }
   }
 }
+
+/* ---- v3: cladirea langa intrebari, pasul «act», ore exacte */
+.panou-in{max-height:calc(100vh - 104px);overflow:auto;padding:20px 18px}
+.q-eticheta{font-size:14px;line-height:20px;font-weight:600;color:var(--ink-muted);margin-top:14px}
+.q-memento{font-size:15px;line-height:22px;color:var(--ink-muted);background:var(--mist);border-radius:10px;padding:10px 14px;margin-top:14px}
+.act-bloc[hidden],.exact[hidden],.alta-bloc[hidden],.sertar[hidden],.opt-lista[hidden]{display:none}
+.camp-ore{max-width:160px;display:block;margin-top:6px}
+.banda-etaje{display:flex;flex-direction:column;gap:2px;width:46px;flex:none;border-top:5px solid var(--petrol);border-bottom:2px solid var(--ink);padding:2px 0}
+.banda-etaje .et{display:block;height:5px;background:var(--line);border-radius:1px;position:relative}
+.banda-etaje .et-masurat{background:var(--petrol)}
+.banda-etaje .et-identificat{background:linear-gradient(90deg,var(--petrol) 50%,var(--line) 50%)}
+.banda-etaje .et-in_afara_analizei{opacity:.45}
+.banda-etaje .et-blocaj::after{content:"";position:absolute;right:-6px;top:0;width:4px;height:5px;background:var(--ink)}
+.banda-etaje .et-nou{background:var(--coral);opacity:1;animation:et-nou .5s ease-in-out 3}
+@keyframes et-nou{50%{transform:scaleX(1.25)}}
+@media (prefers-reduced-motion:reduce){.banda-etaje .et-nou{animation:none}}
+.banda-mobil-in{gap:14px;padding-top:6px;padding-bottom:6px}
+.banda-text{flex:1;min-width:0}
+.banda-ce{font:700 15px/20px var(--font-display);color:var(--ink)}
+.banda-mobil-in .banda-ore{font-size:14px;line-height:18px;font-weight:600;text-align:left}
+.banda-btn{min-height:44px;padding:0 14px;background:#fff;border:1.5px solid var(--petrol);border-radius:10px;color:var(--petrol);font:600 14px/20px inherit;cursor:pointer;flex:none}
+.sertar{position:absolute;left:0;right:0;top:100%;max-height:40vh;overflow:auto;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 12px 18px -10px #0E2F2E40;padding:10px 18px}
+/* pe desktop toata cladirea incape langa intrebare */
+.panou{margin-top:16px;top:80px}
+.panou-in{max-height:calc(100vh - 92px);padding:14px 18px}
+.panou .dgc-cap:has(.dgc-bara) .dgc-mesaj{display:none}
+.link-vechi{max-width:920px;margin:16px auto 0}
+/* ferestre scunde: cladirea se micsoreaza ca parterul sa ramana pe ecran (cladire.js ramane neschimbat) */
+@media (min-width:1061px) and (max-height:1040px){.panou .dgc-cladire{zoom:.86}}
+@media (min-width:1061px) and (max-height:880px){.panou .dgc-cladire{zoom:.74}}

@@ -1,96 +1,94 @@
-/* texte_rezultat.js - toate textele ecranului de rezultat (v3). {x} se inlocuieste in rezultat.js.
+/* texte_rezultat.js - toate textele ecranului de rezultat (v4). {x} se inlocuieste in rezultat.js.
    Script clasic: window.DG.texte_rezultat si module.exports. Textele asteapta aprobarea lui Marian. */
 (function (root) {
   'use strict';
   var T = {
-    cta: 'Vreau planul de automatizare al firmei mele',
+    /* ecranul de rezultat v4 (docs/13, secțiunea 6). Concluziile și motivele vin din Sumar. */
+    cta: {
+      departament_scop: 'Vreau planul pentru {scop}', departament: 'Vreau planul pentru „{dep}”',
+      scop: { clienti: 'mai mulți clienți', promovare: 'promovare constantă', lansare: 'lansare', extindere: 'extindere', oameni: 'o echipă mai liberă', calitate: 'calitate constantă', furnizori: 'furnizori ținuți sub control', fonduri: 'finanțare' },
+      de_departajat: 'Vreau planul și cum aleg între cele două',
+      optimizare: 'Vreau pașii pentru această îmbunătățire',
+      pastreaza: 'Vreau planul de reevaluare', pastreaza_volum: 'Vreau planul pentru mai mult volum',
+      masoara: 'Vreau experimentul de 7 zile', masoara_clienti: 'Vreau planul de 7 zile pentru clienți'
+    },
     hero: {
       eticheta: 'Rezultatul tău · estimare',
-      titlu_ore: 'pe lună se duc în activitățile alese',
-      titlu_ore_minim: 'pe lună, cel puțin, se duc în activitățile alese',
-      plaja: 'Din răspunsuri, între {lo} și {hi}.',
-      valoare: 'Valoarea acestui timp',
-      pe_luna: '{suma} pe lună',
-      pe_luna_mid: 'în jur de {suma} pe lună',
-      intre: 'Între {lo} și {hi}.',
-      recuperabil: 'Ai putea recupera',
-      recup_mijloc: 'în jur de {mid} pe lună',
-      recup_interval: 'Între {lo} și {hi}, după cum arată lucrurile la tine.',
-      recup_pana: 'Până la {hi}, după cum arată lucrurile la tine.',
-      recup_pana_luna: 'până la {hi} pe lună',
-      recup_nota: 'După ce fluxul e construit și verificat.',
-      mic: 'Câștigul posibil e mic. Nu ți-am recomanda să automatizezi ceva acum.',
-      fara_cifre: 'Încă nu putem spune câte ore se duc',
-      fara_cifre_sub: 'Fără ore, orice cifră ar fi inventată. Planul pornește de la o săptămână de notat timpul.',
-      ingust_mod: 'Între cifra mică și cea mare e o diferență mare, pentru că nu știm cum se face azi: {activitate}.',
-      ingust_mod_buton: 'Spune cum se face azi',
-      ingust_preg: 'Între cifra mică și cea mare e o diferență mare. Câteva răspunsuri despre cât de ordonată e informația o micșorează.',
-      ingust_preg_buton: 'Spune-ne cât de ordonată e informația',
-      ingust_ore: 'Între cifra mică și cea mare e o diferență mare, pentru că orele sunt date pe intervale. O cifră mai exactă o micșorează.',
-      ingust_ore_buton: 'Scrie orele mai exact',
-      sari_raspunsuri: 'Schimbă un răspuns', sari_precizie: 'Fă estimarea mai precisă',
-      sub_cta: 'Rezultatul de aici rămâne liber. Planul complet îl deschizi cu nume și email.'
+      ore: 'Ore declarate pe lună', ore_minim: 'Ore declarate pe lună, minimum', valoare: 'Valoarea lor pe lună', recuperabil: 'Recuperabil pe lună', oportunitate: 'Principala oportunitate',
+      intre: '{lo} - {hi}', tu: 'tu', echipa: 'echipă', necunoscut: 'neîmpărțit', recup_nestiut: 'Încă nu știm', recup_mic: 'puțin', sub_ora: 'sub o oră',
+      tarif: '{eu} lei/oră la tine, {om} la echipă', tarif_solo: '{eu} lei/oră', ipoteza: 'ipoteza noastră, schimb-o cu a ta', tarif_al_tau: 'tarifele tale', schimba: 'Schimbă tariful',
+      eroare_ore: 'cifrele de verificat',
+      pastreaza: 'Păstrezi procesul', masoara: 'Măsurare 7 zile',
+      sub_cta: 'Rezultatul rămâne liber. Planul se deschide cu nume și email.',
+      recalculat: 'Recalculat cu varianta nouă a diagnosticului.',
+      rafineaza: 'Fă rezultatul mai precis'
+    },
+    schimbare: {
+      titlu: 'Ce s-a schimbat după răspunsurile noi', inainte: 'Înainte', acum: 'Acum',
+      aceeasi: 'Concluzia rămâne aceeași. Cifrele de pe pagină sunt actualizate.'
+    },
+    oportunitati: {
+      titlu: 'Ce oportunități ai', nimic: 'Din răspunsuri nu reiese încă o oportunitate clară.', mai: 'Încă {n}', ramane: 'rămâne la tine',
+      detalii: '+ Detalii',
+      categorii: { comercial: 'Dezvoltare comercială', resurse: 'Optimizarea resurselor', capacitate: 'Creșterea capacității', autonomie: 'Mai puțină dependență de tine' },
+      incredere: { declarat: 'din ce ai declarat', partial: 'date parțiale', insuficient: 'date insuficiente' },
+      usi: 'Uși prin care poate pleca un client', usa: '{nume}: ușa {stare}',
+      cota: '{pct}% din ore: {nume}', cine: 'Ore pe lună: tu {eu}, echipa {om}', usi_cota: '{n} din {total} uși pot lăsa un client să plece'
+    },
+    azi: {
+      titlu: 'Azi față de posibil', titlu_masoara: 'Ce măsori în 7 zile',
+      tu: 'La tine', echipa: 'La echipă', total: 'Azi, declarat', posibil: 'Se poate elibera',
+      ore_luna: '{n} pe lună',
+      anual: 'În aceleași condiții, {luna} pe lună înseamnă {an} pe an, adică {zile} de lucru.',
+      nepierdut: 'Timpul declarat nu e tot pierdut. O parte e chiar munca firmei.',
+      fara_valori: 'Încă nu sunt cifre de pus aici.',
+      neimpartit: 'Pentru {n} din timpul recuperabil nu știm cine face treaba.',
+      indicatori: 'Ce notezi', proces: 'Procesul de urmărit: {proces}.',
+      notiuni: 'Cinci lucruri diferite',
+      valoare: 'Valoarea timpului declarat', recuperabil: 'Timp recuperabil', cheltuieli: 'Cheltuieli reduse efectiv', venit: 'Venit ipotetic', profit: 'Profit ipotetic',
+      cheltuieli_text: 'necunoscute; timpul eliberat nu taie singur o plată',
+      venit_gol: 'apare doar dacă completezi un scenariu cu cifrele tale', profit_gol: 'cere și marja, și costul în plus',
+      pe_luna: '{suma} pe lună', scenariu: '{suma} pe lună, scenariu „{nume}” cu ipotezele tale',
+      necunoscut: 'încă nu putem spune'
+    },
+    departament: {
+      titlu: 'Departamentul tău AI', alege: 'Alege varianta pe care o vezi', titlu_optimizare: 'Ce îmbunătățești', titlu_pastreaza: 'Cu ce continui', titlu_masoara: 'Un departament posibil', exemplu: 'Exemplu, după ce ai cifrele',
+      de_ce: 'De ce', de_ce_nu: 'De ce nu altceva', schimba: 'Ce ar schimba alegerea', zile: 'Zilele {zile}',
+      preia: 'Ce poate prelua un șablon sau un sistem', ramane: 'Ce rămâne la om'
+    },
+    rafinare: { titlu: 'Fă rezultatul mai precis', intro: 'Câteva întrebări alese după ce am găsit. Prima poate schimba recomandarea.', grup: 'Întrebările {n}' },
+    final: {
+      titlu: 'Planul complet', intro: 'Prioritățile și etapele, într-un singur loc.',
+      discutie_titlu: 'Verificăm împreună cifrele tale',
+      discutie_departament: 'Pornim de la „{dep}” și verificăm cifrele pe cum lucrezi de fapt.',
+      discutie_de_departajat: 'Stabilim cifra care desparte cele două variante.',
+      discutie_optimizare: 'Vedem cum arată îmbunătățirea la tine, fără să construiești mai mult decât trebuie.',
+      discutie_pastreaza: 'Verificăm dacă există alt loc care merită schimbat.',
+      discutie_masoara: 'Stabilim ce merită notat în cele 7 zile și cum.',
+      discutie: 'Discuția e individuală, cu Marian sau Raluca. Dacă programul nu ți se potrivește, îți spunem.',
+      discutie_buton: 'Vreau o discuție individuală'
+    },
+    metoda: {
+      titlu: 'Cum am calculat', tarife: 'Tarifele pe oră', limite: 'Limitele estimării',
+      intro: 'Orele sunt declarate de tine pe săptămână și trecute pe lună. Recuperabilul scade verificarea și întreținerea. Alegerea compară departamentele pe mai multe criterii, fără un scor unic.',
+      rand: '{nume}: {ore}, {cine}', ore: '{n} pe lună declarate', fara_ore: 'fără ore', cine: { eu: 'le faci tu', echipa: 'le face echipa', amandoi: 'tu și echipa' }, cine_lipsa: 'nu știm cine le face',
+      nu_stim: 'Ce nu știm încă: {lista}.',
+      tarife_explicatie: 'Tarifele de pornire sunt ipoteza noastră. Schimbă-le cu ale tale și cifrele se refac.',
+      tarife_sursa: ['Formula: salariul brut pe lună plus 2,25% contribuția angajatorului, de 12 ori, împărțit la 1.800 de ore lucrate pe an.', '136 lei, ora antreprenorului: brut de 20.000 lei, ales de noi, cu reper un ghid de salarii Hays 2025 pentru manager de marketing (17.000-25.600 lei).', '59 lei, ora unui om din echipă: brut de 8.700 lei (muncă de birou), ales de noi între salariile medii pe domenii din septembrie 2026.', '89 lei, dacă lucrezi singur: brut de 13.100 lei (specialist), ales de noi din același tabel.', 'Surse: contribuția de 2,25% e cea legală; salariile pe domenii sunt de pe salariucalculator.ro, care citează INS. Orele lucrate pe an sunt estimarea noastră.'],
+      tarif_eu: 'Ora ta (lei)', tarif_om: 'Ora unui om din echipă (lei)', tarife_aplica: 'Refă cifrele', tarif_eroare: 'Scrie un număr mai mare ca zero.'
     },
     motiv: {
-      titlu: 'Cât s-ar putea recupera: încă nu putem spune',
       fara_ore: 'Nu știm orele niciunei activități.',
       prea_multe_necunoscute: 'Lipsesc orele la cel puțin jumătate dintre activități.',
-      ore_neplauzibile: 'Orele trec peste ce pot lucra oamenii din firmă. Verifică răspunsurile de la ore.',
+      ore_neplauzibile: 'Orele trec peste ce pot lucra oamenii din firmă.',
       doar_alta: 'Ai ales doar „altă activitate”, iar pe ea nu o putem estima.'
     },
     avertismente: {
-      suprapunere_posibila: 'Două dintre activități se pot suprapune. Dacă ai numărat aceeași oră de două ori, totalul real e mai mic.',
+      suprapunere_posibila: 'Două dintre activități se pot suprapune, deci totalul real poate fi mai mic.',
       ore_neplauzibile: 'Orele par prea multe pentru câți sunteți. Verifică-le înainte să te bazezi pe cifre.',
       ore_lipsa: 'Unele activități nu au ore, așa că nu intră în total.',
       ore_invalide: 'Un număr de ore nu a putut fi folosit.',
       link_vechi: 'Link mai vechi: unele răspunsuri lipsesc.'
-    },
-    timp: {
-      titlu: 'Unde se duc orele',
-      tu: 'Din acestea, {tu} sunt la tine și {echipa} la echipă.',
-      tu_tot: 'Tot acest timp e al tău. Nu are cine să-l preia azi.',
-      tu_zero: 'Din ce ai ales, orele sunt la echipă, nu la tine.',
-      echipa_zero: 'Din ce ai ales, orele confirmate sunt la tine.',
-      neconfirmat: 'Pentru {nec} nu știm cum se împart între tine și echipă, așa că nu le punem nici la tine, nici la echipă.',
-      nepierdut: 'Nu tot timpul ăsta e pierdut. O parte e chiar munca firmei și rămâne de făcut.',
-      declarat: 'Ai spus: {ore} pe săptămână', declarat_sub2: 'Ai spus: sub 2 ore pe săptămână', declarat_peste: 'Ai spus: peste 20 de ore pe săptămână', declarat_interval: 'Ai spus: {i} ore pe săptămână',
-      legenda: { antreprenor: 'La tine', echipa: 'La echipă', necunoscut: 'Împărțire necunoscută' },
-      cine: { eu: 'tu', echipa: 'echipa', amandoi: 'tu și echipa' },
-      cine_lipsa: 'neconfirmat',
-      cine_impartit: 'tu și echipa, împărțire necunoscută',
-      ore_lipsa: 'fără ore',
-      valoare_titlu: 'Ce înseamnă „valoarea timpului”',
-      valoare: 'Am înmulțit orele cu un tarif pe oră: {eu} pentru ora ta și {om} pentru ora unui om din echipă. Arată cât cântăresc orele. Nu este o economie și nu este profit.',
-      valoare_solo: 'Am înmulțit orele cu {eu} pe oră. Arată cât cântărește timpul tău. Nu este o economie și nu este profit.',
-      impartire: 'La tine: {tu}. La echipă: {echipa}.',
-      necunoscut_lei: 'Orele cu împărțire necunoscută: între {lo} și {hi}, după cine le face.',
-      tarife_buton: 'Schimbă tarifele',
-      tarife_explicatie: 'Tarifele de pornire sunt estimări de lucru. Pune cât valorează o oră la tine în firmă și cifrele se refac.',
-      tarif_eu: 'Ora ta (lei)', tarif_om: 'Ora unui om din echipă (lei)', tarife_aplica: 'Refă cifrele',
-      tarif_eroare: 'Scrie un număr mai mare ca zero.'
-    },
-    fir: { titlu: 'De la ce te ține pe loc la ce ai vrea', opreste: 'Ce se oprește fără tine', elibereaza: 'Ce te-ar putea elibera primul', dorit: 'Ce ți-ai dorit' },
-    blocaje: {
-      titlu: 'Unde se blochează',
-      opriri: 'Când nu ești disponibil:',
-      greseli: 'S-a întâmplat deja:',
-      etaj: 'la {nume}',
-      nimic: 'N-ai bifat niciun blocaj. Poate merge bine, poate nu s-a văzut încă. Nu avem de unde să știm.',
-      nota: 'Un blocaj arată unde doare. Nu îi punem ore pe care nu le-ai declarat.'
-    },
-    dependenta: {
-      titlu: 'Cât depinde firma de tine',
-      mare: 'Mult. Dacă lipsești o zi, o parte din lucruri stă pe loc.',
-      mare_solo: 'Mult. Lucrezi singur, iar când te oprești, se oprește și firma.',
-      medie: 'Parțial. Unele lucruri merg fără tine, altele așteaptă.',
-      mica: 'Puțin. Din răspunsuri, firma merge și când nu ești acolo. Ce merită schimbat ține mai mult de timpul echipei.',
-      necunoscuta: 'Nu știm încă. N-ai spus ce se oprește când lipsești.',
-      nota: 'E o deducție din răspunsurile tale, nu o măsurătoare.'
-    },
-    cladire: {
-      titlu: 'Firma ta, etaj cu etaj',
-      intro: 'Fiecare etaj e o parte din firmă. Aprinse sunt cele despre care ne-ai spus ceva. Apasă pe un etaj pentru detalii.',
-      azi: 'Azi', sisteme: 'Cu sisteme', grup: 'Vederea clădirii'
     },
     simulare: {
       intro: 'Să zicem că spui: „{comanda}”.',
@@ -116,46 +114,6 @@
         servicii: ['Se uită ce întreabă clienții cel mai des.', 'Scrie ciornele de răspuns și de ofertă.', 'Așază documentele în modelul firmei.', 'Pregătește anunțul sau postarea săptămânii.', 'Pregătește facturile, reamintirile și actele.', 'Adună cererile primite și le pune în ordine.', 'Face programul lucrărilor de săptămâna asta.', 'Verifică sumele, numele și termenele înainte să plece ceva.'],
         altele: ['Caută informația de care ai nevoie săptămâna asta.', 'Scrie ciornele de răspuns.', 'Așază materialele într-o formă curată.', 'Pregătește postarea săptămânii.', 'Pregătește actele și reamintirile.', 'Adună cererile primite și le pune în ordine.', 'Face lista de lucrări pe zile.', 'Verifică sumele, numele și termenele înainte să plece ceva.']
       }
-    },
-    prima: {
-      departament: 'Departamentul recomandat: {nume}.',
-      titlu_automatizare: 'De unde ai începe: {nume}',
-      titlu_pregatire: 'Întâi pui lucrurile în ordine',
-      titlu_delegare: 'Întâi predai o parte unui om',
-      titlu_masurare: 'Întâi măsori o săptămână',
-      titlu_mic: 'Nu începe cu automatizarea',
-      masurare_pas: 'Notează o săptămână cât durează fiecare activitate și cine o face. După aceea se poate alege corect.',
-      spus: '{declarat}, iar asta se repetă.',
-      de_ce_una: 'E singura activitate aleasă pentru care avem ore.',
-      de_ce_prima: 'Am pus-o înaintea celorlalte după trei lucruri: cât timp îți ia, cât se poate prelua și cât de ușor verifici ce iese.',
-      risc_mic: 'Dacă iese o greșeală, o vezi și o îndrepți fără pagube mari. De aceea e un loc bun de început.',
-      risc_mare: 'Aici o greșeală costă. Din cauza asta nimic nu pleacă fără verificarea unui om.',
-      o_faci: 'O faci tu, deci timpul recuperat e al tău.', o_parte: 'O parte o faci tu, deci recuperezi și din timpul tău.',
-      de_ce: 'De ce', preia: 'Ce poate prelua sistemul', control: 'Ce verifică omul', ramane: 'Ce rămâne la om', pasi: 'Primul pas'
-    },
-    dorinta: {
-      titlu: 'Ce ai spus că vrei',
-      familie: { text: 'Mai mult timp acasă.', cu: 'Începem cu munca ce te urmărește și seara: {proces}.', fara: 'Primul pas e să vedem care muncă te urmărește și seara.', cta: 'Vreau planul pentru seri mai libere' },
-      dezvoltare: { text: 'Să dezvolți firma.', cu: '{proces} îți ocupă ore pe care le poți muta acolo, după ce fluxul e testat.', fara: 'Întâi aflăm ce îți ocupă orele pe care le-ai muta acolo.', cta: 'Vreau să văd de unde începe creșterea' },
-      clienti: { text: 'Mai mulți clienți.', cu: 'Verifică întâi cât durează azi: {proces}.', fara: 'Verifică întâi cât durează azi un răspuns sau o ofertă.', cta: 'Vreau planul pentru oferte și reveniri' },
-      presiune: { text: 'Mai puțină presiune, la tine și în echipă.', cu: 'Primul candidat: {proces}, cu verificarea ta.', fara: 'Întâi vedem ce apasă cel mai tare, pe cifre.', cta: 'Vreau planul care ia din presiune' },
-      vacanta: { text: 'Să poți pleca.', cu: 'Primul lucru pe care îl poți pregăti: {proces}.', fara: 'Întâi vedem ce se oprește azi fără tine.', cta: 'Vreau planul pentru o firmă care merge și când lipsesc' },
-      venit_nou: { text: 'O sursă nouă de venit.', cu: 'Întâi eliberezi timp din ce ai deja, pornind de la {proces}. Venitul nou nu îl putem promite.', fara: 'Întâi eliberezi timp din ce ai deja. Venitul nou nu îl putem promite.', cta: 'Vreau să văd cât timp pot elibera pentru ideea mea' }
-    },
-    final: {
-      titlu: 'Pasul următor',
-      plan: 'Planul adună într-un loc ce ai văzut aici: ce poți automatiza, în ce ordine și cum să începi.',
-      plan_mic: 'Planul adună într-un loc ce ai văzut aici și ce merită măsurat înainte să construiești ceva.',
-      discutie_titlu: 'Verificăm împreună cifrele tale',
-      discutie_prima: 'La tine, primul loc de început: {nume}.',
-      discutie_ore: 'Estimarea spune că ai putea recupera în jur de {ore} pe lună, iar asta trebuie verificat pe cum lucrezi de fapt.',
-      discutie_blocaj: 'Ai bifat și „{blocaj}”, deci pornim și de acolo.',
-      discutie_delegare: 'La tine, multe lucruri așteaptă după tine. Stabilim ce poți preda și cui, înainte de orice automatizare.',
-      discutie_masurare: 'Încă nu avem destule date pentru o recomandare. Stabilim ce merită notat o săptămână și cum.',
-      discutie_pregatire: 'Înainte de automatizare trebuie puse în ordine informația și pașii. Vedem de unde se începe.',
-      discutie_mic: 'Din răspunsuri, câștigul din automatizare e mic. Verificăm dacă există alt loc care merită schimbat.',
-      discutie: 'Discuția e individuală, cu Marian sau Raluca. Dacă programul nu ți se potrivește, îți spunem.',
-      discutie_buton: 'Vreau o discuție individuală'
     },
     formular: {
       titlu: 'Deschide planul complet',
@@ -192,13 +150,8 @@
     },
     raspunsuri: {
       titlu: 'Schimbă un răspuns',
-      pas: { sector: 'Domeniul', marime: 'Mărimea firmei', poveste: 'Clientul prin firmă', activitati: 'Activitățile', ore: 'Orele', act: 'Cine și cum', greseli: 'Greșelile', opriri: 'Ce se oprește', vreau: 'Pentru afacere', dorinta: 'Ce vrei' },
+      pas: { sector: 'Domeniul', marime: 'Mărimea firmei', poveste: 'Clientul prin firmă', raspuns: 'Răspunsul la cereri', oferta: 'După ofertă', revenire: 'Clienții vechi', activitati: 'Activitățile', ore: 'Orele', act: 'Cine și cum', greseli: 'Greșelile', opriri: 'Ce se oprește', vreau: 'Pentru afacere', dorinta: 'Ce vrei' },
       reia: 'Ia diagnosticul de la început'
-    },
-    precizie: {
-      titlu: 'Fă estimarea mai precisă (opțional)',
-      intro: 'Spune-ne cât de ordonată e informația la tine. Când ai completat tot, cifrele se refac.',
-      alege: 'Alege un răspuns'
     }
   };
   root.DG = root.DG || {};

@@ -1,4 +1,4 @@
-/* app.js - diagnostic.html v3: cele 8 intrebari, cladirea de langa ele, progresul salvat, evenimentele
+/* app.js - diagnostic.html: cele 10 ecrane de dinainte de rezultat, cladirea de langa ele, progresul salvat, evenimentele
    si legatura cu ecranul de rezultat (contract: docs/07_arhitectura_v3.md, sectiunile 1, 5, 8, 10).
    Raspunsurile sunt in `a` (regulile in flux.js); toate cifrele vin din S = DG.sumar.construieste(a).
 
@@ -12,8 +12,8 @@
 
   var a = {};
   var S = null;
-  // act = indexul activitatii de la pasul «act»; editare = omul a venit din rezultat ca sa schimbe un raspuns
-  var st = { ecran: 'start', act: 0, scena: 0, editare: false, deblocat: false, nume: '', timer: null, rezultatVazut: false, cladire: null, sertar: false, semne: null, nou: [], mesaj: null };
+  // editare = omul a venit din rezultat ca sa schimbe un raspuns
+  var st = { ecran: 'start', editare: false, deblocat: false, nume: '', timer: null, rezultatVazut: false, cladire: null, sertar: false, semne: null, nou: [], mesaj: null };
   var $ = function (id) { return document.getElementById(id); };
 
   /* ---------------------------------------------------------------- utilitare */
@@ -96,8 +96,8 @@
     var total = f.ore ? umple(T.total, { h: f.ore.total.mid }) : '';
     var z = $('banda-etaje');
     z.textContent = '';
-    z.classList.toggle('banda-usi', st.ecran === 'poveste');
-    if (st.ecran === 'poveste') { bandaUsi(z); return; }
+    z.classList.toggle('banda-usi', eScena(st.ecran));
+    if (eScena(st.ecran)) { bandaUsi(z); return; }
     var mesaj = st.mesaj || [T.cladire, U.harta_sub];
     $('banda-ce').textContent = C.acorda(mesaj[0]);
     $('banda-ore').textContent = C.acorda(mesaj[1] + (total ? ' · ' + total : ''));
@@ -105,21 +105,16 @@
       z.appendChild(h('span', { class: 'et et-' + e.stare + (e.blocaje.length ? ' et-blocaj' : '') + (st.nou.indexOf(e.nivel) >= 0 ? ' et-nou' : ''), 'data-nivel': String(e.nivel) }));
     });
   }
-  /* ---- usile clientului (pasul «poveste») */
-  // scena de acum; la «ce te-a oprit», usa principala
-  function scenaAcum(usi) {
-    if (st.scena < usi.length) return st.scena;
-    var p = CL.pierderi(a)[0];
-    return p ? CL.IDS.indexOf(p.id) : usi.length - 1;
-  }
+  /* ---- usile clientului (ecranele cu scene) */
+  function scenaAcum(usi) { return usi.map(function (u) { return u.id; }).indexOf(st.ecran); }
   // starea in cuvinte, sub variante (nu le impinge): usa de acum, sau cea de dinainte cat inca nu ai raspuns
-  function textUsaScena(k) {
-    var usi = CL.usi(a), u = usi[k] && usi[k].stare ? usi[k] : usi[k - 1];
+  function textUsaScena() {
+    var usi = usiPuse(), k = scenaAcum(usi), u = usi[k] && usi[k].stare ? usi[k] : usi[k - 1];
     return u && u.stare ? u.nume + ': ușa ' + CL.STARE[u.stare] : '';
   }
-  // pe telefon banda ramane la aceeasi inaltime: in locul etajelor, cele 8 usi si clientul la usa de acum
+  // pe telefon banda ramane la aceeasi inaltime: in locul etajelor, usile puse si clientul la usa de acum
   function bandaUsi(z) {
-    var usi = CL.usi(a), k = scenaAcum(usi), u = usi[k], inainte = k > 0 ? usi[k - 1] : null;
+    var usi = usiPuse(), k = scenaAcum(usi), u = usi[k], inainte = k > 0 ? usi[k - 1] : null;
     $('banda-ce').textContent = 'Ușa ' + (k + 1) + ' din ' + usi.length;
     $('banda-ore').textContent = u.stare ? CL.STARE[u.stare] : (inainte && inainte.stare ? 'ușa ' + k + ': ' + CL.STARE[inainte.stare] : CL.T.fara);
     usi.forEach(function (x, i) {
@@ -130,7 +125,7 @@
     sumar();
     if (st.cladire) {
       st.cladire.actualizeaza(S);
-      var usi = st.ecran === 'poveste' ? CL.usi(a) : null;
+      var usi = eScena(st.ecran) ? usiPuse() : null;
       st.cladire.usi(usi, usi ? scenaAcum(usi) : null);
     }
     banda();
@@ -154,31 +149,21 @@
 
   /* ---------------------------------------------------------------- navigare */
   function indexPas(id) { return F.PASI.indexOf(id); }
-  function idPas() {
-    if (st.ecran === 'poveste') return st.scena < CL.IDS.length ? 'poveste_' + (st.scena + 1) : 'poveste_oprit';
-    return st.ecran === 'act' ? 'act_' + (st.act + 1) : st.ecran;
-  }
+  function ePas(id) { return indexPas(id) >= 0 || F.PASI_EDITARE.indexOf(id) >= 0; }
+  function eScena(id) { return F.SCENE.indexOf(id) >= 0; }
+  // scenele intrebate pana la rezultat, plus cele deja raspunse (din rafinare sau dintr-un link)
+  function usiPuse() { return CL.usi(a).filter(function (u) { return eScena(u.id) || u.stare; }); }
   function linkRaport() { // #r= doar daca motorul stie forma v3 ({ok, a}); altfel nu punem un link care nu se reface
     try { var c = M.codeaza(a), d = M.decodeaza(c); return d.ok && d.a ? '#r=' + c : ''; } catch (e) { return ''; }
   }
   function mergi(id, o) {
     o = o || {};
     clearTimeout(st.timer);
-    if (id !== 'start' && id !== 'rezultat' && indexPas(id) < 0) id = 'start';
+    if (id !== 'start' && id !== 'rezultat' && !ePas(id)) id = 'start';
     st.ecran = id;
-    if (id === 'act') {
-      var n = (a.activitati || []).length;
-      st.act = Math.max(0, Math.min(n - 1, o.act != null ? o.act : F.primaActivitate(a)));
-    }
-    if (id === 'poveste') {
-      var r = a.poveste || {};
-      var prima = CL.IDS.filter(function (x) { return !r[x]; })[0];
-      var ultima = CL.complet(a) && CL.pierderi(a).length ? CL.IDS.length : CL.IDS.length - 1;
-      st.scena = Math.max(0, Math.min(ultima, o.scena != null ? o.scena : (prima ? CL.IDS.indexOf(prima) : ultima)));
-    }
     if (id === 'rezultat') { st.editare = false; a._gata = true; inAsteptare = true; scrie(); }
     if (o.istoric !== false) {
-      try { history.pushState({ id: id, act: st.act, scena: st.scena }, '', location.pathname + location.search + (id === 'rezultat' && st.deblocat ? linkRaport() : '')); } catch (e) { /* fara history */ }
+      try { history.pushState({ id: id }, '', location.pathname + location.search + (id === 'rezultat' && st.deblocat ? linkRaport() : '')); } catch (e) { /* fara history */ }
     }
     deseneaza();
     window.scrollTo(0, 0);
@@ -187,50 +172,31 @@
     if (t && id !== 'start') { // cititorul de ecran afla intrebarea noua si pasul
       var live = $('stare-live');
       var txt = (indexPas(id) >= 0 ? $('progres-text').textContent + '. ' : '') + t.textContent;
-      if (id === 'poveste') txt += '. ' + $('banda-ce').textContent + '. ' + $('banda-ore').textContent;
+      if (eScena(id)) txt += '. ' + $('banda-ce').textContent + '. ' + $('banda-ore').textContent;
       live.textContent = '';
       setTimeout(function () { live.textContent = txt; }, 40);
     }
   }
-  // Un pas (sau o activitate de la «act») este gata: eveniment, apoi urmatorul.
+  // Un pas este gata: eveniment, apoi urmatorul.
   function urmator() {
     var id = st.ecran;
-    if (id === 'act') {
-      var act = a.activitati || [];
-      if (!F.actGata(a, act[st.act])) return;
-      eveniment('diag_pas', { pas: idPas() });
-      if (st.act + 1 < act.length) { mergi('act', { act: st.act + 1 }); return; }
-    } else if (id === 'poveste') {
-      if (st.scena < CL.IDS.length) {
-        if (!(a.poveste && a.poveste[CL.IDS[st.scena]])) return;
-        eveniment('diag_pas', { pas: idPas() });
-        if (st.scena + 1 < CL.IDS.length) { mergi('poveste', { scena: st.scena + 1 }); return; }
-        if (!F.valid('poveste', a)) { mergi('poveste', { scena: CL.complet(a) ? CL.IDS.length : null }); return; }
-      } else {
-        if (!F.valid('poveste', a)) return;
-        eveniment('diag_pas', { pas: idPas() });
-      }
-    } else {
-      if (!F.valid(id, a)) return;
-      eveniment('diag_pas', { pas: id });
-    }
-    // dupa primul rezultat, o editare cere doar ce a ramas fara raspuns
-    if (a._gata) { mergi(F.primulPas(a)); return; }
+    if (!ePas(id) || !F.valid(id, a)) return;
+    eveniment('diag_pas', { pas: id });
+    // dupa primul rezultat, o editare cere doar ce a ramas fara raspuns; scenele se parcurg toate trei
+    if (a._gata) { mergi(st.editare && eScena(id) && eScena(F.PASI[indexPas(id) + 1]) ? F.PASI[indexPas(id) + 1] : F.primulPas(a)); return; }
     var i = indexPas(id);
-    mergi(i + 1 < F.PASI.length ? F.PASI[i + 1] : F.primulPas(a), { act: 0 });
+    mergi(i + 1 < F.PASI.length ? F.PASI[i + 1] : F.primulPas(a));
   }
   function inapoi() {
-    if (st.ecran === 'act' && st.act > 0) { mergi('act', { act: st.act - 1 }); return; }
-    if (st.ecran === 'poveste' && st.scena > 0) { mergi('poveste', { scena: st.scena - 1 }); return; }
     if (st.editare && F.primulPas(a) === 'rezultat') { mergi('rezultat'); return; }
     var i = indexPas(st.ecran);
-    if (i <= 0) { mergi('start'); return; }
-    mergi(F.PASI[i - 1], { act: (a.activitati || []).length - 1, scena: CL.IDS.length });
+    mergi(i <= 0 ? 'start' : F.PASI[i - 1]);
   }
-  function schimba(pas) { st.editare = true; mergi(pas, { act: 0 }); }
+  // cheile folosite de rezultat.js pentru «schimba un raspuns»
+  function schimba(pas) { st.editare = true; mergi(pas === 'poveste' ? F.SCENE[0] : pas); }
 
   /* ---------------------------------------------------------------- desenare */
-  var ECRANE = { sector: ecranUnic, marime: ecranUnic, poveste: ecranPoveste, activitati: ecranActivitati, ore: ecranOre, act: ecranAct, greseli: ecranMultiplu, opriri: ecranMultiplu, vreau: ecranUnic, dorinta: ecranUnic };
+  var ECRANE = { sector: ecranUnic, marime: ecranUnic, raspuns: ecranScena, oferta: ecranScena, revenire: ecranScena, activitati: ecranActivitati, ore: ecranOre, act: ecranAct, greseli: ecranMultiplu, opriri: ecranMultiplu, vreau: ecranUnic, dorinta: ecranUnic };
   function deseneaza() {
     var id = st.ecran, i = indexPas(id), rez = id === 'rezultat';
     document.body.className = 'dg-' + (id === 'start' ? 'start' : (rez ? 'rezultat' : 'flux'));
@@ -241,14 +207,15 @@
     }
     $('scena').hidden = rez;
     $('rezultat-zona').hidden = !rez;
-    $('banda-mobil').hidden = i < 0;
+    $('banda-mobil').hidden = !ePas(id);
+    eveniment('diag_ecran', { pas: id });
     sertar(false);
     actualizeaza();
     var zona = $('ecran');
     zona.textContent = '';
     $('rezultat-zona').textContent = '';
     if (rez) desenezaRezultat();
-    else zona.appendChild(i < 0 ? ecranStart() : ECRANE[id](id));
+    else zona.appendChild(ePas(id) ? ECRANE[id](id) : ecranStart());
   }
 
   function antet(titlu, ajutor, eticheta) {
@@ -309,7 +276,7 @@
         h('p', { class: 'salvat-titlu', text: U.progres_salvat.titlu }),
         h('p', { class: 'salvat-text', text: U.progres_salvat.text }),
         h('div', { class: 'salvat-butoane' },
-          h('button', { type: 'button', class: 'btn btn-petrol', id: 'btn-continua-salvat', onclick: function () { a = salvat; mergi(F.primulPas(a)); } }, U.progres_salvat.continua),
+          h('button', { type: 'button', class: 'btn btn-petrol', id: 'btn-continua-salvat', onclick: function () { a = salvat; mergi(F.pasReluare(a)); } }, U.progres_salvat.continua),
           h('button', { type: 'button', class: 'btn btn-line', id: 'btn-capat', onclick: goleste }, U.progres_salvat.capat),
           h('button', { type: 'button', class: 'text-buton', id: 'btn-sterge', onclick: function () { goleste(); $('subsol-salvat').textContent = U.progres_salvat.sters; } }, U.progres_salvat.sterge))),
         sec.querySelector('.start-actiune'));
@@ -318,7 +285,7 @@
   }
   function reseteaza() { // si cladirea din banda porneste de la zero
     clearTimeout(tSalvare); inAsteptare = false;
-    a = {}; st.deblocat = false; st.nume = ''; st.editare = false; st.rezultatVazut = false; st.act = 0; st.semne = null; st.nou = []; st.mesaj = null;
+    a = {}; st.deblocat = false; st.nume = ''; st.editare = false; st.rezultatVazut = false; st.semne = null; st.nou = []; st.mesaj = null;
   }
   function pornire() {
     if (F.incarca()) { F.sterge(); }
@@ -364,31 +331,29 @@
     return sectiune(pas, '', antet(d.titlu, d.ajutor), grup, libBloc, deCe(d.de_ce), h('div', { class: 'q-nav' }, buton, h('p', { class: 'taste', text: U.taste })));
   }
 
-  /* ---- povestea clientului: o scena pe ecran, o atingere duce la urmatoarea; apoi, daca e cazul, «ce te-a oprit» */
-  function ecranPoveste(pas) {
-    var oprit = st.scena >= CL.IDS.length, k = st.scena;
-    var s = oprit ? null : CL.lista(a.sector, a.marime)[k];
-    var nume = oprit ? 'q-oprit' : 'q-scena-' + s.id;
-    var ales = oprit ? a.oprit : a.poveste && a.poveste[s.id];
-    var optiuni = oprit ? Object.keys(CL.OPRIT).map(function (v) { return { v: v, eticheta: CL.OPRIT[v] }; }) : s.variante;
+  /* ---- o scena din drumul clientului pe ecran; o atingere duce mai departe */
+  function ecranScena(pas) {
+    var k = F.SCENE.indexOf(pas);
+    var sc = CL.lista(a.sector, a.marime).filter(function (x) { return x.id === pas; })[0];
+    var ales = a.poveste && a.poveste[pas];
     var grup = h('div', { class: 'opt-lista', role: 'radiogroup', 'aria-labelledby': 'q-titlu' });
-    var stare = h('p', { class: 'q-usa', text: oprit ? '' : textUsaScena(k) });
+    var stare = h('p', { class: 'q-usa', text: textUsaScena() });
     var alege = function (v) {
-      if (oprit) raspunde('oprit', v); else raspunde('scena', { id: s.id, v: v });
+      raspunde('scena', { id: pas, v: v });
       marcheaza(grup, function (x) { return x === v; });
-      if (!oprit) stare.textContent = textUsaScena(k);
+      stare.textContent = textUsaScena();
       clearTimeout(st.timer);
       st.timer = setTimeout(urmator, reduse ? 80 : 420);
     };
-    optiuni.forEach(function (o, n) {
-      var lb = optiune('radio', nume, o, n, ales === o.v, alege);
+    sc.variante.forEach(function (o, n) {
+      var lb = optiune('radio', 'q-scena-' + pas, o, n, ales === o.v, alege);
       var inp = lb.querySelector('input');
       if (inp.checked) inp.addEventListener('click', function () { alege(o.v); });
       grup.appendChild(lb);
     });
-    var sec = sectiune(pas, 'ecran-poveste', antet(oprit ? CL.T.oprit : s.titlu, '', CL.T.serie + (oprit ? '' : ' · ' + (k + 1) + ' din ' + CL.IDS.length)),
+    var sec = sectiune(pas, 'ecran-poveste', antet(sc.titlu, '', CL.T.serie + ' · ' + (k + 1) + ' din ' + F.SCENE.length),
       grup, stare, h('div', { class: 'q-nav' }, h('p', { class: 'taste', text: U.taste })));
-    sec.setAttribute('data-scena', oprit ? 'oprit' : s.id);
+    sec.setAttribute('data-scena', pas);
     return sec;
   }
 
@@ -464,40 +429,41 @@
       h('div', { class: 'q-nav q-nav-lipit' }, h('p', { class: 'taste', text: U.taste }), buton));
   }
 
-  /* ---- «act»: activitatile pe rand, cine o face si cum se face azi (solo: doar cum) */
+  /* ---- «act»: toate activitatile alese pe un ecran, cine o face si cum se face azi (solo: doar cum) */
   function ecranAct(pas) {
-    var act = a.activitati || [], id = act[st.act], solo = a.marime === '1';
+    var act = a.activitati || [], solo = a.marime === '1';
     var buton = butonContinua();
-    function gata() { buton.disabled = !F.actGata(a, id); }
+    function gata() { buton.disabled = !F.valid('act', a); }
     function lista(o) { return Object.keys(o).map(function (v) { return { v: v, eticheta: o[v] }; }); }
-    function bloc(cheie, titlu, optiuni, ales, onAlege) {
-      var etId = 'act-' + cheie;
-      return h('div', { class: 'combo-bloc act-bloc', 'data-bloc': cheie }, h('h2', { class: 'combo-et', id: etId, text: titlu }),
-        grupRadio('q-' + cheie, etId, optiuni, ales, onAlege));
-    }
-    var pondere = null;
-    if (!solo) {
-      var pv = a.pondere_act && a.pondere_act[id];
-      var ordine = ['0.25', '0.5', '0.75', 'nustiu'].map(function (v) { return { v: v, eticheta: T.pondere[v] }; });
-      pondere = bloc('pondere', T.act_pondere, ordine, pv == null ? null : String(pv), function (v) {
-        raspunde('pondere_act', { id: id, v: v === 'nustiu' ? v : Number(v) });
+    var blocuri = act.map(function (id, k) {
+      function bloc(cheie, titlu, optiuni, ales, onAlege) {
+        var etId = 'act-' + cheie + '-' + k;
+        var grup = grupRadio('q-' + cheie + '-' + id, etId, optiuni, ales, onAlege);
+        grup.setAttribute('aria-describedby', 'act-nume-' + k);
+        return h('div', { class: 'combo-bloc act-bloc', 'data-bloc': cheie }, h('h3', { class: 'act-et', id: etId, text: titlu }), grup);
+      }
+      var pondere = null;
+      if (!solo) {
+        var pv = a.pondere_act && a.pondere_act[id];
+        var ordine = ['0.25', '0.5', '0.75', 'nustiu'].map(function (v) { return { v: v, eticheta: T.pondere[v] }; });
+        pondere = bloc('pondere', T.act_pondere, ordine, pv == null ? null : String(pv), function (v) {
+          raspunde('pondere_act', { id: id, v: v === 'nustiu' ? v : Number(v) });
+          gata();
+        });
+        pondere.hidden = !(a.cine_act && a.cine_act[id] === 'amandoi');
+      }
+      var cine = solo ? null : bloc('cine', T.act_cine, lista(T.cine), a.cine_act && a.cine_act[id], function (v) {
+        raspunde('cine_act', { id: id, v: v });
+        pondere.hidden = v !== 'amandoi';
+        if (v !== 'amandoi') marcheaza(pondere, function () { return false; });
         gata();
       });
-      pondere.hidden = !(a.cine_act && a.cine_act[id] === 'amandoi');
-    }
-    var cine = solo ? null : bloc('cine', T.act_cine, lista(T.cine), a.cine_act && a.cine_act[id], function (v) {
-      raspunde('cine_act', { id: id, v: v });
-      pondere.hidden = v !== 'amandoi';
-      if (v !== 'amandoi') marcheaza(pondere, function () { return false; });
-      gata();
+      var mod = bloc('mod', T.act_mod, lista(T.mod), a.mod_act && a.mod_act[id], function (v) { raspunde('mod_act', { id: id, v: v }); gata(); });
+      return h('div', { class: 'act-activitate', 'data-activitate': id }, h('h2', { class: 'combo-et', id: 'act-nume-' + k, text: numeActivitate(id) }), cine, pondere, mod);
     });
-    var mod = bloc('mod', T.act_mod, lista(T.mod), a.mod_act && a.mod_act[id], function (v) { raspunde('mod_act', { id: id, v: v }); gata(); });
     gata();
-    var s = sectiune(pas, 'ecran-act', antet(numeActivitate(id), '', umple(T.act_eticheta, { n: st.act + 1, total: act.length })),
-      st.act === 0 ? h('p', { class: 'q-memento', text: T.memento }) : null,
-      cine, pondere, mod, h('div', { class: 'q-nav q-nav-lipit' }, h('p', { class: 'taste', text: U.taste }), buton));
-    s.setAttribute('data-activitate', id);
-    return s;
+    return sectiune(pas, 'ecran-act', antet(solo ? T.q_act_solo : T.q_act, ''), blocuri, h('p', { class: 'q-memento', text: T.memento }),
+      h('div', { class: 'q-nav q-nav-lipit' }, h('p', { class: 'taste', text: U.taste }), buton));
   }
 
   /* ---- alegere multipla: greseli, opriri */
@@ -529,6 +495,11 @@
         try { history.replaceState({ id: 'rezultat' }, '', location.pathname + location.search + linkRaport()); } catch (e) { /* fara history */ }
       },
       onDiscutie: function () { eveniment('diag_discutie_ceruta', {}); },
+      onSchimbare: function (nou) { // raspunsuri noi din rezultat: acelasi Sumar si acelasi link peste tot
+        S = ctx.S = nou;
+        if (!st.deblocat) return;
+        try { history.replaceState({ id: 'rezultat' }, '', location.pathname + location.search + linkRaport()); } catch (e) { /* fara history */ }
+      },
       schimba: schimba,
       reia: function () { F.sterge(); reseteaza(); mergi('start'); }
     };
@@ -541,7 +512,7 @@
   document.addEventListener('keydown', function (ev) {
     if (ev.defaultPrevented || ev.ctrlKey || ev.metaKey || ev.altKey) return;
     if (ev.key === 'Escape' && st.sertar) { sertar(false); $('btn-cladire').focus(); return; }
-    if (indexPas(st.ecran) < 0) return;
+    if (!ePas(st.ecran)) return;
     var t = ev.target;
     if (t && t.closest && t.closest('.banda-mobil, .panou')) return;
     var inCamp = t && (t.tagName === 'TEXTAREA' || (t.tagName === 'INPUT' && /text|number|email|tel/.test(t.type)) || t.isContentEditable);
@@ -563,7 +534,7 @@
   /* ---------------------------------------------------------------- abandon, istoric, pornire */
   window.addEventListener('pagehide', function () {
     scrie(); // raspunsul dat chiar inainte de inchidere nu se pierde
-    if (indexPas(st.ecran) >= 0) eveniment('diag_abandon_punct', { pas: idPas() });
+    if (st.ecran !== 'rezultat') eveniment('diag_abandon_punct', { pas: st.ecran }); // ultimul ecran vazut
   });
   window.addEventListener('popstate', function (ev) {
     var s = ev.state;
@@ -572,7 +543,7 @@
     // nu sarim peste un pas fara raspuns (de exemplu dupa schimbarea domeniului)
     var p = F.primulPas(a);
     if (p !== 'rezultat' && !(id === 'rezultat' && a._gata) && (id === 'rezultat' || indexPas(id) > indexPas(p))) id = p;
-    mergi(id, { istoric: false, act: s.act, scena: s.scena });
+    mergi(id, { istoric: false });
   });
 
   function init() {
@@ -600,7 +571,7 @@
     if (m) $('ecran').insertBefore(h('p', { class: 'avertizare', role: 'alert', text: U.link_invalid }), $('ecran').firstChild);
   }
   window.DG.app = {
-    stare: function () { return { ecran: st.ecran, act: st.act, a: JSON.parse(JSON.stringify(a)), S: S, deblocat: st.deblocat }; },
+    stare: function () { return { ecran: st.ecran, a: JSON.parse(JSON.stringify(a)), S: S, deblocat: st.deblocat }; },
     seteaza: function (nou) { a = nou; }
   };
   // la sanatate, textele de pe ecran spun «pacienți» (ecranul de domenii ramane cum e)

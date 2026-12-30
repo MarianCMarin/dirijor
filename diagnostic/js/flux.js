@@ -1,5 +1,7 @@
-/* flux.js - fluxul v3 al diagnosticului, fara DOM (contract: docs/07_arhitectura_v3.md, sectiunile 1, 2, 10).
-   10 pasi: sector, marime, poveste, activitati, ore, act, greseli, opriri, vreau, dorinta. Raspunsurile sunt in obiectul `a`.
+/* flux.js - fluxul diagnosticului, fara DOM (contract: docs/13_proiect_v4.md, sectiunile 1, 8).
+   Nivelul 1, 10 ecrane: sector, marime, vreau, raspuns, oferta, revenire (scene), activitati, ore, act, opriri.
+   Restul (celelalte scene, greseli, pregatire, tarife, dorinta) se intreaba dupa rezultat, in rafinare.js.
+   Raspunsurile sunt in obiectul `a`.
    API v3: PASI, ecrane, aplica, valid, primulPas, salveaza, incarca, migreaza.
    VECHI (catreR, dinR, aplicaScurt, poveste, optionale, descriere pe «q/proces/combo»): folosite inca de
    rezultat.js, raport.js si testele lor; se sterg cand acestea trec pe `Sumar`. Script clasic: window.DG.flux si module.exports. */
@@ -193,7 +195,10 @@
   }
 
   /* ---- v3: pasi, raspunsuri, ramificatii */
-  var PASI = ['sector', 'marime', 'poveste', 'activitati', 'ore', 'act', 'greseli', 'opriri', 'vreau', 'dorinta'];
+  var SCENE = ['raspuns', 'oferta', 'revenire']; // scenele intrebate inainte de rezultat
+  var PASI = ['sector', 'marime', 'vreau'].concat(SCENE, ['activitati', 'ore', 'act', 'opriri']);
+  // ecrane din afara fluxului: se deschid doar ca editare a unui raspuns, din rezultat
+  var PASI_EDITARE = ['greseli', 'dorinta'];
   var IN_ORICE_DOMENIU = ['f_clipuri', 'r_concurenta'];
   var MARIMI = ['1', '2-5', '6-10', '11-20', '21-50', '51-250', '250+'];
   var ORE_V = ['1', '2-5', '5-10', '10-20', '20+', 'nustiu'];
@@ -245,7 +250,8 @@
       a.sector = v; delete a.sectoare;
       if (a.activitati) { a.activitati = a.activitati.filter(function (id) { return activitateValida(id, v); }); curataActivitati(a); }
     } else if (cheie === 'activitati') {
-      a.activitati = arr(v).filter(function (id, i, l) { return l.indexOf(id) === i && activitateValida(id, a.sector); }).slice(0, MAX_ACTIVITATI);
+      var limita = Math.max(MAX_ACTIVITATI, Math.min(MAX_VECHI, arr(a.activitati).length)); // cine avea 4 nu pierde una
+      a.activitati = arr(v).filter(function (id, i, l) { return l.indexOf(id) === i && activitateValida(id, a.sector); }).slice(0, limita);
       curataActivitati(a);
     } else if (PE_ACTIVITATE.indexOf(cheie) >= 0) { // v = {id, v}
       a[cheie] = a[cheie] || {};
@@ -293,6 +299,7 @@
     var act = arr(a.activitati);
     if (pas === 'sector') return sectorValid(a.sector);
     if (pas === 'marime') return MARIMI.indexOf(a.marime) >= 0;
+    if (SCENE.indexOf(pas) >= 0) return CL.valid(pas, a.poveste && a.poveste[pas]);
     if (pas === 'poveste') return CL.gata(a);
     if (pas === 'activitati') return act.length > 0 && act.every(function (id) { return activitateValida(id, a.sector); });
     if (pas === 'ore') return act.length > 0 && act.every(function (id) { return !!a.ore_act && oreValide(a.ore_act[id]); });
@@ -303,16 +310,27 @@
     if (pas === 'dorinta') return DORINTE.indexOf(a.dorinta) >= 0;
     return true;
   }
-  // Cine a ajuns deja la rezultat fara poveste (link sau progres vechi) nu e trimis inapoi la ea.
-  function primulPas(a) { return PASI.filter(function (p) { return !valid(p, a) && !(p === 'poveste' && a._gata && !a.poveste); })[0] || 'rezultat'; }
+  // Dupa primul rezultat se cere doar ce a fost raspuns cu alta activitate in minte; ce nu a fost intrebat deloc nu se cere.
+  function faraIntrebare(p, a) {
+    if (!a._gata) return false;
+    if (p === 'vreau') return !a.vreau;
+    if (SCENE.indexOf(p) >= 0) return !(a.poveste && a.poveste[p]);
+    if (p === 'ore') return !a.ore_act;
+    if (p === 'act') return !a.mod_act && !a.cine_act;
+    if (p === 'opriri') return !arr(a.opriri).length;
+    return false;
+  }
+  function primulPas(a) { return PASI.filter(function (p) { return !valid(p, a) && !faraIntrebare(p, a); })[0] || 'rezultat'; }
+  // Reluarea progresului salvat: cine avea deja rezultat ajunge la rezultat.
+  function pasReluare(a) { return a._gata && sectorValid(a.sector) && a.marime && arr(a.activitati).length ? 'rezultat' : primulPas(a); }
   // Prima activitate de la pasul «act» care mai are intrebari (0 daca toate sunt gata).
   function primaActivitate(a) {
     var act = arr(a && a.activitati);
     for (var i = 0; i < act.length; i++) if (!actGata(a, act[i])) return i;
     return 0;
   }
-  var TIP_PAS = { sector: 'unic', marime: 'unic', poveste: 'poveste', activitati: 'activitati', ore: 'ore', act: 'act', greseli: 'multiplu', opriri: 'multiplu', vreau: 'unic', dorinta: 'unic' };
-  var CHEIE_PAS = { sector: 'sector', marime: 'marime', poveste: 'poveste', activitati: 'activitati', ore: 'ore_act', act: 'mod_act', greseli: 'incidente', opriri: 'opriri', vreau: 'vreau', dorinta: 'dorinta' };
+  var TIP_PAS = { sector: 'unic', marime: 'unic', vreau: 'unic', raspuns: 'scena', oferta: 'scena', revenire: 'scena', activitati: 'activitati', ore: 'ore', act: 'act', opriri: 'multiplu' };
+  var CHEIE_PAS = { sector: 'sector', marime: 'marime', vreau: 'vreau', raspuns: 'poveste', oferta: 'poveste', revenire: 'poveste', activitati: 'activitati', ore: 'ore_act', act: 'mod_act', opriri: 'opriri' };
   function ecrane(a) {
     return [{ id: 'start', tip: 'start' }].concat(PASI.map(function (p) {
       var e = { id: p, tip: TIP_PAS[p], cheie: CHEIE_PAS[p] };
@@ -351,7 +369,7 @@
 
   /* ---- VECHI: forma scurta v2, folosita de povestea din rezultat.js */
   var ORE_SCURT = { '1': 1.5, '2-5': 3.5, '5-10': 7.5, '10-20': 15, '20+': 20 }; // mijlocul intervalului, ore pe saptamana; «peste 20» = cel putin 20
-  var MAX_ACTIVITATI = 4;
+  var MAX_ACTIVITATI = 3, MAX_VECHI = 4; // se aleg cel mult 3; progresul vechi poate avea 4
   function formaScurta(a) {
     if (!a) return a;
     if (a.principala && !a.activitati) {
@@ -620,7 +638,8 @@
     var act = arr(o.activitati);
     if (!act.length && o.principala) act = [o.principala];
     if (!act.length) act = bifate(o).concat(textAlta ? ['alta'] : []);
-    aplica(n, 'activitati', act);
+    act = act.filter(function (id, i, l) { return l.indexOf(id) === i && activitateValida(id, n.sector); }).slice(0, MAX_VECHI);
+    if (act.length) n.activitati = act;
     var ore = o.ore_act || {};
     if (!o.ore_act && o.principala && o.ore_sapt) { ore = {}; ore[o.principala] = o.ore_sapt; }
     arr(n.activitati).forEach(function (id) {
@@ -632,6 +651,12 @@
     if (textAlta && arr(n.activitati).indexOf('alta') >= 0) n.alta = textAlta;
     aplica(n, 'incidente', o.incidente);
     aplica(n, 'opriri', o.opriri);
+    if (o.poveste) CL.IDS.forEach(function (id) { if (CL.valid(id, o.poveste[id])) aplica(n, 'scena', { id: id, v: o.poveste[id] }); });
+    if (o.oprit) aplica(n, 'oprit', o.oprit);
+    if (o.vreau) aplica(n, 'vreau', o.vreau);
+    if (o.vreau_alt && n.vreau === 'altceva') aplica(n, 'vreau_alt', o.vreau_alt);
+    if (DORINTE.indexOf(o.dorinta) >= 0) n.dorinta = o.dorinta;
+    if (o._gata || o._salvat || o._p2) n._gata = true; // avea deja un rezultat (si in forma scurta v2)
     return n;
   }
   function sigur() { try { var t = '__dg'; root.localStorage.setItem(t, '1'); root.localStorage.removeItem(t); return true; } catch (e) { return false; } }
@@ -721,7 +746,7 @@
   }
 
   var flux = {
-    PASI: PASI, ecrane: ecrane, aplica: aplica, comuta: comuta, valid: valid, primulPas: primulPas, primaActivitate: primaActivitate, actGata: actGata,
+    PASI: PASI, SCENE: SCENE, PASI_EDITARE: PASI_EDITARE, pasReluare: pasReluare, ecrane: ecrane, aplica: aplica, comuta: comuta, valid: valid, primulPas: primulPas, primaActivitate: primaActivitate, actGata: actGata,
     oreValide: oreValide, activitatiSector: activitatiSector, MAX_ACTIVITATI: MAX_ACTIVITATI, ORE_MAX: ORE_MAX, DORINTE: DORINTE, VREAU: VREAU, VREAU_MAX: VREAU_MAX, migreaza: migreaza, aplicaScurt: aplicaScurt, alegeDomeniu: alegeDomeniu, poveste: poveste, povesteCost: povesteCost, insiruire: insiruire, domenii: domenii, sectorPt: sectorPt, ORE_SCURT: ORE_SCURT,
     procesDisponibile: procesDisponibile, procesIn: procesIn, catreR: catreR, oreProces: oreProces,
     descriere: descriere, cuvintePeEcran: cuvinteEcran,

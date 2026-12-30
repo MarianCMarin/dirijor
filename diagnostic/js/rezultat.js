@@ -1,256 +1,241 @@
-/* rezultat.js - ecranul de rezultat v3 (contract: docs/07_arhitectura_v3.md, sectiunile 5, 7, 8).
+/* rezultat.js - ecranul de rezultat v4, un dashboard în 5 zone (docs/13, secțiunea 6).
    DG.rezultat.deseneaza(el, {a, S, deblocat, nume, eveniment, onLead(lead), onDiscutie(), schimba(pas), reia()}).
    Leadul il trimite ecranul (DG.trimitere.trimite); onLead(lead) se cheama dupa reusita, onDiscutie() dupa
    ce cererea de discutie (intervalele din raport) a plecat. Raportul se deseneaza aici, cu DG.raport.
-   Cifrele vin numai din S si DG.sumar.afiseaza(S). Aici nu se aduna si nu se rotunjeste nimic.
-   model() e pur (fara DOM), ca sa poata fi testat in node. */
+   Totul vine din Sumar: cifrele din S si DG.sumar.afiseaza(S), concluziile și motivele din S.recomandare și
+   S.oportunitati. Aici nu se calculează și nu se rescriu motive. model() e pur (fără DOM), testabil în node. */
 (function (root) {
   'use strict';
   var node = typeof module !== 'undefined' && module.exports && typeof require === 'function';
   var T = node ? require('./texte_rezultat.js') : root.DG.texte_rezultat;
   var SU = node ? require('./sumar.js') : root.DG.sumar;
   var MEMORIE = typeof WeakMap === 'function' ? new WeakMap() : null;
+  var CATEGORII = ['comercial', 'resurse', 'capacitate', 'autonomie'];
 
-  /* ---------- formatare (doar scriere, fara calcul) ---------- */
+  /* ---------- formatare (doar scriere) ---------- */
   function umple(t, v) { return String(t).replace(/\{(\w+)\}/g, function (m, k) { return v[k] === undefined ? m : v[k]; }); }
   function nr(n) { return Number(n).toLocaleString('ro-RO'); }
   function cuDe(n) { var r = n % 100; return n >= 20 && (r === 0 || r >= 20); }
   function ore(n) { return n === 1 ? 'o oră' : nr(n) + (cuDe(n) ? ' de ore' : ' ore'); }
+  function oreR(n) { return n === 0 ? T.hero.sub_ora : ore(n); }
   function lei(n) { return nr(n) + (cuDe(n) ? ' de lei' : ' lei'); }
-  function interval(l, fmt) { return l.lo === l.hi ? fmt(l.lo) : nr(l.lo) + ' - ' + fmt(l.hi); }
-  function numeAct(S, id) { var x = S.activitati.filter(function (y) { return y.id === id; })[0]; return x ? x.nume : null; }
+  function zile(n) { return n === 1 ? 'o zi' : nr(n) + (cuDe(n) ? ' de zile' : ' zile'); }
+  function plaja(l, fmt) { return l.lo === l.hi ? fmt(l.lo) : umple(T.hero.intre, { lo: nr(l.lo), hi: fmt(l.hi) }); }
+  function intre(l, fmt) { return l.lo === l.hi ? null : plaja(l, fmt); }
   function jos(t) { var w = String(t).split(' ')[0]; return /[A-ZĂÂÎȘȚ]/.test(w.slice(1)) ? t : t.charAt(0).toLowerCase() + t.slice(1); }
+  function pe(a, fn) { return a.filter(fn)[0] || null; }
+  function activitate(S, id) { return pe(S.activitati, function (x) { return x.id === id; }); }
 
   /* ---------- modelul: tot textul ecranului ---------- */
-  function hero(S, f) {
-    var H = T.hero, out = { eticheta: H.eticheta, avertismente: [], cifra: null, unitate: null, titlu: null, plaja: null, valoare: null, recup: null, motiv: null, mic: false, cta: T.cta, nota: H.sub_cta };
-    ['ore_neplauzibile'].forEach(function (k) { if (S.avertismente.indexOf(k) >= 0) { out.avertismente.push(T.avertismente[k]); } });
-    if (!f.ore) { out.titlu = H.fara_cifre; out.plaja = H.fara_cifre_sub; return out; }
-    var t = f.ore.total;
-    out.cifra = nr(t.mid);
-    out.unitate = t.mid === 1 ? 'oră' : (cuDe(t.mid) ? 'de ore' : 'ore');
-    out.titlu = f.ore.minim ? H.titlu_ore_minim : H.titlu_ore;
-    if (t.lo !== t.hi) { out.plaja = umple(H.plaja, { lo: nr(t.lo), hi: ore(t.hi) }); }
-    var v = f.lei.total, unaSingura = v.lo === v.hi;
-    out.valoare = { eticheta: H.valoare, text: umple(unaSingura ? H.pe_luna : H.pe_luna_mid, { suma: lei(unaSingura ? v.lo : v.mid) }),
-      interval: unaSingura ? null : umple(H.intre, { lo: nr(v.lo), hi: lei(v.hi) }) };
-    var r = f.recuperabil;
-    if (r.motiv) { out.motiv = { titlu: T.motiv.titlu, text: T.motiv[r.motiv] }; }
-    else if (r.mic) { out.mic = true; out.motiv = { titlu: H.mic, text: null }; }
-    else if (r.mid > 0) {
-      out.recup = { eticheta: H.recuperabil, text: umple(H.recup_mijloc, { mid: ore(r.mid) }), interval: r.lo === r.hi ? null : (r.lo === 0 ? umple(H.recup_pana, { hi: ore(r.hi) }) : umple(H.recup_interval, { lo: nr(r.lo), hi: ore(r.hi) })), nota: H.recup_nota };
-    } else { out.recup = { eticheta: H.recuperabil, text: umple(H.recup_pana_luna, { hi: ore(r.hi) }), interval: null, nota: H.recup_nota }; }
-    return out;
+  function textCta(S, a) {
+    var C = T.cta, R = S.recomandare, vreau = a && a.vreau;
+    if (R.tip === 'departament') {
+      var c = pe(R.candidati || [], function (x) { return x.etaj === R.departament.nivel; });
+      var ob = c && c.criterii.obiectiv.nivel;
+      return C.scop[vreau] && (ob === 'mare' || ob === 'mediu') ? umple(C.departament_scop, { scop: C.scop[vreau] }) : umple(C.departament, { dep: R.departament.nume });
+    }
+    if (R.tip === 'pastreaza') { return R.cu_capacitate ? C.pastreaza_volum : C.pastreaza; }
+    if (R.tip === 'masoara') { return vreau === 'clienti' ? C.masoara_clienti : C.masoara; }
+    return C[R.tip];
   }
 
-  // La o plaja mare (sus peste dublul de jos): ce raspuns ar ingusta-o.
-  function ingustare(S, f, a) {
-    var r = f.recuperabil, H = T.hero;
-    if (!a || r.motiv || r.mic || !(r.hi > 2 * r.lo)) { return null; }
-    var nestiut = S.activitati.filter(function (x) { return x.ore && x.id !== 'alta' && x.mod === 'nustiu'; })[0];
-    if (nestiut) { return { pas: 'act', text: umple(H.ingust_mod, { activitate: jos(nestiut.nume) }), buton: H.ingust_mod_buton }; }
-    if (!(a.info_loc && a.proceduri && a.ai)) { return { pas: 'precizie', text: H.ingust_preg, buton: H.ingust_preg_buton }; }
-    if (S.activitati.some(function (x) { return x.sursa === 'interval'; })) { return { pas: 'ore', text: H.ingust_ore, buton: H.ingust_ore_buton }; }
+  function principala(S) {
+    var R = S.recomandare, H = T.hero;
+    if (R.tip === 'departament') { return R.departament.nume; }
+    if (R.tip === 'de_departajat') { return R.intre.map(function (x) { return x.nume; }).join(' sau '); }
+    if (R.tip === 'optimizare') { var x = activitate(S, R.activitate); return x ? x.nume : H.pastreaza; }
+    return R.tip === 'masoara' ? H.masoara : H.pastreaza;
+  }
+
+  function indicatori(S, f) {
+    var H = T.hero, out = [], r = f.recuperabil;
+    if (f.ore) { out.push({ id: 'ore', eticheta: f.ore.minim ? H.ore_minim : H.ore, valoare: ore(f.ore.total.mid), nota: intre(f.ore.total, ore) }); }
+    if (f.lei) {
+      var t = f.lei.tarife;
+      out.push({ id: 'valoare', eticheta: H.valoare, valoare: lei(f.lei.total.mid), nota: (f.lei.total.lo === f.lei.total.hi ? '' : intre(f.lei.total, lei) + ', ') + 'la ' + umple(S.firma.solo ? H.tarif_solo : H.tarif, { eu: t.eu, om: t.om }) + ', ' + (t.implicit ? H.ipoteza : H.tarif_al_tau), tarif: true });
+    }
+    if (f.ore && r) {
+      var k = { id: 'recuperabil', eticheta: H.recuperabil };
+      if (r.motiv) { k.valoare = H.recup_nestiut; k.nota = T.motiv[r.motiv]; }
+      else {
+        var h_ = function (n) { return n === 0 ? H.sub_ora : nr(n) + ' h'; };
+        var parti = r.mid === 0 ? [H.sub_ora] : [H.tu + ' ' + h_(r.antreprenor)];
+        if (!S.firma.solo && r.mid > 0) { parti.push(H.echipa + ' ' + h_(r.echipa)); }
+        if (r.necunoscut > 0) { parti.push(H.necunoscut + ' ' + nr(r.necunoscut) + ' h'); }
+        k.valoare = parti.join(' · ');
+        if (r.mic) { k.nota = H.recup_mic; }
+      }
+      out.push(k);
+    }
+    out.push({ id: 'oportunitate', eticheta: H.oportunitate, valoare: principala(S), text: true });
+    return out.slice(0, 4);
+  }
+
+  function hero(S, f, a) {
+    var H = T.hero, R = S.recomandare;
+    var avert = S.avertismente.filter(function (k) { return k === 'ore_neplauzibile'; }).map(function (k) { return T.avertismente[k]; });
+    return {
+      eticheta: H.eticheta, titlu: R.titlu, concluzie: R.concluzie,
+      kpi: indicatori(S, f),
+      avertismente: avert, recalculat: S.avertismente.indexOf('recalculat') >= 0 ? H.recalculat : null,
+      cta: textCta(S, a), nota: H.sub_cta
+    };
+  }
+
+  // micul grafic al unui card, doar din Sumar: cota de ore, tu fata de echipa, usile
+  function grafic(categorie, S) {
+    var O = T.oportunitati, f = SU.afiseaza(S), acts = f.ore ? f.ore.activitati : {};
+    if (categorie === 'resurse' && f.ore && f.ore.total.mid > 0) {
+      var top = S.activitati.filter(function (x) { return acts[x.id] > 0; }).sort(function (i, j) { return acts[j.id] - acts[i.id]; })[0];
+      if (!top) { return null; }
+      var pct = Math.min(100, Math.round(100 * acts[top.id] / f.ore.total.mid));
+      return { tip: 'bara', parti: [pct, 100 - pct], text: umple(O.cota, { pct: pct, nume: jos(top.nume) }) };
+    }
+    if (categorie === 'capacitate' && f.ore && !S.firma.solo) {
+      var eu = f.ore.antreprenor, om = f.ore.echipa;
+      if (eu + om <= 0) { return null; }
+      var p = Math.round(100 * eu / (eu + om));
+      return { tip: 'bara', parti: [p, 100 - p], text: umple(O.cine, { eu: nr(eu), om: nr(om) }) };
+    }
+    if (categorie === 'comercial') {
+      var u = (S.usi || []).filter(function (x) { return x.stare; });
+      var n = u.filter(function (x) { return x.stare === 'scapa'; }).length;
+      return n ? { tip: 'usi', stari: u.map(function (x) { return x.stare; }), text: umple(O.usi_cota, { n: n, total: u.length }) } : null;
+    }
     return null;
   }
 
-  // Raspunsul omului despre ore, asa cum l-a dat (pe saptamana).
-  function declarat(v) {
-    var X = T.timp;
-    if (v === '1') { return X.declarat_sub2; }
-    if (v === '20+') { return X.declarat_peste; }
-    if (v === '2-5' || v === '5-10' || v === '10-20') { return umple(X.declarat_interval, { i: v }); }
-    if (v && v.x > 0) { return umple(X.declarat, { ore: ore(v.x) }); }
-    return X.ore_lipsa;
+  function oportunitati(S) {
+    var O = T.oportunitati;
+    return CATEGORII.map(function (c) {
+      return { id: c, titlu: O.categorii[c], grafic: grafic(c, S), lista: S.oportunitati.filter(function (o) { return o.categorie === c; }).map(function (o) {
+        return { departament: o.departament, concluzie: o.concluzie, incredere: O.incredere[o.incredere] || '', ramane: o.ramane_la_tine ? O.ramane : null };
+      }) };
+    }).filter(function (g) { return g.lista.length; });
   }
 
-  function timp(S, f, a) {
-    var X = T.timp, solo = S.firma.solo, fraze = [], out = { titlu: X.titlu, fraze: fraze, randuri: [], valoare: null };
-    var o = f.ore;
-    if (o) {
-      if (solo) { fraze.push(X.tu_tot); }
-      else {
-        if (o.antreprenor > 0 && o.echipa > 0) { fraze.push(umple(X.tu, { tu: ore(o.antreprenor), echipa: ore(o.echipa) })); }
-        else if (o.antreprenor === 0 && o.echipa > 0) { fraze.push(X.tu_zero); }
-        else if (o.echipa === 0 && o.antreprenor > 0) { fraze.push(X.echipa_zero); }
-        if (o.necunoscut > 0) { fraze.push(umple(X.neconfirmat, { nec: ore(o.necunoscut) })); }
-      }
-      fraze.push(X.nepierdut);
-    }
-    S.avertismente.forEach(function (k) { if (k !== 'ore_neplauzibile' && T.avertismente[k]) { fraze.push(T.avertismente[k]); } });
-    out.randuri = S.activitati.map(function (x) {
-      return { nume: x.nume, ore: declarat(a && a.ore_act ? a.ore_act[x.id] : null), cine: x.cine === 'amandoi' && x.pondere_eu === null ? X.cine_impartit : (X.cine[x.cine] || X.cine_lipsa) };
+  function usi(S) {
+    var CL = node ? require('./client.js') : root.DG.client;
+    return (S.usi || []).filter(function (u) { return u.stare === 'scapa'; }).map(function (u) {
+      return { id: u.id, nume: u.nume, text: umple(T.oportunitati.usa, { nume: u.nume, stare: CL.STARE.scapa }) };
     });
-    out.bara = o && !solo ? ['antreprenor', 'echipa', 'necunoscut'].filter(function (k) { return o[k] > 0; }).map(function (k) { return { cheie: k, parte: o[k], text: X.legenda[k] + ': ' + ore(o[k]) }; }) : [];
-    if (f.lei) {
-      var L = f.lei, v = { titlu: X.valoare_titlu, fraze: [], tarife: { eu: L.tarife.eu, om: L.tarife.om, solo: solo } };
-      v.fraze.push(umple(solo ? X.valoare_solo : X.valoare, { eu: lei(L.tarife.eu), om: lei(L.tarife.om) }));
-      if (!solo) {
-        if (L.antreprenor > 0 && L.echipa > 0) { v.fraze.push(umple(X.impartire, { tu: lei(L.antreprenor), echipa: lei(L.echipa) })); }
-        if (L.necunoscut.hi > 0) { v.fraze.push(umple(X.necunoscut_lei, { lo: lei(L.necunoscut.lo), hi: lei(L.necunoscut.hi) })); }
-      }
-      out.valoare = v;
+  }
+
+  function scenariiAfisate(S) {
+    var SIM = node ? require('./simulatoare.js') : root.DG.simulatoare;
+    return ((S.simulari && S.simulari.scenarii) || []).map(SIM.detaliu).filter(Boolean);
+  }
+
+  function azi(S, f) {
+    var Z = T.azi, R = S.recomandare, r = f.recuperabil;
+    if (R.tip === 'masoara') {
+      var e = S.plan.experiment;
+      return { titlu: Z.titlu_masoara, experiment: e ? { pasi: e.pasi, indicatori: e.indicatori, proces: umple(Z.proces, { proces: jos(e.proces_de_analizat) }) } : null, randuri: [], scenarii: scenariiAfisate(S), notiuni: notiuni(S, f) };
+    }
+    var out = { titlu: Z.titlu, experiment: null, randuri: [], anual: null, neimpartit: null, nepierdut: Z.nepierdut, scenarii: scenariiAfisate(S), notiuni: notiuni(S, f) };
+    if (!f.ore) { return out; }
+    var arata = r && !r.motiv;
+    var rand = function (cine, azi, poate) {
+      var bare = [{ eticheta: Z.total, n: azi, text: umple(Z.ore_luna, { n: oreR(azi) }), cls: 'azi' }];
+      if (arata) { bare.push({ eticheta: Z.posibil, n: poate, text: umple(Z.ore_luna, { n: oreR(poate) }), cls: 'posibil' }); }
+      out.randuri.push({ cine: cine, bare: bare });
+    };
+    if (f.ore.antreprenor > 0) { rand(Z.tu, f.ore.antreprenor, arata ? r.antreprenor : 0); }
+    if (!S.firma.solo && f.ore.echipa > 0) { rand(Z.echipa, f.ore.echipa, arata ? r.echipa : 0); }
+    if (f.ore.necunoscut > 0) { rand(T.hero.necunoscut, f.ore.necunoscut, arata ? r.necunoscut : 0); }
+    if (arata && r.mid > 0) { out.anual = umple(Z.anual, { luna: ore(r.mid), an: ore(r.anual), zile: zile(r.zile) }); }
+    if (arata && r.necunoscut > 0) { out.neimpartit = umple(Z.neimpartit, { n: ore(r.necunoscut) }); }
+    return out;
+  }
+
+  // cele cinci noțiuni rămân separate (docs/13, secțiunea 5)
+  function notiuni(S, f) {
+    var Z = T.azi, r = f.recuperabil, sc = (S.simulari && S.simulari.scenarii) || [];
+    var bani = function (camp) {
+      return sc.filter(function (x) { return x.complet && x[camp] !== null; }).map(function (x) {
+        return umple(Z.scenariu, { suma: lei(Math.round(x[camp])), nume: jos(x.nume) });
+      }).join('; ');
+    };
+    var venit = bani('venit'), profit = bani('profit');
+    return [
+      { nume: Z.valoare, are: !!f.lei, text: f.lei ? umple(Z.pe_luna, { suma: plaja(f.lei.total, lei) }) : Z.necunoscut },
+      { nume: Z.recuperabil, are: !!(r && !r.motiv), text: r && !r.motiv ? umple(Z.ore_luna, { n: oreR(r.mid) }) : Z.necunoscut },
+      { nume: Z.cheltuieli, are: false, text: Z.cheltuieli_text },
+      { nume: Z.venit, are: !!venit, text: venit || Z.venit_gol },
+      { nume: Z.profit, are: !!profit, text: profit || Z.profit_gol }
+    ];
+  }
+
+  function scena(S) { return (node ? require('./demo_departament.js') : root.DG.demo).scena(S); }
+
+  function departament(S) {
+    var D = T.departament, R = S.recomandare;
+    var out = { tip: R.tip, titlu: D.titlu, candidati: [], scena: scena(S), de_ce: R.de_ce, de_ce_nu: R.de_ce_nu, ce_ar_schimba: R.ce_ar_schimba, punctual: null, etape: [] };
+    if (R.tip === 'departament') { out.candidati = [R.departament]; }
+    else if (R.tip === 'de_departajat') { out.candidati = R.intre; }
+    else if (R.tip === 'masoara') {
+      // experimentul si etapele sunt deja in pagina, o singura data; aici doar exemplul
+      out.titlu = D.titlu_masoara;
+      if (R.exemplu) { out.candidati = [R.exemplu]; out.exemplu = D.exemplu; }
+    } else {
+      out.titlu = D['titlu_' + R.tip];
+      var x = R.tip === 'optimizare' ? activitate(S, R.activitate) : null;
+      if (x) { out.punctual = { nume: x.nume, preia: x.preia, ramane: x.ramane_om }; }
+      out.etape = S.plan.etape.map(function (e) { return { zile: umple(D.zile, { zile: e.zile }), titlu: e.titlu, pasi: e.pasi }; });
     }
     return out;
   }
 
-  function blocaje(S) {
-    var B = T.blocaje, grupe = [];
-    [['oprire', B.opriri], ['greseala', B.greseli]].forEach(function (g) {
-      var l = S.blocaje.filter(function (b) { return b.tip === g[0]; }).map(function (b) {
-        var e = S.etaje.filter(function (x) { return x.nivel === b.etaj; })[0];
-        return { text: b.text, loc: e ? umple(B.etaj, { nume: e.nume }) : '' };
-      });
-      if (l.length) { grupe.push({ titlu: g[1], lista: l }); }
+  function final(S) {
+    var X = T.final, R = S.recomandare;
+    return {
+      titlu: X.titlu, intro: X.intro, cta: null,
+      // etapele apar o singura data: in cronologia de la departament sau, altfel, aici
+      etape: R.tip === 'optimizare' || R.tip === 'pastreaza' ? [] : S.plan.etape.map(function (e) { return { zile: umple(T.departament.zile, { zile: e.zile }), titlu: e.titlu }; }),
+      discutie_titlu: X.discutie_titlu, discutie: [umple(X['discutie_' + R.tip], { dep: R.departament ? R.departament.nume : '' }), X.discutie], discutie_buton: X.discutie_buton
+    };
+  }
+
+  function metoda(S, f) {
+    var M = T.metoda, nuStim = [];
+    S.oportunitati.forEach(function (o) { o.nu_stim.forEach(function (x) { if (nuStim.indexOf(x) < 0) { nuStim.push(x); } }); });
+    var randuri = S.activitati.map(function (x) {
+      var o = f.ore && Object.prototype.hasOwnProperty.call(f.ore.activitati, x.id) ? umple(M.ore, { n: ore(f.ore.activitati[x.id]) }) : M.fara_ore;
+      return umple(M.rand, { nume: x.nume, ore: o, cine: M.cine[x.cine] || M.cine_lipsa });
     });
-    return { titlu: B.titlu, grupe: grupe, nimic: grupe.length ? null : B.nimic, nota: grupe.length ? B.nota : null };
-  }
-
-  function dependenta(S) {
-    var D = T.dependenta, n = S.dependenta.nivel;
-    return { titlu: D.titlu, nivel: n, text: n === 'mare' && S.firma.solo ? D.mare_solo : D[n], nota: n === 'necunoscuta' ? null : D.nota };
-  }
-
-  function simulare(S) {
-    var X = T.simulare;
-    if (!S.simulare) { return null; }
-    return { intro: umple(X.intro, { comanda: S.simulare.comanda }), buton: X.buton, nota: X.nota, pasi: S.simulare.pasi };
-  }
-
-  function prima(S, f, a) {
-    var X = T.prima, p = S.prima, mic = !!(f.recuperabil && f.recuperabil.mic);
-    var act = S.activitati.filter(function (y) { return y.id === p.id; })[0];
-    var out = { tip: p.tip, titlu: '', motive: p.motive.slice(), liste: [] };
-    function lista(titlu, l) { if (l && l.length) { out.liste.push({ titlu: titlu, lista: l.slice() }); } }
-    if (mic) { out.titlu = X.titlu_mic; return out; }
-    if (p.departament) { out.departament = umple(X.departament, { nume: p.departament.nume }); }
-    if (p.tip === 'automatizare' && act) {
-      out.titlu = umple(X.titlu_automatizare, { nume: jos(act.nume) });
-      // motivele pe intelesul omului: ce a spus, de ce asta si nu alta, ce se intampla la o greseala
-      var cuOre = S.activitati.filter(function (y) { return y.ore && y.id !== 'alta'; });
-      out.motive = [];
-      var spus = a && a.ore_act ? declarat(a.ore_act[p.id]) : null;
-      if (spus) { out.motive.push(umple(X.spus, { declarat: spus })); }
-      if (act.pondere_eu > 0) { out.motive.push(act.pondere_eu === 1 ? X.o_faci : X.o_parte); }
-      out.motive.push(cuOre.length > 1 ? X.de_ce_prima : X.de_ce_una);
-      out.motive.push(act.risc >= 2 ? X.risc_mare : X.risc_mic);
-      lista(X.preia, act.preia);
-      if (p.control.length) { lista(X.control, p.control); } else { lista(X.ramane, act.ramane_om); }
-      lista(X.pasi, p.pasi);
-    } else if (p.tip === 'pregatire') { out.titlu = X.titlu_pregatire; lista(X.pasi, p.pasi); }
-    else if (p.tip === 'delegare') { out.titlu = X.titlu_delegare; }
-    else { out.titlu = X.titlu_masurare; lista(X.pasi, [X.masurare_pas]); }
-    return out;
-  }
-
-  // Invitatia la 1:1 pornita din rezultatul lui.
-  function discutie(S, f) {
-    var X = T.final, r = f.recuperabil, l = [];
-    if (r && r.mic) { l.push(X.discutie_mic); }
-    else if (S.prima.tip === 'automatizare') {
-      l.push(umple(X.discutie_prima, { nume: jos(numeAct(S, S.prima.id) || '') }));
-      if (r && !r.motiv && r.mid > 0) { l.push(umple(X.discutie_ore, { ore: ore(r.mid) })); }
-    } else { l.push(X['discutie_' + S.prima.tip] || X.discutie_masurare); }
-    if (S.blocaje.length) { l.push(umple(X.discutie_blocaj, { blocaj: S.blocaje[0].text })); }
-    l.push(X.discutie);
-    return l;
-  }
-
-  function dorinta(S, f) {
-    var X = T.dorinta, d = S.dorinta && X[S.dorinta];
-    if (!d) { return null; }
-    var mic = !!(f.recuperabil && f.recuperabil.mic);
-    var nume = !mic && S.prima.tip === 'automatizare' ? numeAct(S, S.prima.id) : null;
-    var fraza = nume ? umple(d.cu, { proces: jos(nume) }) : d.fara;
-    fraza = fraza.charAt(0).toUpperCase() + fraza.slice(1);
-    return { titlu: X.titlu, text: d.text, fraza: fraza, cta: mic ? null : d.cta };
+    var limite = S.ipoteze.concat(S.avertismente.filter(function (k) { return T.avertismente[k]; }).map(function (k) { return T.avertismente[k]; }));
+    if (nuStim.length) { limite.push(umple(M.nu_stim, { lista: nuStim.join(', ') })); }
+    var CT = node ? require('./continut.js') : root.DG.continut;
+    var v = CT.vreauFraze(S, !!(f.recuperabil && f.recuperabil.mic));
+    return { titlu: M.titlu, intro: M.intro, randuri: randuri, vreau: v ? v.ales : null, limite_titlu: M.limite, limite: limite,
+      tarife: f.lei ? { eu: f.lei.tarife.eu, om: f.lei.tarife.om, solo: S.firma.solo } : null };
   }
 
   function model(S, a) {
     var f = SU.afiseaza(S);
-    var mic = !!(f.recuperabil && f.recuperabil.mic);
-    var H = hero(S, f);
-    H.ingustare = ingustare(S, f, a);
-    H.sari_raspunsuri = T.hero.sari_raspunsuri;
-    H.sari_precizie = T.hero.sari_precizie;
-    return {
-      afisare: f, hero: H, timp: timp(S, f, a), blocaje: blocaje(S), dependenta: dependenta(S), fir: T.fir,
-      cladire: T.cladire, simulare: simulare(S), prima: prima(S, f, a), dorinta: dorinta(S, f), vreau: (node ? require('./continut.js') : root.DG.continut).vreauFraze(S, !!(f.recuperabil && f.recuperabil.mic)),
-      final: { titlu: T.final.titlu, plan: mic || S.prima.tip !== 'automatizare' ? T.final.plan_mic : T.final.plan, cta: T.cta, discutie_titlu: T.final.discutie_titlu, discutie: discutie(S, f), discutie_buton: T.final.discutie_buton }
-    };
+    var CT = node ? require('./continut.js') : root.DG.continut;
+    var fin = final(S);
+    fin.cta = textCta(S, a);
+    return { afisare: f, hero: hero(S, f, a), oportunitati: oportunitati(S), usi: usi(S), azi: azi(S, f), departament: departament(S),
+      final: fin, metoda: metoda(S, f), vreau: CT.vreauFraze(S, !!(f.recuperabil && f.recuperabil.mic)) };
   }
 
-  // Cladirea primeste aceleasi numere intregi ca restul ecranului (din afiseaza), nu valorile brute.
-  function pentruCladire(S, f) {
-    var c = {}, k;
-    for (k in S) { c[k] = S[k]; }
-    function cu(o, v) { var n = {}, q; for (q in o) { n[q] = o[q]; } n.ore = v; return n; }
-    var o = f.ore;
-    c.etaje = S.etaje.map(function (e) { return cu(e, e.ore === null || !o ? null : o.etaje[e.nivel]); });
-    c.activitati = S.activitati.map(function (x) { return cu(x, x.ore && o ? { lo: o.activitati[x.id], mid: o.activitati[x.id], hi: o.activitati[x.id] } : null); });
-    return c;
+  // ce s-a schimbat după o rafinare: se compară doar ce a spus Sumarul înainte și după
+  function schimbare(vechi, nou) {
+    var X = T.schimbare, v = vechi.hero, n = nou.hero, randuri = [];
+    if (v.concluzie !== n.concluzie) { randuri.push({ eticheta: X.inainte, text: v.concluzie }, { eticheta: X.acum, text: n.concluzie }); }
+    var diferite = n.kpi.filter(function (k) { var o = pe(v.kpi, function (y) { return y.id === k.id; }); return o && o.valoare !== k.valoare; })
+      .map(function (k) { return { eticheta: k.eticheta, text: pe(v.kpi, function (y) { return y.id === k.id; }).valoare + ' → ' + k.valoare }; });
+    return { titlu: X.titlu, text: randuri.length ? null : X.aceeasi, randuri: randuri.concat(diferite) };
   }
 
-  /* ---------- drumul clientului: cele 8 usi si clientul la usa principala ---------- */
+  /* ---------- DOM ---------- */
   function svg(tag, atr, parinte) {
     var e = root.document.createElementNS('http://www.w3.org/2000/svg', tag), k;
     for (k in atr) { e.setAttribute(k, atr[k]); }
     if (parinte) { parinte.appendChild(e); }
     return e;
   }
-  // coloane: 4 pe telefon (doua randuri), 8 pe ecran lat; k = -1 cand toate usile merg
-  function drumSvg(usi, k, coloane, cls) {
-    var CL = root.DG.client, pas = coloane === 4 ? 88 : 118, W = coloane * pas + (coloane === 4 ? 16 : 40), rand = 148;
-    var s = svg('svg', { viewBox: '0 0 ' + W + ' ' + (Math.ceil(usi.length / coloane) * rand - 10), 'class': cls, 'aria-hidden': 'true', focusable: 'false' });
-    var tinta = k < 0 ? usi.length - 1 : k, randTinta = Math.floor(tinta / coloane), w = 46, hh = 72;
-    function cx(i) { return 4 + (i % coloane) * pas + pas / 2; }
-    function podea(i) { return Math.floor(i / coloane) * rand + 86; }
-    var omX = k < 0 ? cx(tinta) + w / 2 + 13 : cx(tinta) - w / 2 + 3;
-    var tot = 'M4 ' + podea(0), mers = 'M4 ' + podea(0), r;
-    for (r = 0; r * coloane < usi.length; r++) {
-      var y = r * rand + 86, dr = W - 6;
-      if (r) { var leg = 'V' + (y - 25 - 62) + 'H4V' + y; tot += leg; if (r <= randTinta) { mers += leg; } }
-      tot += 'H' + dr;
-      if (r < randTinta) { mers += 'H' + dr; }
-      if (r === randTinta) { mers += 'H' + omX; }
-    }
-    svg('path', { d: tot, 'class': 'rzv-drum' }, s);
-    svg('path', { d: mers, 'class': 'rzv-drum-mers', pathLength: '100' }, s);
-    usi.forEach(function (u, i) {
-      var x = cx(i) - w / 2, b = podea(i), y = b - hh, g = svg('g', { 'class': 'rzv-usa u-' + u.stare + (i === k ? ' oprit' : ''), 'data-scena': u.id }, s);
-      if (i === k) { svg('rect', { x: cx(i) - pas / 2 + 2, y: y - 9, width: pas - 4, height: hh + 49, rx: 10, 'class': 'rzv-usa-aici' }, g); }
-      svg('rect', { x: x, y: y, width: w, height: hh, 'class': 'rzv-toc' }, g);
-      if (u.stare === 'merge') { svg('polygon', { points: [x, y, x + 13, y + 9, x + 13, b - 6, x, b].join(' '), 'class': 'rzv-canat' }, g); }
-      else if (u.stare === 'scapa') {
-        svg('rect', { x: x, y: y, width: w * 0.68, height: hh, 'class': 'rzv-canat' }, g);
-        svg('circle', { cx: x + w * 0.56, cy: y + hh * 0.55, r: 2.4, 'class': 'rzv-maner' }, g);
-      }
-      svg('text', { x: cx(i), y: b + 18, 'class': 'rzv-usa-nume' }, g).textContent = u.nume;
-      svg('text', { x: cx(i), y: b + 34, 'class': 'rzv-usa-stare' }, g).textContent = CL.STARE[u.stare];
-    });
-    var om = svg('g', { 'class': 'rzv-om' }, s), baza = podea(tinta) - 1;
-    svg('circle', { cx: omX, cy: baza - 37, r: 8, 'class': 'rzv-om-forma' }, om);
-    svg('path', { d: 'M' + (omX - 12) + ' ' + baza + 'v-15a12 12 0 0 1 24 0v15z', 'class': 'rzv-om-forma' }, om);
-    return s;
-  }
-  function drumClient(usi, principala) {
-    var CL = root.DG.client, k = principala ? CL.IDS.indexOf(principala.id) : -1;
-    var spus = CL.T.serie + '. ' + usi.map(function (u) { return u.nume + ': ușa ' + CL.STARE[u.stare]; }).join('. ') + '. ' +
-      (principala ? 'Clientul s-a oprit la: ' + principala.nume + '.' : CL.T.toate);
-    var box = h('div', { class: 'rzv-traseu', role: 'img', 'aria-label': spus });
-    box.appendChild(drumSvg(usi, k, 4, 'rzv-traseu-mic'));
-    box.appendChild(drumSvg(usi, k, 8, 'rzv-traseu-lat'));
-    // animatia porneste cand desenul ajunge pe ecran; la prefers-reduced-motion nu exista (vezi rezultat.css)
-    if (root.IntersectionObserver) {
-      var o = new root.IntersectionObserver(function (l) {
-        if (l.some(function (x) { return x.isIntersecting; })) { box.classList.add('porneste'); o.disconnect(); }
-      }, { threshold: 0.35 });
-      o.observe(box);
-    }
-    return box;
-  }
-
-  /* ---------- DOM ---------- */
   function h(tag, atr) {
     var e = root.document.createElement(tag), k;
     for (k in atr || {}) {
@@ -304,6 +289,7 @@
     st.modificat = true;
     if (root.DG.flux && root.DG.flux.salveaza) { root.DG.flux.salveaza(st.ctx.a); }
     st.ctx.S = SU.construieste(st.ctx.a);
+    if (st.ctx.onSchimbare) { st.ctx.onSchimbare(st.ctx.S); }
     randeaza(st.el);
   }
 
@@ -406,18 +392,18 @@
     return z;
   }
 
+  /* ---------- zonele ---------- */
   function randeaza(el) {
     var st = MEMORIE.get(el), ctx = st.ctx, S = ctx.S, m = model(S, ctx.a), H = m.hero;
-    var lat = !!(root.matchMedia && root.matchMedia('(min-width: 960px)').matches);
     var deblocat = !!ctx.deblocat || !!st.trimis;
-    if (st.cladire) { st.cladire.distruge(); st.cladire = null; }
-    if (st.cladireSus) { st.cladireSus.distruge(); st.cladireSus = null; }
     if (st.raport) { st.raport.distruge(); st.raport = null; }
     function anunta(n, d) { ev(ctx, n, d); }
     el.textContent = '';
-    var pagina = h('div', { class: 'rzv' });
+    var pagina = h('div', { class: 'rzv rzv4' });
     el.appendChild(pagina);
     var locSus = h('div', { class: 'rzv-loc' }), locJos = h('div', { class: 'rzv-loc' });
+    var grupe = [];
+    try { if (root.DG.rafinare) { grupe = root.DG.rafinare.grupuri(S, ctx.a) || []; } } catch (e) { grupe = []; }
 
     // un singur formular in pagina; se muta sub butonul apasat, fara fereastra peste continut
     function deschideFormular(loc, slot) {
@@ -430,180 +416,53 @@
       var f = st.form.querySelector('#rzv-f-nume');
       if (f) { f.focus({ preventScroll: true }); }
     }
-    function cta(loc, slot, text, cls) {
-      return h('button', { type: 'button', class: 'btn ' + cls + ' rzv-btn', 'data-cta': loc, text: text, onclick: function () { deschideFormular(loc, slot); } });
+    function cta(loc, slot, text) {
+      return h('button', { type: 'button', class: 'btn btn-coral rzv-btn', 'data-cta': loc, text: text, onclick: function () { deschideFormular(loc, slot); } });
     }
-
-    /* 1. primul ecran: cifrele si butonul; pe ecran lat, cladirea de azi alaturi */
-    var hr = h('div', { class: 'rzv-hero-text' }, p('rzv-eticheta', H.eticheta));
     function sariLa(id) {
       var d = el.querySelector(id);
       if (!d) { return; }
-      d.setAttribute('open', '');
-      duLa(d, 'center');
-      var x = d.querySelector('summary');
-      if (x) { x.focus({ preventScroll: true }); }
-    }
-    if (H.cifra !== null) {
-      hr.appendChild(h('h1', { 'data-titlu': '' }, h('span', { class: 'rzv-cifra', text: H.cifra }), ' ', h('span', { class: 'rzv-unitate', text: H.unitate }), ' ', h('span', { class: 'rzv-h1-sub', text: H.titlu })));
-      hr.appendChild(p('rzv-mic', H.plaja));
-      var dl = h('dl', { class: 'rzv-cifre' }, h('div', null, h('dt', { text: H.valoare.eticheta }), h('dd', null, H.valoare.text, H.valoare.interval ? h('span', { class: 'rzv-mic', text: H.valoare.interval }) : null)));
-      if (H.recup) { dl.appendChild(h('div', { class: 'rzv-recup' }, h('dt', { text: H.recup.eticheta }), h('dd', null, H.recup.text, H.recup.interval ? h('span', { class: 'rzv-mic', text: H.recup.interval }) : null, h('span', { class: 'rzv-mic', text: H.recup.nota })))); }
-      else { dl.appendChild(h('div', { class: 'rzv-recup' }, h('dt', { text: H.motiv.titlu }), H.motiv.text ? h('dd', { class: 'rzv-motiv', text: H.motiv.text }) : null)); }
-      hr.appendChild(dl);
-    } else {
-      hr.appendChild(h('h1', { 'data-titlu': '', class: 'rzv-h1-gol', text: H.titlu }));
-      hr.appendChild(p(null, H.plaja));
-    }
-    H.avertismente.forEach(function (t) { hr.appendChild(p('rzv-atentie', t)); });
-    var locSusBloc = null;
-    if (!deblocat) {
-      hr.appendChild(cta('sus', locSus, H.cta, 'btn-coral'));
-      hr.appendChild(p('rzv-mic', H.nota));
-      locSusBloc = locSus;
-    }
-    var sari = h('p', { class: 'rzv-sari' },
-      ctx.schimba ? h('button', { type: 'button', 'data-sari': 'raspunsuri', text: H.sari_raspunsuri, onclick: function () { sariLa('#rzv-raspunsuri'); } }) : null,
-      h('button', { type: 'button', 'data-sari': 'precizie', text: H.sari_precizie, onclick: function () { sariLa('#rzv-precizie'); } }));
-    if (H.ingustare) {
-      var g = H.ingustare;
-      hr.appendChild(h('div', { class: 'rzv-ingust' }, p(null, g.text), h('button', { type: 'button', 'data-ingust': g.pas, text: g.buton, onclick: function () {
-        if (g.pas === 'precizie') { sariLa('#rzv-precizie'); } else if (ctx.schimba) { ctx.schimba(g.pas); }
-      } })));
-    }
-    hr.appendChild(sari);
-    if (deblocat) { hr.appendChild(deschis(st)); } else { hr.appendChild(locSusBloc); }
-    var cap = h('header', { class: 'rzv-hero' }, hr), boxSus = null;
-    if (lat && root.DG.cladire) { boxSus = h('div', { class: 'rzv-hero-cladire' }); cap.appendChild(boxSus); }
-    pagina.appendChild(cap);
-
-    /* 1b. povestea clientului: usa principala (restul sunt in raport si email) */
-    var cl = S.client;
-    if (cl) {
-      var CL = root.DG.client, X0 = CL.T, sc = sectiune('client', X0.titlu);
-      if (S.usi && S.usi.length === CL.IDS.length) { sc.appendChild(drumClient(S.usi, cl.principala)); }
-      if (cl.toate) { sc.appendChild(p('rzv-usa-toate', X0.toate)); }
-      else {
-        var u = cl.principala;
-        sc.appendChild(h('p', { class: 'rzv-eticheta', text: u.nume + ' · ușa ' + CL.STARE[u.stare] }));
-        sc.appendChild(h('h3', { text: u.titlu }));
-        sc.appendChild(p('rzv-mic', X0.raspuns + u.raspuns));
-        sc.appendChild(p(null, u.usa));
-        sc.appendChild(p('rzv-reparatie', X0.reparatie + u.reparatie));
-      }
-      pagina.appendChild(sc);
+      if (d.tagName === 'DETAILS') { d.setAttribute('open', ''); }
+      duLa(d, 'start');
+      var x = d.querySelector('summary, h2');
+      if (x) { x.setAttribute('tabindex', x.tagName === 'H2' ? '-1' : '0'); x.focus({ preventScroll: true }); }
     }
 
-    /* 2. timpul */
-    var t = m.timp, s = sectiune('timp', t.titlu);
-    var st1 = h('div'), st2 = h('div', { class: 'rzv-valoare' });
-    s.appendChild(h('div', { class: t.valoare ? 'rzv-doua' : null }, st1, t.valoare ? st2 : null));
-    if (t.bara.length) {
-      st1.appendChild(h('div', { class: 'rzv-bara', 'aria-hidden': 'true' }, t.bara.map(function (x) { return h('span', { class: 'rzv-b-' + x.cheie, style: 'flex-grow:' + x.parte }); })));
-      st1.appendChild(h('ul', { class: 'rzv-legenda' }, t.bara.map(function (x) { return h('li', null, h('i', { class: 'rzv-b-' + x.cheie, 'aria-hidden': 'true' }), x.text); })));
+    /* 1. concluzia, indicatorii, butonul */
+    if (st.schimbare) {
+      var sch = st.schimbare;
+      pagina.appendChild(h('div', { class: 'rzv-schimbare', id: 'rzv-schimbare', tabindex: '-1', role: 'status' },
+        h('h2', { text: sch.titlu }), p(null, sch.text),
+        sch.randuri.length ? h('dl', null, sch.randuri.map(function (r) { return h('div', null, h('dt', { text: r.eticheta }), h('dd', { text: r.text })); })) : null));
     }
-    t.fraze.forEach(function (x) { st1.appendChild(p(null, x)); });
-    st1.appendChild(h('ul', { class: 'rzv-act' }, t.randuri.map(function (r) { return h('li', null, h('b', { text: r.nume }), h('span', { text: r.ore }), h('em', { text: r.cine })); })));
-    if (t.valoare) {
-      var V = t.valoare, X = T.timp;
-      st2.appendChild(h('h3', { text: V.titlu }));
-      V.fraze.forEach(function (x) { st2.appendChild(p(null, x)); });
-      var er = h('p', { class: 'rzv-eroare', role: 'alert' });
-      er.hidden = true;
-      var ie = h('input', { type: 'number', id: 'rzv-tarif-eu', min: '1', max: '100000', inputmode: 'numeric', value: String(V.tarife.eu) });
-      var io = V.tarife.solo ? null : h('input', { type: 'number', id: 'rzv-tarif-om', min: '1', max: '100000', inputmode: 'numeric', value: String(V.tarife.om) });
-      var det = h('details', { class: 'rzv-tarife' }, h('summary', { text: X.tarife_buton }), p('rzv-mic', X.tarife_explicatie),
-        h('form', { novalidate: 'novalidate', onsubmit: function (e) {
-          e.preventDefault();
-          var eu = Number(ie.value), om = io ? Number(io.value) : null;
-          if (!(eu > 0 && eu <= 100000) || (io && !(om > 0 && om <= 100000))) { er.textContent = X.tarif_eroare; er.hidden = false; return; }
-          ctx.a.tarif_eu = eu;
-          if (io) { ctx.a.tarif_om = om; }
-          st.tarifeDeschise = true;
-          refa(st);
-          var x = el.querySelector('#rzv-tarif-eu');
-          if (x) { x.focus(); }
-        } },
-          h('div', { class: 'rzv-camp' }, h('label', { for: 'rzv-tarif-eu', text: X.tarif_eu }), ie),
-          io ? h('div', { class: 'rzv-camp' }, h('label', { for: 'rzv-tarif-om', text: X.tarif_om }), io) : null,
-          er, h('button', { type: 'submit', class: 'btn btn-line', text: X.tarife_aplica })));
-      if (st.tarifeDeschise) { det.setAttribute('open', ''); }
-      st2.appendChild(det);
+    var cap = h('div', { class: 'rzv-h-cap' }, p('rzv-eticheta', H.eticheta), h('h1', { 'data-titlu': '', text: H.titlu }),
+      p('rzv-concluzie', H.concluzie), p('rzv-mic', H.recalculat));
+    H.avertismente.forEach(function (t) { cap.appendChild(p('rzv-atentie', t)); });
+    var mijloc = h('dl', { class: 'rzv-h-kpi rzv-kpi' }, H.kpi.map(function (k) {
+        var nota = k.nota ? h('dd', { class: 'rzv-mic' }, k.nota) : null;
+        if (nota && k.tarif) {
+          nota.appendChild(h('button', { type: 'button', class: 'rzv-link', 'data-tarif': '', text: T.hero.schimba, onclick: function () { sariLa('#rzv-tarife'); } }));
+        }
+        return h('div', { class: 'rzv-k rzv-k-' + k.id }, h('dt', { text: k.eticheta }), h('dd', { class: 'rzv-val' + (k.id === 'ore' ? ' rzv-cifra' : ''), text: k.valoare }), nota);
+      }));
+    var act = h('div', { class: 'rzv-h-act' });
+    if (!deblocat) { act.appendChild(cta('sus', locSus, H.cta)); act.appendChild(p('rzv-mic', H.nota)); act.appendChild(locSus); }
+    else { act.appendChild(deschis(st)); }
+    if (grupe.length) {
+      act.appendChild(h('button', { type: 'button', class: 'rzv-link', 'data-sari': 'precizie', text: T.hero.rafineaza, onclick: function () { sariLa('#rzv-precizie'); } }));
     }
-    pagina.appendChild(s);
+    pagina.appendChild(h('header', { class: 'rzv-hero' }, cap, mijloc, act));
 
-    /* 3. cladirea, cu o singura simulare */
-    var C = m.cladire, sm = m.simulare;
-    s = sectiune('cladire', C.titlu);
-    s.appendChild(p(null, C.intro));
-    var butoane = {}, box = h('div', { class: 'rzv-desen' });
-    var vInit = lat && m.afisare.ore ? 'sisteme' : 'azi';
-    function vedere(v) {
-      if (st.cladire) { st.cladire.vedere(v); }
-      Object.keys(butoane).forEach(function (k) { butoane[k].setAttribute('aria-pressed', String(k === v)); });
-    }
-    var comutator = h('div', { class: 'rzv-comutator', role: 'group', 'aria-label': C.grup }, ['azi', 'sisteme'].map(function (v) {
-      butoane[v] = h('button', { type: 'button', 'aria-pressed': String(v === vInit), text: C[v], onclick: function () { vedere(v); } });
-      return butoane[v];
-    }));
-    s.appendChild(comutator);
-    if (sm) {
-      s.appendChild(h('div', { class: 'rzv-comanda' }, p(null, sm.intro),
-        h('button', { type: 'button', class: 'btn btn-petrol', id: 'rzv-sim', text: sm.buton, onclick: function () {
-          vedere('sisteme');
-          if (st.cladire) { st.cladire.simuleaza(); duLa(box); }
-        } }), p('rzv-mic', sm.nota)));
-    }
-    s.appendChild(box);
-    pagina.appendChild(s);
+    zonaOportunitati(pagina, m);
+    zonaAzi(pagina, m);
+    zonaDepartament(pagina, st, m, grupe, anunta);
 
-    /* 4. un singur fir: ce se opreste, ce il poate elibera, ce si-a dorit */
-    var b = m.blocaje, d = m.dependenta, pr = m.prima, dr = m.dorinta, F = m.fir;
-    s = sectiune('fir', F.titlu);
-    function pasFir(cls, eticheta) { var li = h('li', { class: 'rzv-pas rzv-' + cls }, h('p', { class: 'rzv-eticheta', text: eticheta })); fir.appendChild(li); return li; }
-    var fir = h('ol', { class: 'rzv-firul' }), li = pasFir('opreste', F.opreste);
-    li.appendChild(h('h3', { text: d.text }));
-    b.grupe.forEach(function (g) {
-      li.appendChild(p('rzv-intro', g.titlu));
-      li.appendChild(h('ul', { class: 'rzv-blocaje' }, g.lista.map(function (x) { return h('li', null, h('b', { text: x.text }), h('span', { class: 'rzv-mic', text: x.loc })); })));
-    });
-    li.appendChild(p(null, b.nimic));
-    li.appendChild(p('rzv-mic', [d.nota, b.nota].filter(Boolean).join(' ')));
-    li = pasFir('elibereaza', F.elibereaza);
-    li.appendChild(h('h3', { text: pr.titlu }));
-    if (pr.departament) { li.appendChild(p('rzv-dep', pr.departament)); }
-    pr.motive.forEach(function (x) { li.appendChild(p(null, x)); });
-    li.appendChild(h('div', { class: 'rzv-coloane' }, pr.liste.map(function (g) { return h('div', null, h('h4', { text: g.titlu }), lista(null, g.lista)); })));
-    var vr = m.vreau;
-    if (vr && !dr) {
-      li = pasFir('dorit', F.dorit);
-      li.appendChild(p('rzv-vreau', vr.ales));
-      li.appendChild(p(null, vr.timp));
-    }
-    if (dr) {
-      li = pasFir('dorit', F.dorit);
-      li.appendChild(h('h3', { text: dr.text }));
-      li.appendChild(p(null, dr.fraza));
-      if (vr) { li.appendChild(p('rzv-vreau', vr.ales)); li.appendChild(p(null, vr.timp)); }
-      if (dr.cta && !deblocat) {
-        var locD = h('div', { class: 'rzv-loc' });
-        li.appendChild(cta('jos', locD, dr.cta, 'btn-line'));
-        li.appendChild(locD);
-      }
-    }
-    s.appendChild(fir);
-    pagina.appendChild(s);
-
-    /* 5. pasul urmator */
-    var fn = m.final;
-    s = sectiune('final', fn.titlu);
-    var f1 = h('div'), f2 = h('div', { class: 'rzv-discutie' });
+    /* 5. planul si discutia */
+    var fn = m.final, s = sectiune('final', fn.titlu), f1 = h('div'), f2 = h('div', { class: 'rzv-discutie' });
     s.appendChild(h('div', { class: 'rzv-doua' }, f1, f2));
-    if (!deblocat) {
-      f1.appendChild(p('rzv-mare', fn.plan));
-      f1.appendChild(cta('jos', locJos, fn.cta, 'btn-coral'));
-      f1.appendChild(locJos);
-    }
+    f1.appendChild(p(null, fn.intro));
+    if (!deblocat && fn.etape.length) f1.appendChild(h('ol', { class: 'rzv-etape' }, fn.etape.map(function (e) { return h('li', null, h('b', { text: e.zile }), h('span', { text: e.titlu })); })));
+    if (!deblocat) { f1.appendChild(cta('jos', locJos, fn.cta)); f1.appendChild(locJos); }
     f2.appendChild(h('h3', { text: fn.discutie_titlu }));
     fn.discutie.forEach(function (x) { f2.appendChild(p(null, x)); });
     var locDisc = h('div', { class: 'rzv-loc' });
@@ -617,68 +476,208 @@
     f2.appendChild(locDisc);
     pagina.appendChild(s);
 
-    // discret, dupa poveste: intrebarile optionale si editarea raspunsurilor
-    var unelte = h('div', { class: 'rzv-unelte' }), Q = root.DG.continut.intrebari, P = T.precizie;
-    var prec = h('details', { id: 'rzv-precizie', ontoggle: function () {
-      if (prec.open && !st.precizieDeschisa) { st.precizieDeschisa = true; anunta('diag_detalii_start'); }
-      if (!prec.open) { st.precizieDeschisa = false; }
-    } }, h('summary', { text: P.titlu }), p('rzv-mic', P.intro));
-    ['info_loc', 'proceduri', 'ai'].forEach(function (k) {
-      var ales = [].concat(ctx.a[k] || [])[0] || '';
-      var sel = h('select', { id: 'rzv-q-' + k }, h('option', { value: '', text: P.alege }), Q[k].optiuni.map(function (o) { return h('option', { value: o.v, text: o.eticheta }); }));
-      sel.value = ales;
-      sel.addEventListener('change', function () {
-        if (sel.value) { ctx.a[k] = sel.value; } else { delete ctx.a[k]; }
-        anunta('diag_precizie', { pas: k });
-        st.precizieDeschisa = true;
-        refa(st);
-        var x = el.querySelector('#rzv-q-' + k);
-        if (x) { x.focus(); }
-      });
-      prec.appendChild(h('div', { class: 'rzv-camp' }, h('label', { for: 'rzv-q-' + k, text: Q[k].titlu }), sel));
-    });
-    if (st.precizieDeschisa) { prec.setAttribute('open', ''); }
-    unelte.appendChild(prec);
-    if (ctx.schimba) {
-      var R = T.raspunsuri;
-      unelte.appendChild(h('details', { id: 'rzv-raspunsuri' }, h('summary', { text: R.titlu }),
-        h('div', { class: 'rzv-rand' }, Object.keys(R.pas).map(function (k) {
-          return h('button', { type: 'button', class: 'btn btn-line', 'data-pas': k, text: R.pas[k], onclick: function () { ctx.schimba(k); } });
-        })),
-        ctx.reia ? h('button', { type: 'button', class: 'btn btn-line', id: 'rzv-reia', text: R.reia, onclick: function () { ctx.reia(); } }) : null));
-    }
-    pagina.appendChild(unelte);
+    zonaDetalii(pagina, st, m);
 
     var locRaport = null;
     if (deblocat && root.DG.raport) {
       locRaport = h('div', { class: 'rzv-raport', id: 'rzv-raport' });
       pagina.appendChild(locRaport);
     }
-
     // formularul deschis ramane deschis (cu ce a scris omul) la redesenare
     if (!deblocat && st.form && st.slot) { (st.slot === 'sus' ? locSus : locJos).appendChild(st.form); }
-
     if (locRaport) {
       st.raport = root.DG.raport.deseneaza(locRaport, { a: ctx.a, S: S, nume: ctx.nume || (st.lead && st.lead.nume) || '', eveniment: ctx.eveniment, onCerere: function (d) { return cererea(st, d); } });
     }
-    if (root.DG.cladire) {
-      var SC = pentruCladire(S, m.afisare);
-      var peEtaj = function (n) { anunta('diag_cladire_etaj', { nivel: n }); };
-      if (boxSus) { st.cladireSus = root.DG.cladire.deseneaza(boxSus, SC, { vedere: 'azi', controale: false, onEtaj: peEtaj }); }
-      st.cladire = root.DG.cladire.deseneaza(box, SC, { vedere: vInit, controale: false, onEtaj: peEtaj });
+  }
+
+  /* 2. oportunitatile, pe categorii */
+  function zonaOportunitati(pagina, m) {
+    var O = T.oportunitati, s = sectiune('oport', O.titlu);
+    function item(x) {
+      return h('li', null, h('b', { text: x.departament }), h('span', { class: 'rzv-text', text: x.concluzie }),
+        h('span', { class: 'rzv-tag', text: x.ramane ? x.incredere + ', ' + x.ramane : x.incredere }));
     }
+    function mini(g) {
+      if (!g) { return null; }
+      var bara = g.tip === 'usi' ? h('span', { class: 'rzv-mini rzv-mini-usi', 'aria-hidden': 'true' }, g.stari.map(function (x) { return h('i', { class: 'rzv-u-' + x }); }))
+        : h('span', { class: 'rzv-mini', 'aria-hidden': 'true' }, g.parti.map(function (v) { return h('i', { style: 'width:' + v + '%' }); }));
+      return h('p', { class: 'rzv-graf' }, bara, h('span', { text: g.text }));
+    }
+    if (!m.oportunitati.length) { s.appendChild(p(null, O.nimic)); }
+    s.appendChild(h('div', { class: 'rzv-grid' }, m.oportunitati.map(function (g) {
+      var restul = g.lista.length > 1 ? h('details', null, h('summary', { text: umple(O.mai, { n: g.lista.length - 1 }) }), h('ul', null, g.lista.slice(1).map(item))) : null;
+      if (g.id === 'comercial' && root.matchMedia && root.matchMedia('(max-width:599px)').matches) {
+        var x = g.lista[0], fraze = x.concluzie.split(/(?<=[.!?])\s+/);
+        return h('div', { class: 'rzv-card rzv-cat-' + g.id }, h('h3', { text: g.titlu }),
+          h('ul', null, h('li', null, h('b', { text: x.departament }), h('span', { class: 'rzv-text', text: fraze.slice(0, 2).join(' ') }))),
+          h('details', { class: 'rzv-mai' }, h('summary', { text: O.detalii }), fraze.length > 2 ? p('rzv-text', fraze.slice(2).join(' ')) : null,
+            p('rzv-tag', x.ramane ? x.incredere + ', ' + x.ramane : x.incredere), mini(g.grafic), restul));
+      }
+      return h('div', { class: 'rzv-card rzv-cat-' + g.id }, h('h3', { text: g.titlu }), mini(g.grafic), h('ul', null, item(g.lista[0])), restul);
+    })));
+    if (m.usi.length) {
+      s.appendChild(h('div', { class: 'rzv-usi' }, h('h3', { text: O.usi }), h('ul', null, m.usi.map(function (u) {
+        var d = svg('svg', { viewBox: '0 0 30 40', 'aria-hidden': 'true', focusable: 'false' });
+        svg('rect', { x: 3, y: 2, width: 24, height: 36, class: 'rzv-toc' }, d);
+        svg('polygon', { points: '3,2 18,7 18,35 3,38', class: 'rzv-canat' }, d);
+        return h('li', { 'data-scena': u.id, 'aria-label': u.text }, d, h('span', { text: u.nume }));
+      }))));
+    }
+    pagina.appendChild(s);
+  }
+
+  /* 3. azi fata de posibil */
+  function zonaAzi(pagina, m) {
+    var z = m.azi, s = sectiune('azi', z.titlu);
+    function randuri(l) { return h('dl', { class: 'rzv-notiuni' }, l.map(function (n) { return h('div', null, h('dt', { text: n.nume }), h('dd', { text: n.text })); })); }
+    var cuValoare = z.notiuni.filter(function (n) { return n.are; });
+    var st1 = h('div'), st2 = h('div', { class: 'rzv-card' }, cuValoare.length ? randuri(cuValoare) : p(null, T.azi.fara_valori),
+      h('details', { class: 'rzv-cinci' }, h('summary', { text: T.azi.notiuni }), randuri(z.notiuni)));
+    if (z.experiment) {
+      st1.appendChild(h('ol', { class: 'rzv-pasi' }, z.experiment.pasi.map(function (t) { return h('li', { text: t }); })));
+      st1.appendChild(h('h3', { text: T.azi.indicatori }));
+      st1.appendChild(lista(null, z.experiment.indicatori));
+      st1.appendChild(p('rzv-mic', z.experiment.proces));
+    } else {
+      var max = 1;
+      z.randuri.forEach(function (r) { r.bare.forEach(function (b) { if (b.n > max) { max = b.n; } }); });
+      z.randuri.forEach(function (r) {
+        st1.appendChild(h('div', { class: 'rzv-grafic' }, h('h3', { text: r.cine }), r.bare.map(function (b) {
+          return h('div', { class: 'rzv-bar rzv-bar-' + b.cls }, h('span', { class: 'rzv-bar-e', text: b.eticheta }), h('span', { class: 'rzv-bar-t', text: b.text }),
+            h('span', { class: 'rzv-bar-l', 'aria-hidden': 'true' }, h('i', { style: 'width:' + Math.max(b.n ? 2 : 0, 100 * b.n / max) + '%' })));
+        })));
+      });
+      st1.appendChild(p('rzv-anual', z.anual));
+      st1.appendChild(p('rzv-mic', z.neimpartit));
+      st1.appendChild(p('rzv-mic', z.nepierdut));
+    }
+    z.scenarii.forEach(function (x) {
+      s.appendChild(h('div', { class: 'rzv-card rzv-scenariu' }, h('h3', { text: x.nume }),
+        h('dl', null, x.randuri.map(function (r) { return h('div', null, h('dt', { text: r[0] }), h('dd', { text: r[1] })); })),
+        p('rzv-mic', x.formula), p('rzv-mic', x.nota)));
+    });
+    s.appendChild(h('div', { class: 'rzv-doua' }, st1, st2));
+    pagina.appendChild(s);
+  }
+
+  /* 4. departamentul: diagrama si rafinarea */
+  function zonaDepartament(pagina, st, m, grupe, anunta) {
+    var D = T.departament, z = m.departament, ctx = st.ctx, S = ctx.S, s = sectiune('dep', z.titlu);
+    var motive = h('div', { class: 'rzv-card rzv-motive' });
+    function bloc(titlu, l) { if (l && l.length) { motive.appendChild(h('h3', { text: titlu })); motive.appendChild(lista(null, l)); } }
+    bloc(D.de_ce, z.de_ce);
+    bloc(D.de_ce_nu, z.de_ce_nu);
+    bloc(D.schimba, z.ce_ar_schimba ? [z.ce_ar_schimba] : []);
+    s.appendChild(motive);
+    if (grupe.length) { s.appendChild(rafinare(st, grupe, anunta)); }
+    if (z.candidati.length && root.DG.demo) {
+      var ales = pe(z.candidati, function (c) { return c.nivel === st.candidat; }) || z.candidati[0];
+      var cutie = h('div', { class: 'rzv-demo' }), nume = h('h3', { class: 'rzv-demo-nume' });
+      var butoane = [];
+      var arata = function (c) {
+        st.candidat = c.nivel;
+        nume.textContent = c.nume;
+        butoane.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-nivel') === String(c.nivel))); });
+        root.DG.demo.deseneaza(cutie, { nivel: c.nivel, sector: S.firma.sector, scena: c.nivel === 6 ? z.scena : null, eveniment: ctx.eveniment });
+      };
+      if (z.candidati.length > 1) {
+        butoane = z.candidati.map(function (c) { return h('button', { type: 'button', 'data-nivel': c.nivel, text: c.nume, onclick: function () { arata(c); } }); });
+        s.appendChild(h('div', { class: 'rzv-comutator', role: 'group', 'aria-label': D.alege }, butoane));
+      }
+      if (z.exemplu) { s.appendChild(p('rzv-atentie rzv-exemplu', z.exemplu)); }
+      s.appendChild(nume);
+      s.appendChild(cutie);
+      arata(ales);
+    } else {
+      if (z.punctual) {
+        s.appendChild(h('div', { class: 'rzv-grid' },
+          h('div', { class: 'rzv-card' }, h('h3', { text: D.preia }), lista(null, z.punctual.preia)),
+          h('div', { class: 'rzv-card' }, h('h3', { text: D.ramane }), lista(null, z.punctual.ramane))));
+      }
+      s.appendChild(h('ol', { class: 'rzv-timeline' }, z.etape.map(function (e) {
+        return h('li', null, h('p', { class: 'rzv-eticheta', text: e.zile }), h('h3', { text: e.titlu }), lista(null, e.pasi));
+      })));
+    }
+    pagina.appendChild(s);
+  }
+
+  function rafinare(st, grupe, anunta) {
+    var X = T.rafinare, ctx = st.ctx;
+    var panou = h('div', { class: 'rzv-rafinare-panou' });
+    var butoane = grupe.map(function (g, i) {
+      var id = g.id, nume = g.titlu || g.nume || umple(X.grup, { n: i + 1 });
+      return h('button', { type: 'button', class: 'btn ' + (i ? 'btn-line' : 'btn-petrol'), 'data-grup': id, text: nume, 'aria-expanded': 'false', onclick: function () {
+        butoane.forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
+        this.setAttribute('aria-expanded', 'true');
+        var buton = this;
+        anunta('diag_rafinare_grup', { grup: id });
+        panou.textContent = '';
+        root.DG.rafinare.deschide(panou, id, {
+          a: ctx.a,
+          onGata: function () { dupaRafinare(st); }, // rafinarea a scris deja in ctx.a
+          onInchide: function () { panou.textContent = ''; buton.setAttribute('aria-expanded', 'false'); buton.focus(); }
+        });
+      } });
+    });
+    return h('div', { class: 'rzv-rafinare', id: 'rzv-precizie' }, h('h2', { text: X.titlu }), p('rzv-mic', X.intro), h('div', { class: 'rzv-rand' }, butoane), panou);
+  }
+
+  function dupaRafinare(st) {
+    var ctx = st.ctx, vechi = model(ctx.S, ctx.a);
+    st.modificat = true;
+    if (root.DG.flux && root.DG.flux.salveaza) { root.DG.flux.salveaza(ctx.a); }
+    ctx.S = SU.construieste(ctx.a);
+    st.schimbare = schimbare(vechi, model(ctx.S, ctx.a));
+    if (ctx.onSchimbare) { ctx.onSchimbare(ctx.S); }
+    randeaza(st.el);
+    var x = st.el.querySelector('#rzv-schimbare');
+    if (x) { x.focus({ preventScroll: true }); duLa(x); }
+  }
+
+  /* metoda, tarifele, limitele si editarea raspunsurilor: expandabile */
+  function zonaDetalii(pagina, st, m) {
+    var ctx = st.ctx, el = st.el, M = m.metoda, X = T.metoda;
+    var unelte = h('div', { class: 'rzv-unelte' });
+    unelte.appendChild(h('details', { id: 'rzv-metoda' }, h('summary', { text: M.titlu }), p(null, M.intro), lista(null, M.randuri), p('rzv-mic', M.vreau)));
+    if (M.tarife) {
+      var V = M.tarife, er = h('p', { class: 'rzv-eroare', role: 'alert' });
+      er.hidden = true;
+      var camp = function (id, et, v) { return h('div', { class: 'rzv-camp' }, h('label', { for: id, text: et }), h('input', { type: 'number', id: id, min: '1', max: '100000', inputmode: 'numeric', value: String(v) })); };
+      var ce = camp('rzv-tarif-eu', X.tarif_eu, V.eu), co = V.solo ? null : camp('rzv-tarif-om', X.tarif_om, V.om);
+      var det = h('details', { class: 'rzv-tarife', id: 'rzv-tarife' }, h('summary', { text: X.tarife }), p('rzv-mic', X.tarife_explicatie),
+        h('ul', { class: 'rzv-mic rzv-sursa' }, X.tarife_sursa.map(function (t) { return h('li', { text: t }); })),
+        h('form', { novalidate: 'novalidate', onsubmit: function (e) {
+          e.preventDefault();
+          var eu = Number(ce.querySelector('input').value), om = co ? Number(co.querySelector('input').value) : null;
+          if (!(eu > 0 && eu <= 100000) || (co && !(om > 0 && om <= 100000))) { er.textContent = X.tarif_eroare; er.hidden = false; return; }
+          ctx.a.tarif_eu = eu;
+          if (co) { ctx.a.tarif_om = om; }
+          st.tarifeDeschise = true;
+          refa(st);
+          var x = el.querySelector('#rzv-tarif-eu');
+          if (x) { x.focus(); }
+        } }, ce, co, er, h('button', { type: 'submit', class: 'btn btn-line', text: X.tarife_aplica })));
+      if (st.tarifeDeschise) { det.setAttribute('open', ''); }
+      unelte.appendChild(det);
+    }
+    unelte.appendChild(h('details', { id: 'rzv-limite' }, h('summary', { text: M.limite_titlu }), lista(null, M.limite)));
+    if (ctx.schimba) {
+      var R = T.raspunsuri, pasi = (root.DG.flux && root.DG.flux.PASI) || Object.keys(R.pas);
+      unelte.appendChild(h('details', { id: 'rzv-raspunsuri' }, h('summary', { text: R.titlu }),
+        h('div', { class: 'rzv-rand' }, pasi.filter(function (k) { return R.pas[k]; }).map(function (k) {
+          return h('button', { type: 'button', class: 'btn btn-line', 'data-pas': k, text: R.pas[k], onclick: function () { ctx.schimba(k); } });
+        })),
+        ctx.reia ? h('button', { type: 'button', class: 'btn btn-line', id: 'rzv-reia', text: R.reia, onclick: function () { ctx.reia(); } }) : null));
+    }
+    pagina.appendChild(unelte);
   }
 
   function deseneaza(el, ctx) {
     var st = MEMORIE.get(el);
     // diagnostic nou (alt obiect de raspunsuri): se uita formularul si trimiterea
     if (!st || st.a !== ctx.a) {
-      if (st && st.cladire) { st.cladire.distruge(); }
       st = { el: el, a: ctx.a };
       MEMORIE.set(el, st);
-      // la trecerea intre ecran ingust si lat se muta cladirea
-      var mq = root.matchMedia ? root.matchMedia('(min-width: 960px)') : null, eu = st;
-      if (mq && mq.addEventListener) { mq.addEventListener('change', function () { if (MEMORIE.get(el) === eu && el.querySelector('.rzv')) { randeaza(el); } }); }
     }
     st.ctx = ctx;
     // aplicatia poate trimite un Sumar calculat inainte de schimbarea facuta aici
@@ -687,7 +686,7 @@
     randeaza(el);
   }
 
-  var api = { VERSIUNE: 3, deseneaza: deseneaza, model: model, pentruCladire: pentruCladire };
+  var api = { VERSIUNE: 4, deseneaza: deseneaza, model: model, schimbare: schimbare };
   root.DG = root.DG || {};
   root.DG.rezultat = api;
   if (node) { module.exports = api; }

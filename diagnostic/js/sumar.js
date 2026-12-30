@@ -10,6 +10,9 @@
   var K = node ? require('./continut.js') : root.DG.continut;
   var M = node ? require('./motor.js') : root.DG.motor;
   var CL = node ? require('./client.js') : root.DG.client;
+  var SIM = node ? require('./simulatoare.js') : root.DG.simulatoare;
+  var OP = node ? require('./oportunitati.js') : root.DG.oportunitati;
+  var PL = node ? require('./plan.js') : root.DG.plan;
 
   var SL = C.general.saptamani_pe_luna.valoare;
   var ORE = { '1': [0, 1, 2], '2-5': [2, 3.5, 5], '5-10': [5, 7.5, 10], '10-20': [10, 15, 20], '20+': [20, 20, 20] };
@@ -360,6 +363,45 @@
     return e ? { nivel: e.nivel, nume: e.nume } : null;
   }
 
+  // v4: oportunitati, recomandare, simulari si plan (docs/13); campurile vechi raman pentru ecranele actuale
+  function calcV4(a, sector, marime, acts, etaje, recup, tarife, neplauzibil, lei) {
+    var eliberate = recup.lo === null ? null : recup.mid;
+    var scenarii = SIM.toate(a, eliberate);
+    var nume = function (id) { return numeActivitate(id, sector); };
+    var o = OP.construieste(a, { sector: sector, acts: acts, etaje: etaje, nume: nume, motor: rulareMotor(a, sector, marime, acts).procese, recup: recup, neplauzibil: neplauzibil, scenarii: scenarii });
+    var plan = PL.construieste(o.recomandare, {
+      nume: nume,
+      la: function (id) { return OP.dupaLa(nume(id)); },
+      primul_pas: function (id) { var P = K.proces_in_sector(id, sector) || K.procese[id]; return P ? ca(P.primul_pas)[0] || null : null; },
+      activitati: acts.filter(function (x) { return x.id !== 'alta'; }).map(function (x) { return x.id; })
+    });
+    var simulari = {
+      valoare_timp: lei ? { lo: lei.total.lo, hi: lei.total.hi } : null,
+      timp_recuperabil: recup.lo === null ? null : { lo: recup.lo, mid: recup.mid, hi: recup.hi },
+      cheltuieli_reduse: null, // timpul eliberat nu e cheltuiala redusa; nu intrebam ce plata dispare
+      scenarii: scenarii
+    };
+    return { oportunitati: o.oportunitati, necunoscute: o.necunoscute, recomandare: o.recomandare, simulari: simulari, plan: plan };
+  }
+
+  // departamentele de aratat, cu agentii lor: cel recomandat, cele doua variante sau exemplul de la masurare
+  function calcEchipa(R, sector) {
+    var D = node ? require('./demo_date.js') : root.DG.demo_date;
+    var l = R.tip === 'departament' ? [R.departament] : (R.tip === 'de_departajat' ? R.intre : (R.exemplu ? [R.exemplu] : []));
+    return l.map(function (x) {
+      var d = D && D.departamente[String(x.nivel)];
+      if (!d) { return null; }
+      var cand = (R.candidati || []).filter(function (c) { return c.etaj === x.nivel; })[0];
+      var P = cand && C.procese[cand.activitati[0]];
+      var risc = P ? P.risc : 2;
+      return { nivel: x.nivel, nume: x.nume, exemplu: R.tip === 'masoara', manager: d.manager,
+        efort: cand && cand.efort_ore !== null && cand.efort_ore !== undefined ? 'în jur de ' + Math.round(cand.efort_ore) + ' ore de construcție, estimarea noastră' : 'încă nu îl putem estima',
+        risc: ['mic: o greșeală se vede și se îndreaptă ușor', 'mediu: o greșeală poate ajunge la client', 'mare: o greșeală poate costa bani sau acte'][risc - 1],
+        agenti: d.agenti.map(function (g) { return { rol: g.rol, activitate: g.activitate, rezultat: g.rezultat }; }),
+        aprobare: d.aprobare, ramane_om: d.ramane_om, raport: d.raport };
+    }).filter(Boolean);
+  }
+
   function construieste(a) {
     a = obiect(a);
     var sector = are(K.sectoare, a.sector) ? a.sector : null;
@@ -368,6 +410,7 @@
     var av = [];
     var minim = false;
     if (a.link_vechi === true) { av.push('link_vechi'); }
+    if (a.algoritm_vechi === true) { av.push('recalculat'); }
     var preg = factorPregatire(a, sector, marime);
 
     var acts = alegeActivitati(a, sector).map(function (id) {
@@ -453,8 +496,17 @@
     var ipoteze = ['Tarifele orare și procentele de preluare sunt estimări de lucru.', 'Dependența de tine e dedusă din răspunsuri, nu măsurată.'];
     if (!preg.raspuns) { ipoteze.push('Nu știm cât de ordonată e informația, așa că între cifra mică și cea mare e o diferență mai mare.'); }
 
+    var v4 = calcV4(a, sector, marime, acts, etaje, recup, tarife, neplauzibil, lei);
+
     return {
       v: 2,
+      algoritm: M.ALGORITM,
+      oportunitati: v4.oportunitati,
+      necunoscute: v4.necunoscute,
+      recomandare: v4.recomandare,
+      echipa: calcEchipa(v4.recomandare, sector),
+      simulari: v4.simulari,
+      plan: v4.plan,
       firma: { sector: sector, marime: marime, solo: solo },
       ore: ore,
       lei: lei,
@@ -537,6 +589,16 @@
         lo: rot(r.lo), mid: rot(r.mid), hi: rot(r.hi), lei: { lo: rot10(r.lei.lo), hi: rot10(r.lei.hi) },
         motiv: null, mic: r.hi < PRAG_CASTIG_MIC * SL
       };
+      // pentru ecran: recuperabilul mijlociu separat tu / echipa, pe an si in zile de 8 ore
+      var cn = S.activitati.filter(function (x) { return x.net; });
+      var parte = function (f) { return suma(cn, function (x) { return f(x.net.mid, x.pondere_eu); }); };
+      var rp = imparte([parte(function (v, q) { return q === null ? 0 : v * q; }), parte(function (v, q) { return q === null ? 0 : v * (1 - q); }),
+        parte(function (v, q) { return q === null ? v : 0; })], out.recuperabil.mid);
+      out.recuperabil.antreprenor = rp[0];
+      out.recuperabil.echipa = rp[1];
+      out.recuperabil.necunoscut = rp[2];
+      out.recuperabil.anual = out.recuperabil.mid * 12;
+      out.recuperabil.zile = rot(out.recuperabil.anual / 8);
     }
     return out;
   }
@@ -551,24 +613,32 @@
       var o = f.ore && are(f.ore.activitati, x.id) ? f.ore.activitati[x.id] + ' h' : 'ore?';
       return x.nume + ' ' + o + ' ' + (cine[x.cine] || 'neclar');
     });
-    var numePrima = S.activitati.filter(function (x) { return x.id === S.prima.id; })[0];
+    var R = S.recomandare;
+    var numeAct = S.activitati.filter(function (x) { return x.id === R.activitate; })[0];
+    var tinta = R.departament ? R.departament.nume : (R.intre ? R.intre.map(function (x) { return x.nume; }).join(' sau ') : (numeAct ? numeAct.nume : ''));
+    var ops = S.oportunitati.map(function (o) { return o.categorie + ': ' + o.departament; }).filter(function (x, i, l) { return l.indexOf(x) === i; });
+    var etape = S.plan.etape.map(function (e) { return e.zile + ' ' + e.titlu; }).join('; ');
     var r = f.recuperabil;
     var intervale = ca(d.intervale).join(', ').slice(0, 200);
+    // bucatile care pot lipsi cand mesajul e prea lung, scoase de la coada
+    var extra = [' | Concluzie: ' + R.titlu, ' | Oportunități: ' + (ops.join(', ') || 'niciuna'),
+      R.intrebare ? ' | De aflat: ' + R.intrebare.text : '', ' | Plan: ' + etape];
     var cap = 'Raport: ' + String(d.url || '') + ' | Firma: ' + (S.firma.sector || '?') + ', ' + (S.firma.marime || '?');
-    var coada = (f.ore ? ' | Total ' + f.ore.total.mid + ' h: tu ' + f.ore.antreprenor + ', echipa ' + f.ore.echipa + ', neclar ' + f.ore.necunoscut : ' | Total: neclar') +
+    var coada = function () { return (f.ore ? ' | Total ' + f.ore.total.mid + ' h: tu ' + f.ore.antreprenor + ', echipa ' + f.ore.echipa + ', neclar ' + f.ore.necunoscut : ' | Total: neclar') +
       ' | Dependență: ' + S.dependenta.nivel +
       ' | Blocaje: ' + (S.blocaje.map(function (b) { return b.id; }).join(', ') || 'niciunul') +
       ' | Vrea: ' + (S.dorinta || '-') +
       (S.client ? ' | Client: ' + CL.textScurt(S.client) : '') +
       (S.vreau ? ' | Pentru afacere: ' + S.vreau + (S.vreau_alt ? ' „' + S.vreau_alt + '”' : '') : '') +
-      ' | Prima: ' + S.prima.tip + (numePrima ? ', ' + numePrima.nume : '') +
+      ' | Recomandare: ' + R.tip + (tinta ? ', ' + tinta : '') +
+      extra.join('') +
       ' | Recuperabil: ' + (r.motiv ? r.motiv : r.lo + '-' + r.hi + ' h') +
       ' | 1:1: ' + (d.cere ? 'da, ' + intervale : 'nu') +
-      ' | Marketing: ' + (d.marketing ? 'da' : 'nu');
+      ' | Marketing: ' + (d.marketing ? 'da' : 'nu'); };
     var txt;
     do {
-      txt = cap + (acts.length ? ' | Activități: ' + acts.join('; ') : '') + coada;
-    } while (txt.length >= 2000 && acts.pop() !== undefined);
+      txt = cap + (acts.length ? ' | Activități: ' + acts.join('; ') : '') + coada();
+    } while (txt.length >= 2000 && (acts.pop() !== undefined || extra.pop() !== undefined));
     return txt;
   }
 

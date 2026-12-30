@@ -5170,7 +5170,7 @@
       "dependenta_de_tine": {
         "titlu": "Firma merge cât ești tu acolo",
         "explicatie": "Sunt activități care se opresc sau așteaptă dacă tu lipsești, pentru că doar tu le știi sau doar tu le aprobi.",
-        "ce_inseamna": "Concediul, o boală sau o zi încărcată se simt direct în firmă. E felul în care arată multe firme care au crescut în jurul unui om.",
+        "ce_inseamna": "O săptămână de concediu sau de boală se simte direct în firmă. E felul în care arată multe firme care au crescut în jurul unui om.",
         "ce_poti_face": "Alege o activitate din listă și scrie-i pașii pe o pagină. Odată scrisă, o poate prelua un coleg sau un departament, iar tu rămâi cu aprobarea.",
         "locuri": [
           "ore_tu",
@@ -5621,7 +5621,7 @@
         "q_domenii": "În ce domeniu lucrează firma ta?",
         "aj_domenii": "Dacă ai mai multe, alege-o pe cea care îți ia cel mai mult timp.",
         "q_activitati": "Ce activități îți consumă cel mai mult timp?",
-        "aj_activitati": "Alege cel mult 4.",
+        "aj_activitati": "Alege cel mult 3.",
         "de_ce_activitate": "De la ele pornește prima automatizare recomandată.",
         "alta": "Altă activitate",
         "q_greseli": "Unde apar greșeli sau întârzieri?",
@@ -6167,7 +6167,11 @@
     if (!S.vreau || !(S.vreau === 'altceva' || X[S.vreau])) return null;
     var ales = S.vreau !== 'altceva' ? X.ales.replace('{x}', function () { return X[S.vreau]; })
       : (S.vreau_alt ? X.scris.replace('{x}', function () { return S.vreau_alt; }) : X.altceva);
-    var p = !mic && S.prima.tip === 'automatizare' ? S.activitati.filter(function (x) { return x.id === S.prima.id; })[0] : null;
+    var R = S.recomandare, id = R.activitate;
+    if (R.tip === 'departament') id = (R.candidati.filter(function (c) { return c.etaj === R.departament.nivel; })[0] || { activitati: [] }).activitati[0];
+    // fara departament ales: locul cu cele mai multe ore de castigat (e despre timp, nu despre alegere)
+    if (!id) id = (S.activitati.filter(function (x) { return x.net; }).sort(function (i, j) { return j.net.mid - i.net.mid; })[0] || {}).id;
+    var p = !mic ? S.activitati.filter(function (x) { return x.id === id; })[0] : null;
     var nume = p ? String(p.nume) : '';
     if (nume && !/[A-ZĂÂÎȘȚ]/.test(nume.split(' ')[0].slice(1))) nume = nume.charAt(0).toLowerCase() + nume.slice(1);
     return { ales: ales, timp: nume ? X.cu.replace('{proces}', function () { return nume; }) : X.fara };
@@ -6490,6 +6494,100 @@
     return sec && sec === continut.sectoare.sanatate ? pacientiTot(rez) : rez;
   };
 
+  // grupurile de dupa rezultat (rafinare.js): [titlu, de ce] si etichetele campurilor
+  continut.ui.raf = {
+    "inapoi": "Închide",
+    "gata": "Gata, recalculează",
+    "nu_stiu": "Nu știu",
+    "optional": "Vrei și profitul? (opțional)",
+    "eroare_numar": "Scrie un număr între 0 și {max} sau bifează «Nu știu».",
+    "nota_gol": "Ce lași gol rămâne necunoscut. Nu completăm noi nimic.",
+    "ipoteza": "ipoteza noastră: {v}",
+    "grupuri": {
+      "sim_oferte": [
+        "Cererile și ofertele fără răspuns",
+        "Cu patru cifre vedem cât ar putea însemna revenirea la ele."
+      ],
+      "sim_retentie": [
+        "Clienții care pot reveni",
+        "Arată cât ar putea aduce clienții pe care îi ai deja."
+      ],
+      "sim_rezervari": [
+        "Programările și rezervările ratate",
+        "Arată cât ar putea însemna cele pe care le poți recupera."
+      ],
+      "sim_capacitate": [
+        "Volum în plus cu orele eliberate",
+        "Arată câți clienți sau câte comenzi în plus ar încăpea."
+      ],
+      "ore": [
+        "Orele care lipsesc",
+        "Fără ele nu putem compara cinstit departamentele."
+      ],
+      "prefera": [
+        "Ce vrei să vezi prima dată",
+        "Cele două variante sunt apropiate, deci alegerea ta decide."
+      ],
+      "scene_1": [
+        "Restul drumului unui client",
+        "Arată unde se mai poate opri un client după ce a ajuns la tine."
+      ],
+      "scene_2": [
+        "Ce tragi la sfârșit",
+        "Arată dacă vezi ce aduce bani și ce te-a ținut pe loc."
+      ],
+      "scene_3": [
+        "Primele uși ale clientului",
+        "Lipsesc din răspunsurile de până acum."
+      ],
+      "greseli": [
+        "Ce a mers prost",
+        "Incidentele arată unde se pierd lucruri și schimbă ordinea."
+      ],
+      "pregatire": [
+        "Cât de pregătită e informația",
+        "Schimbă cât de sigură e estimarea și cât durează construcția."
+      ],
+      "tarife": [
+        "Cât valorează o oră",
+        "Schimbă valoarea în lei a timpului."
+      ],
+      "sursa": ["De unde vin clienții", "Arată dacă creșterea depinde de un singur drum."],
+      "dorinta": [
+        "Ce vrei să faci cu timpul",
+        "Planul pune în față ce te apropie de asta."
+      ]
+    },
+    "campuri": {
+      "oferte": {
+        "cereri": "Câte cereri primești într-o lună?",
+        "fara_pct": "Din 100 de cereri, câte rămân fără revenire?",
+        "valoare": "Cât valorează o vânzare, în lei?",
+        "conversie_pct": "Dacă ați reveni la ele, din 100, câte crezi că ar cumpăra?"
+      },
+      "retentie": {
+        "clienti": "Câți clienți vechi ai putea contacta într-o lună?",
+        "revin_pct": "Din 100 contactați, câți crezi că ar reveni?",
+        "valoare": "Cât valorează o revenire, în lei?"
+      },
+      "rezervari": {
+        "ratate": "Câte programări sau rezervări ratezi într-o lună?",
+        "recuperate_pct": "Din 100 ratate, câte crezi că ai putea recupera?",
+        "valoare": "Cât valorează una, în lei?"
+      },
+      "capacitate": {
+        "ore_unitate": "Câte ore de lucru cere un client sau o comandă în plus?",
+        "valoare": "Cât valorează unul în plus, în lei?"
+      },
+      "comun": {
+        "marja_pct": "Marja ta, în procente",
+        "cost": "Cost în plus pe lună, în lei"
+      }
+    },
+    "tarif_eu": "O oră de-a ta, în lei",
+    "tarif_om": "O oră din echipă, în lei",
+    "prefera": "Care să fie prima?"
+  };
   continut.ui.v3 = {
     "progres": "Pasul {n} din {total}",
     "q_activitati": "Ce activități îți consumă cel mai mult timp?",
@@ -6502,6 +6600,8 @@
     "nu_stiu": "Nu știu",
     "act_eticheta": "Activitatea {n} din {total}",
     "act_cine": "Cine o face?",
+    "q_act": "Cine face fiecare activitate și cum?",
+    "q_act_solo": "Cum se face azi fiecare activitate?",
     "cine": {
       "eu": "Eu",
       "echipa": "Echipa",

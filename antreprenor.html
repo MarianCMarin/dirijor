@@ -4,11 +4,11 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Departamente AI pentru afacerea ta | Dirijor</title>
-<meta name="description" content="Construiește-ți propriile departamente AI, fără să înveți programare, și păstrează controlul. Programează evaluarea gratuită a afacerii tale: 30-45 de minute cu Marian sau Raluca." />
+<meta name="description" content="Învață să construiești propriile departamente AI, care preiau activitățile repetitive și lucrează după regulile afacerii tale. Tu păstrezi controlul asupra deciziilor importante." />
 <meta name="theme-color" content="#0F4C4A" />
 <meta property="og:title" content="Departamente AI pentru afacerea ta | Dirijor" />
 <meta name="twitter:title" content="Departamente AI pentru afacerea ta | Dirijor" />
-<meta property="og:description" content="Construiește-ți propriile departamente AI, fără să înveți programare, și păstrează controlul. Programează evaluarea gratuită a afacerii tale: 30-45 de minute cu Marian sau Raluca." />
+<meta property="og:description" content="Învață să construiești propriile departamente AI, care preiau activitățile repetitive și lucrează după regulile afacerii tale. Tu păstrezi controlul asupra deciziilor importante." />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://dirijorai.com/antreprenor.html" />
 <meta property="og:locale" content="ro_RO" />
@@ -21,12 +21,13 @@
 <script>document.documentElement.className = 'js';</script>
 <link rel="preload" href="fonts/plusjakarta-800.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="fonts/inter-400.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="fonts/inter-600.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="antreprenor/vsl-poster.webp" as="image" type="image/webp" />
 <link href="fonts.css" rel="stylesheet" />
 <link href="brand.css" rel="stylesheet" />
-<link href="antreprenor.css?v=20261230d" rel="stylesheet" />
+<link href="antreprenor.css?v=20261230j" rel="stylesheet" />
 <script src="masurare.js?v=20261228b" defer></script>
-<script src="antreprenor.js?v=20261230e" defer></script>
+<script src="antreprenor.js?v=20261230j" defer></script>
 </head>
 <body>
 <a class="sari" href="#continut">Sari la conținut</a>
@@ -36,12 +37,12 @@
     <a class="marca" href="index.html"><span class="marca-n">Dirijor</span><span class="marca-s">Academia de Dirijori</span></a>
     <nav class="meniu" aria-label="Meniu">
       <a href="#mecanism">Cum funcționează</a>
-      <a href="#dovezi">Dovezi</a>
       <a href="#cladirea">Clădirea</a>
+      <a href="#dovezi">Dovezi</a>
       <a href="#academia">Academia</a>
       <a href="#intrebari">Întrebări</a>
     </nav>
-    <a class="btn btn-contur" href="#programare" data-programare data-ev="antreprenor_antet">Programează evaluarea</a>
+    <a class="btn btn-contur" href="#programare" data-programare data-ev="antreprenor_antet"><span>Solicită evaluarea<span class="cta-lung"> gratuită a afacerii tale</span></span></a>
   </div>
 </header>
 
@@ -49,9 +50,21 @@
 
 <!-- 1. Hero si VSL -->
 <section class="hero on-petrol" id="sus">
-  <div class="wrap">
-    <h1><span>Firma ta se oprește când te oprești tu.</span> <span>Construiește departamente AI care duc munca mai departe.</span></h1>
-    <p class="hero-sub">Multiplică-ți capacitatea de lucru și păstrează controlul asupra afacerii tale. Fără să înveți programare.</p>
+  <div class="wrap hero-grila">
+    <div class="hero-text">
+      <h1>Construiește o afacere care poate crește fără ca tu să muncești tot mai mult.</h1>
+      <p class="hero-sub">Învață să construiești propriile departamente AI, care preiau activitățile repetitive și lucrează după regulile afacerii tale. Tu păstrezi controlul asupra deciziilor importante.</p>
+      <div class="hero-cta">
+        <a class="btn btn-coral btn-mare" href="#programare" data-programare data-cta data-ev="antreprenor_hero">Solicită evaluarea gratuită a afacerii tale</a>
+        <p>30–45 de minute cu Marian sau Raluca. Identificăm blocajele și stabilim ce merită să implementezi în firma ta.</p>
+      </div>
+      <ul class="hero-fapte">
+        <li>3 luni de implementare.</li>
+        <li>Live săptămânal cu Marian.</li>
+        <li>+3 luni de comunitate.</li>
+        <li>Fără programare.</li>
+      </ul>
+    </div>
     <div class="vsl" id="vsl" hidden>
       <div class="vsl-cadru">
         <img class="vsl-poster" src="antreprenor/vsl-poster.webp" alt="Marian Marin în prezentarea video" width="1280" height="720" fetchpriority="high" />
@@ -62,62 +75,103 @@
         <p class="vsl-lipsa" role="status" hidden>Video-ul nu este disponibil momentan.</p>
       </div>
     </div>
-    <div class="hero-cta">
-      <a class="btn btn-coral btn-mare" href="#programare" data-programare data-cta data-ev="antreprenor_hero">Programează evaluarea gratuită a afacerii tale</a>
-      <p>30–45 de minute cu Marian sau Raluca. Analizăm situația afacerii tale și identificăm ce merită să implementezi.</p>
-    </div>
-    <ul class="hero-fapte">
-      <li>3 luni de implementare.</li>
-      <li>Live săptămânal cu Marian.</li>
-      <li>+3 luni de comunitate.</li>
-      <li>Fără programare.</li>
-    </ul>
+    <figure class="hero-cladire">
+      <svg viewBox="0 0 446 520" role="img" aria-label="Clădirea Dirijor: tu în vârf, iar dedesubt 9 niveluri cu 11 departamente AI">
+        <path class="c-linie" d="M230 44V4M222 16h16M222 24h16"/><circle class="c-bec" cx="230" cy="4" r="3.5"/>
+        <path class="c-acoperis" d="M30 150l30-38h370l-30 38z"/>
+        <rect class="c-etaj" x="30" y="48" width="260" height="102"/><rect class="c-capac" x="22" y="40" width="276" height="10" rx="2"/>
+        <circle class="c-halou" cx="86" cy="99" r="38"/><circle class="c-tu" cx="86" cy="99" r="28"/><text class="c-tu-text" x="86" y="107">Tu</text>
+        <text class="c-rol" x="138" y="94">Direcția și</text><text class="c-rol" x="138" y="116">aprobările</text>
+        <path class="c-linie" d="M302 112h126M318 112v24M346 112v24M374 112v24"/>
+        <path class="c-fatada" d="M400 150l36-23v360l-36 23z"/><path class="c-geam" d="M408 158l8-5v20l-8 5zM422 149l8-5v20l-8 5z"/><path class="c-geam" d="M408 198l8-5v20l-8 5zM422 189l8-5v20l-8 5z"/><path class="c-geam" d="M408 238l8-5v20l-8 5zM422 229l8-5v20l-8 5z"/><path class="c-geam" d="M408 278l8-5v20l-8 5zM422 269l8-5v20l-8 5z"/><path class="c-geam" d="M408 318l8-5v20l-8 5zM422 309l8-5v20l-8 5z"/><path class="c-geam" d="M408 358l8-5v20l-8 5zM422 349l8-5v20l-8 5z"/><path class="c-geam" d="M408 398l8-5v20l-8 5zM422 389l8-5v20l-8 5z"/><path class="c-geam" d="M408 438l8-5v20l-8 5zM422 429l8-5v20l-8 5z"/><path class="c-geam" d="M408 478l8-5v20l-8 5zM422 469l8-5v20l-8 5z"/>
+        <g transform="translate(0 150)"><rect class="c-etaj" x="30" width="370" height="40"/><rect class="c-lift" x="30" width="34" height="40"/><text class="c-nr" x="47" y="26">8</text>
+        <text class="c-nume" x="76" y="26">Direcțiune</text>
+        <use href="#m-masa" x="360" y="13" width="30" height="22"/>
+        <use href="#m-dosare" x="248" y="13" width="30" height="22"/><use class="om" href="#m-om" x="318" y="13" width="16" height="22"/>
+        </g>
+        <g transform="translate(0 190)"><rect class="c-etaj" x="30" width="370" height="40"/><rect class="c-lift" x="30" width="34" height="40"/><text class="c-nr" x="47" y="26">7</text>
+        <text class="c-nume" x="76" y="26">Livrare</text>
+        <use href="#m-tabla" x="360" y="13" width="30" height="22"/>
+        <use href="#m-raft" x="248" y="13" width="30" height="22"/><use class="om" href="#m-om" x="318" y="13" width="16" height="22"/>
+        </g>
+        <g transform="translate(0 230)"><rect class="c-etaj" x="30" width="370" height="40"/><rect class="c-lift" x="30" width="34" height="40"/><text class="c-nr" x="47" y="26">6</text>
+        <text class="c-nume" x="76" y="26">Vânzări</text>
+        <use href="#m-birou" x="360" y="13" width="30" height="22"/>
+        <use href="#m-carti" x="248" y="13" width="30" height="22"/><use class="om" href="#m-om" x="318" y="13" width="16" height="22"/>
+        </g>
+        <g transform="translate(0 270)"><rect class="c-etaj" x="30" width="370" height="40"/><rect class="c-lift" x="30" width="34" height="40"/><text class="c-nr" x="47" y="26">5</text>
+        <text class="c-nume" x="76" y="26">Video lung</text>
+        <use href="#m-camera" x="192" y="13" width="30" height="22"/>
+        <path class="c-zid" d="M232 0v40"/>
+        <text class="c-nume" x="244" y="26">Scripturi lungi</text>
+        </g>
+        <g transform="translate(0 310)"><rect class="c-etaj" x="30" width="370" height="40"/><rect class="c-lift" x="30" width="34" height="40"/><text class="c-nr" x="47" y="26">4</text>
+        <text class="c-nume" x="76" y="26">Social media</text>
+        <use href="#m-pagina" x="360" y="13" width="30" height="22"/>
+        <use href="#m-dosare" x="248" y="13" width="30" height="22"/><use class="om" href="#m-om" x="318" y="13" width="16" height="22"/>
+        </g>
+        <g transform="translate(0 350)"><rect class="c-etaj" x="30" width="370" height="40"/><rect class="c-lift" x="30" width="34" height="40"/><text class="c-nr" x="47" y="26">3</text>
+        <text class="c-nume" x="76" y="26">Producție</text>
+        <use href="#m-plansa" x="360" y="13" width="30" height="22"/>
+        <use href="#m-raft" x="248" y="13" width="30" height="22"/><use class="om" href="#m-om" x="318" y="13" width="16" height="22"/>
+        </g>
+        <g transform="translate(0 390)"><rect class="c-etaj" x="30" width="370" height="40"/><rect class="c-lift" x="30" width="34" height="40"/><text class="c-nr" x="47" y="26">2</text>
+        <text class="c-nume" x="76" y="26">Conținut</text>
+        <use href="#m-carti" x="360" y="13" width="30" height="22"/>
+        <use href="#m-carti" x="248" y="13" width="30" height="22"/><use class="om" href="#m-om" x="318" y="13" width="16" height="22"/>
+        </g>
+        <g transform="translate(0 430)"><rect class="c-etaj" x="30" width="370" height="40"/><rect class="c-lift" x="30" width="34" height="40"/><text class="c-nr" x="47" y="26">1</text>
+        <text class="c-nume" x="76" y="26">Research</text>
+        <use href="#m-lupa" x="360" y="13" width="30" height="22"/>
+        <use href="#m-raft" x="248" y="13" width="30" height="22"/><use class="om" href="#m-om" x="318" y="13" width="16" height="22"/>
+        </g>
+        <g transform="translate(0 470)"><rect class="c-etaj" x="30" width="370" height="40"/><rect class="c-lift" x="30" width="34" height="40"/><text class="c-nr" x="47" y="26">0</text>
+        <text class="c-nume" x="76" y="26">Tehnic</text>
+        <use href="#m-server" x="192" y="13" width="30" height="22"/>
+        <path class="c-zid" d="M232 0v40"/>
+        <text class="c-nume" x="244" y="26">Calitate</text>
+        <use href="#m-lista" x="360" y="13" width="30" height="22"/>
+        </g>
+        <path class="c-sol" d="M8 512h430"/>
+      </svg>
+    </figure>
   </div>
 </section>
 
-<!-- 2. Identificarea si costul -->
+<!-- 2. Identificarea -->
 <section class="sec" id="recunosti">
   <div class="wrap">
-    <div class="intro">
-      <h2>Ai construit o afacere. Dar când mai ai timp să o dezvolți?</h2>
-      <p class="lead">Îți începi ziua cu un plan. Până la prânz, ai răspuns clienților, ai verificat oferte, ai rezolvat problemele angajaților și ai explicat din nou lucruri pe care le-ai mai explicat de zeci de ori.</p>
-    </div>
-    <div class="prin-tine">
-      <figure class="schema-tu">
-        <svg viewBox="0 0 400 372" role="img" aria-label="Clienți, oferte, angajați, verificări și idei: toate trec prin tine">
-          <g class="s-cerc"><circle cx="200" cy="190" r="128"/></g>
-          <g class="s-linii">
-            <path d="M200.0 62.0L200.0 127.0"/><path d="M206.0 118.0L200.0 127.0L194.0 118.0"/>
-            <path d="M324.3 152.0L260.2 171.6"/><path d="M270.6 174.7L260.2 171.6L267.1 163.2"/>
-            <path d="M277.6 296.8L237.0 241.0"/><path d="M237.5 251.8L237.0 241.0L247.2 244.7"/>
-            <path d="M122.4 296.8L163.0 241.0"/><path d="M152.8 244.7L163.0 241.0L162.5 251.8"/>
-            <path d="M75.7 152.0L139.8 171.6"/><path d="M132.9 163.2L139.8 171.6L129.4 174.7"/>
-          </g>
-          <g class="s-nod">
-            <rect x="145" y="22" width="110" height="42" rx="6"/><text x="200" y="49">Clienți</text>
-            <rect x="282" y="128" width="110" height="42" rx="6"/><text x="337" y="155">Oferte</text>
-            <rect x="228" y="294" width="124" height="42" rx="6"/><text x="290" y="321">Angajați</text>
-            <rect x="48" y="294" width="124" height="42" rx="6"/><text x="110" y="321">Verificări</text>
-            <rect x="8" y="128" width="110" height="42" rx="6"/><text x="63" y="155">Idei</text>
-          </g>
-          <circle class="s-halou" cx="200" cy="190" r="56"/>
-          <circle class="s-tu" cx="200" cy="190" r="42"/>
-          <text class="s-tu-text" x="200" y="199">Tu</text>
-        </svg>
-      </figure>
-      <ul class="recunosti-lista">
-        <li>Ai idei pe care le amâni pentru că nu ai timp să le implementezi.</li>
-        <li>Ai oportunități pe care nu le poți valorifica pentru că nu ai suficiente resurse.</li>
-        <li>Ai oameni în echipă, dar multe activități încă depind de tine.</li>
-        <li>Îți dorești mai mulți clienți, dar știi că asta poate însemna și mai multă muncă.</li>
-        <li>Ajungi acasă, dar cu gândul ești încă la afacere.</li>
+    <h2 class="centrat">Ai construit o afacere. Dar când mai ai timp să o dezvolți?</h2>
+    <div class="converg">
+      <ul class="situatii">
+        <li><span class="nod">Clienți</span><p>Firma ar putea avea mai mulți clienți, dar echipa este deja ocupată.</p></li>
+        <li><span class="nod">Echipă</span><p>Angajezi oameni ca să îți eliberezi timpul, dar ajungi să petreci mai mult timp coordonându-i.</p></li>
+        <li><span class="nod">Idei</span><p>Ai idei bune pe care le amâni pentru că nu ai timp să le implementezi.</p></li>
+        <li><span class="nod">Verificări</span><p>Delegi o activitate, dar tot la tine ajunge verificarea.</p></li>
+        <li><span class="nod">Creștere</span><p>Vrei să crești, dar te gândești cu ce resurse vei putea susține creșterea.</p></li>
+        <li><span class="nod">Acasă</span><p>Chiar și când ești acasă, continui să rezolvi problemele firmei.</p></li>
       </ul>
+      <svg class="converg-linii" viewBox="0 0 240 300" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 50C70 50 50 150 120 150M0 150H240M0 250C70 250 50 150 120 150M240 50C170 50 190 150 120 150M240 250C170 250 190 150 120 150"/>
+      </svg>
+      <p class="converg-tu">Tu</p>
     </div>
+    <p class="concluzie">Când prea multe activități depind de tine, capacitatea ta de lucru devine limita de creștere a întregii afaceri.</p>
+  </div>
+</section>
+
+<!-- 2b. Costul -->
+<section class="sec mist" id="cost">
+  <div class="wrap">
+    <h2>Contabilitatea îți arată cât ai cheltuit. Dar nu și câte oportunități ai ratat.</h2>
+    <ul class="pierderi">
+      <li><strong>Clienți.</strong> Cereri pe care nu apuci să le preiei sau să le urmărești.</li>
+      <li><strong>Bani.</strong> Ore plătite pentru aceeași muncă, făcută iar și iar.</li>
+      <li><strong>Creștere.</strong> Proiectul bun pe care îl tot muți pe luna viitoare.</li>
+      <li><strong>Timp personal.</strong> Seara în care rezolvi o problemă în loc să fii cu familia.</li>
+    </ul>
+    <p class="calcul-premisa">Să zicem că trei persoane din firma ta consumă fiecare o oră pe zi cu activități repetitive.</p>
     <div class="calcul" id="calcul">
-      <div class="calcul-cap">
-        <p class="calcul-eticheta">Exemplu ipotetic</p>
-        <p class="calcul-premisa">Trei persoane din firmă consumă fiecare o oră pe zi cu activități repetitive.</p>
-      </div>
       <div class="calcul-luna">
         <div class="luna-grila">
           <div class="ore" aria-hidden="true">
@@ -125,18 +179,18 @@
             <div class="rand-ore"><svg class="ic-om" viewBox="0 0 20 20"><circle cx="10" cy="6" r="3.6"/><path d="M3 19v-2a7 6.5 0 0 1 14 0v2"/></svg><span class="patrate"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
             <div class="rand-ore"><svg class="ic-om" viewBox="0 0 20 20"><circle cx="10" cy="6" r="3.6"/><path d="M3 19v-2a7 6.5 0 0 1 14 0v2"/></svg><span class="patrate"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
           </div>
-          <p class="legenda"><span><i class="patrat" aria-hidden="true"></i>1 pătrat = 1 oră</span><span>3 persoane x 1 oră x 20 de zile lucrătoare</span></p>
+          <p class="legenda"><span>3 persoane x 1 oră x 20 de zile lucrătoare</span> <span><b aria-hidden="true">· </b><i class="patrat" aria-hidden="true"></i>1 pătrat = 1 oră</span></p>
         </div>
-        <p class="total"><strong>60</strong> <span>de ore pe lună</span></p>
+        <p class="total"><strong>60</strong> <span>de ore pe lună.</span></p>
       </div>
       <div class="calcul-an">
         <div class="an-grile" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="total total-an"><strong>720</strong> <span>de ore pe an</span></p>
+        <p class="total total-an"><strong>720</strong> <span>de ore pe an.</span></p>
       </div>
-      <p class="nota">Calculul presupune 20 de zile lucrătoare pe lună. Nu toate aceste ore pot fi automatizate.</p>
+      <p class="nota">Este un exemplu ipotetic, calculat la 20 de zile lucrătoare pe lună. Nu toate aceste activități pot fi automatizate.</p>
     </div>
-
-    <p class="trecere">Dacă ai putea recupera măcar o parte dintre aceste ore, ce ai putea construi cu ele?</p>
+    <p class="trecere">Ce ai putea construi în afacerea ta dacă ai recupera măcar o parte din acest timp?</p>
+    <p class="trecere-jos">Poate ai încercat deja cu AI.</p>
   </div>
 </section>
 
@@ -144,81 +198,36 @@
 <section class="sec" id="mecanism">
   <div class="wrap">
     <div class="intro">
-      <h2>Aceeași cerere de ofertă, lucrată în două feluri.</h2>
-      <p>Probabil l-ai folosit pentru un email sau o postare. Te-a ajutat. A doua zi ai luat-o de la capăt: ce vinzi, cui vinzi, cum vrei să sune.</p>
-      <p>Un departament AI pornește de la ce știe deja despre firma ta.</p>
+      <h2>Dacă folosești AI, dar tot tu trebuie să coordonezi fiecare activitate, firma continuă să depindă de tine.</h2>
     </div>
 
-    <div class="comparatie">
-      <div class="cale cale-chat">
-        <h3>ChatGPT, din când în când</h3>
-        <ol class="pasi">
-          <li class="tu"><span class="cine">tu</span><span>Tu citești emailul clientului.</span></li>
-          <li class="tu"><span class="cine">tu</span><span>Tu îi explici din nou contextul.</span></li>
-          <li class="tu"><span class="cine">tu</span><span>Tu cauți prețurile în lista ta.</span></li>
-          <li class="ai"><span class="cine">AI</span><span>ChatGPT scrie textul.</span></li>
-          <li class="tu"><span class="cine">tu</span><span>Tu corectezi, copiezi și trimiți.</span></li>
-          <li class="tu"><span class="cine">tu</span><span>Tu îți amintești să revii la client. Uneori.</span></li>
-        </ol>
-        <p class="sumar"><span class="sumar-puncte" aria-hidden="true"><i class="tu"></i><i class="tu"></i><i class="tu"></i><i class="ai"></i><i class="tu"></i><i class="tu"></i></span>5 din 6 pași trec prin tine.</p>
-      </div>
-      <div class="cale cale-dep">
-        <h3>Departamentul tău de vânzări</h3>
-        <ol class="pasi">
-          <li class="ai"><span class="cine">AI</span><span>Cererea intră în departament.</span></li>
-          <li class="ai"><span class="cine">AI</span><span>Sistemul ia prețurile din lista ta.</span></li>
-          <li class="ai"><span class="cine">AI</span><span>Pregătește oferta după regulile tale.</span></li>
-          <li class="ai"><span class="cine">AI</span><span>Verifică suma și datele clientului.</span></li>
-          <li class="tu"><span class="cine">tu</span><span>Tu citești, corectezi și aprobi.</span></li>
-          <li class="ai"><span class="cine">AI</span><span>Sistemul pregătește mesajul de revenire.</span></li>
-        </ol>
-        <p class="sumar"><span class="sumar-puncte" aria-hidden="true"><i class="ai"></i><i class="ai"></i><i class="ai"></i><i class="ai"></i><i class="tu"></i><i class="ai"></i></span>1 din 6 pași trece prin tine. Cel care contează.</p>
-      </div>
+    <div class="compar">
+      <h3 id="compar-titlu">O cerere de ofertă, pas cu pas</h3>
+      <table role="table" aria-labelledby="compar-titlu">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">AI folosit ocazional</th><th role="columnheader" scope="col">Departament AI configurat</th></tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><td role="cell" class="tu" data-col="AI folosit ocazional"><span class="pas">Tu explici contextul</span><small>cine e clientul și ce vinzi</small></td><td role="cell" class="ai" data-col="Departament AI configurat"><span class="pas">Sistemul consultă contextul necesar</span><small>istoricul clientului</small></td></tr>
+          <tr role="row"><td role="cell" class="tu" data-col="AI folosit ocazional"><span class="pas">Tu cauți informațiile</span><small>prețurile din lista ta</small></td><td role="cell" class="ai" data-col="Departament AI configurat"><span class="pas">Sistemul consultă sursele stabilite</span><small>lista ta de prețuri</small></td></tr>
+          <tr role="row"><td role="cell" class="tu" data-col="AI folosit ocazional"><span class="pas">Tu transmiți instrucțiunile</span><small>cum să arate oferta</small></td><td role="cell" class="ai" data-col="Departament AI configurat"><span class="pas">Sistemul urmează procedurile definite</span><small>regulile tale de ofertare</small></td></tr>
+          <tr role="row"><td role="cell" class="tu" data-col="AI folosit ocazional"><span class="pas">Tu verifici fiecare etapă</span><small>suma, datele, tonul</small></td><td role="cell" class="ai" data-col="Departament AI configurat"><span class="pas">Sistemul aplică verificările configurate</span><small>suma și datele clientului</small></td></tr>
+          <tr role="row"><td role="cell" class="tu" data-col="AI folosit ocazional"><span class="pas">Tu coordonezi activitatea următoare</span><small>îți amintești să revii, uneori</small></td><td role="cell" class="ai" data-col="Departament AI configurat"><span class="pas">Departamentele își predau activitățile</span><small>mesajul de revenire, pregătit</small></td></tr>
+          <tr role="row"><td role="cell" class="tu" data-col="AI folosit ocazional"><span class="pas">Tu iei deciziile</span><small>corectezi și trimiți</small></td><td role="cell" class="tu" data-col="Departament AI configurat"><span class="pas">Tu păstrezi decizia finală</span><small>citești, corectezi și aprobi</small></td></tr>
+        </tbody>
+        <tfoot role="rowgroup"><tr role="row"><td role="cell" data-col="AI folosit ocazional">6 din 6 pași trec prin tine.</td><td role="cell" data-col="Departament AI configurat">1 din 6 pași trece prin tine.</td></tr></tfoot>
+      </table>
     </div>
-    <p class="nota nota-centru">Exemplu ilustrativ. Pașii se stabilesc după cum lucrezi tu.</p>
+    <p class="nota">Exemplu ilustrativ. Pașii se stabilesc după cum lucrezi tu.</p>
 
     <div class="primeste">
-      <h3>Ce primește un departament și o conversație nu are</h3>
+      <h3>Ca să meargă așa, sistemul are nevoie de șase lucruri:</h3>
       <ul>
-        <li><strong>Responsabilitate.</strong> <span>Știe ce are de făcut și unde se oprește.</span></li>
-        <li><strong>Reguli.</strong> <span>Lucrează cu prețurile, tonul și condițiile tale.</span></li>
-        <li><strong>Memorie.</strong> <span>Păstrează ce i-ai spus despre produse, clienți și deciziile luate.</span></li>
-        <li><strong>Standarde.</strong> <span>Rezultatul e verificat înainte să ajungă la tine.</span></li>
-        <li><strong>Legături.</strong> <span>Predă lucrul mai departe, departamentului următor.</span></li>
+        <li><strong>Memoria firmei:</strong> <span>ce vinzi, cui și ce ai decis deja.</span></li>
+        <li><strong>Proceduri:</strong> <span>pașii în ordinea ta.</span></li>
+        <li><strong>Responsabilități:</strong> <span>ce face fiecare departament și unde se oprește.</span></li>
+        <li><strong>Standarde de calitate:</strong> <span>ce se verifică înainte să ajungă la tine.</span></li>
+        <li><strong>Colaborare:</strong> <span>cine predă lucrul și cui.</span></li>
+        <li><strong>Aprobarea ta:</strong> <span>ce nu pleacă fără tine. Unele situații vor cere în continuare un om.</span></li>
       </ul>
-    </div>
-
-    <p class="trecere">Un departament îți ia o grijă. Uite cum arată asta într-o afacere reală.</p>
-  </div>
-</section>
-
-<!-- 4. Dovezi -->
-<section class="sec mist" id="dovezi">
-  <div class="wrap">
-    <p class="calcul-eticheta">RESET · program online</p>
-    <h2>Raluca lucrează acum câteva ore pe săptămână pentru RESET.</h2>
-    <figure class="citat">
-            <img src="portofoliu/raluca-hero.webp" alt="Raluca Marin" width="800" height="800" loading="lazy" decoding="async" />
-            <blockquote><p>„Acum lucrez doar câteva ore pe săptămână pentru RESET. Mi-am recuperat creativitatea și plăcerea de a lucra. Cel mai mult îmi place că AI-ul vorbește în stilul meu, ține cont de cerințele mele și este foarte ușor de folosit.”</p></blockquote>
-            <figcaption><b>Raluca Marin, fondatoare RESET</b><span>Raluca face parte din echipa Dirijor și ține evaluări alături de Marian.</span></figcaption>
-          </figure>
-    <div class="caz-detalii">
-      <dl class="randuri">
-        <div><dt>Problema</dt><dd>O afacere din familie, construită în jurul unei singure persoane. Conținutul zilnic pe mai multe rețele depindea de ea.</dd></div>
-        <div><dt>Ce face sistemul</dt><dd>Scrie ciorne, oprește textele care încalcă regulile, programează publicarea și compară în fiecare dimineață plățile, facturile și accesele.</dd></div>
-        <div><dt>Ce rămâne la om</dt><dd>Banii, conturile, contractele, comentariile publice și aprobarea conținutului.</dd></div>
-        <div class="limita"><dt>Limita</dt><dd>Cifra numără activitate. Vânzări noi sistemul nu a adus încă.</dd></div>
-      </dl>
-      <div class="rezultat rezultat-lat">
-          <p class="rez-et">Rezultat măsurat</p>
-          <p class="rez-r"><strong class="cifra">2.661</strong> <span class="cifra-text">de sarcini închise între 11 noiembrie și 15 decembrie 2026: <span class="k k1">78% de programe automate,</span> <span class="k k2">21% de agenți AI,</span> <span class="k k3">1% de oameni.</span></span></p>
-          <div class="proportie" aria-hidden="true"><i class="k1" style="flex:78"></i><i class="k2" style="flex:21"></i><i class="k3" style="flex:1"></i></div>
-        </div>
-    </div>
-
-    <div class="cta-bloc">
-      <p>Ce ai vrea să nu mai treacă prin tine?</p>
-      <a class="btn btn-coral btn-mare" href="#programare" data-programare data-cta data-ev="antreprenor_dovezi">Programează evaluarea gratuită a afacerii tale</a>
     </div>
   </div>
 </section>
@@ -243,18 +252,34 @@
   </svg>
 
   <div class="wrap">
+    <div class="cladire-intro">
     <div class="intro">
-      <h2>Intră în clădirea din care conduc Dirijor.</h2>
-      <p class="lead">9 niveluri, 11 departamente AI. Apasă pe oricare și vezi ce preia, cui predă lucrul și unde intervin eu.</p>
+      <h2>Cum ar arăta afacerea ta dacă departamentele ar putea lucra împreună, după regulile tale?</h2>
+      <p class="lead">Tu stabilești direcția. Fiecare departament are un agent responsabil, iar agenții AI au sarcini precise. Își predau lucrul, rezultatele sunt verificate și acțiunile importante așteaptă aprobarea pe care ai stabilit-o.</p>
+    </div>
+      <div class="cladire-dreapta">
+        <p class="cladire-mesaj">Clădirea prezentată reprezintă arhitectura construită de Marian. Fiecare antreprenor își adaptează departamentele în funcție de nevoile propriei afaceri. Nu este necesar să construiască toate cele 11 departamente.</p>
+        <p class="cladire-indemn">9 niveluri, 11 departamente. Apasă pe oricare sau trimite o comandă.</p>
+      </div>
     </div>
 
+    <span id="comanda-loc"></span>
     <div class="comanda" id="comanda">
       <div class="comanda-sus">
+        <fieldset class="firme">
+          <legend>Alege tipul de firmă:</legend>
+          <div class="firme-lista">
+              <label><input type="radio" name="firma" value="servicii" checked /><span>Servicii</span></label>
+              <label><input type="radio" name="firma" value="magazin" /><span>Magazin online</span></label>
+              <label><input type="radio" name="firma" value="angajati" /><span>Firmă cu angajați</span></label>
+              <label><input type="radio" name="firma" value="consultanta" /><span>Consultanță</span></label>
+          </div>
+          <p class="comanda-eticheta">Exemplu ilustrativ: o arhitectură posibilă, fără rezultate obținute de clienți.</p>
+        </fieldset>
         <button type="button" class="btn btn-alb comanda-start">Trimite o comandă prin clădire</button>
-        <p class="comanda-eticheta">Exemplu ilustrativ: o cerere de ofertă</p>
       </div>
       <div class="comanda-corp" hidden>
-        <ol class="comanda-bare" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+        <ol class="comanda-bare" aria-hidden="true"></ol>
         <div class="comanda-pas" aria-live="polite" aria-atomic="true">
           <p class="pas-cine"><span class="pas-nr"></span> <strong class="pas-nod"></strong></p>
           <p class="pas-text"></p>
@@ -267,15 +292,53 @@
           <button type="button" data-actiune="iar">Ia-o de la capăt</button>
         </div>
       </div>
-      <ol class="comanda-lista">
-        <li data-nod="tu" data-nume="Tu"><b>Tu</b> <span class="t">„Pregătește oferta pentru clientul care a scris aseară.”</span> <span class="p">predă: o comandă</span></li>
-        <li data-nod="DP1" data-nume="Direcțiune"><b>DP1</b> <span class="t">Împarte comanda în sarcini și stabilește ordinea.</span> <span class="p">predă: planul</span></li>
-        <li data-nod="DP6" data-nume="Vânzări"><b>DP6</b> <span class="t">Citește cererea și scrie ciorna ofertei.</span> <span class="p">predă: ciorna</span></li>
-        <li data-nod="DP8" data-nume="Calitate" data-oprit="DP6"><b>DP8</b> <span class="t">Găsește un preț care nu e pe lista aprobată. Oprește oferta și o trimite înapoi.</span> <span class="p">predă: respins, cu motivul</span></li>
-        <li data-nod="DP6" data-nume="Vânzări" data-intors><b>DP6</b> <span class="t">Pune prețul corect din listă.</span> <span class="p">predă: oferta corectată</span></li>
-        <li data-nod="DP8" data-nume="Calitate"><b>DP8</b> <span class="t">Compară din nou sumele și datele clientului.</span> <span class="p">predă: verdictul: acceptat</span></li>
-        <li data-nod="tu" data-nume="Tu" data-final><b>Tu</b> <span class="t">Citești, ceri o schimbare sau aprobi. Fără tine nu pleacă nimic la client.</span> <span class="p"></span></li>
-      </ol>
+      <div class="comanda-trasee">
+        <div class="comanda-traseu" data-firma="servicii">
+          <h3>Firmă de servicii</h3>
+          <ol class="comanda-lista">
+          <li data-nod="tu" data-nume="Tu"><b>Tu:</b> <span class="t">„Pregătește oferta pentru clientul care a scris aseară.”</span> <span class="p">Predă: comanda.</span></li>
+          <li data-nod="DP1" data-nume="Direcțiune"><b>Direcțiune:</b> <span class="t">împarte comanda în pași.</span> <span class="p">Predă: planul.</span></li>
+          <li data-nod="DP6" data-nume="Vânzări"><b>Vânzări:</b> <span class="t">citește cererea și scrie ciorna ofertei.</span> <span class="p">Predă: ciorna.</span></li>
+          <li data-nod="DP8" data-nume="Calitate" data-oprit="DP6"><b>Calitate:</b> <span class="t">găsește un preț care nu e pe lista aprobată și oprește oferta.</span> <span class="p">Predă: motivul respingerii.</span></li>
+          <li data-nod="DP6" data-nume="Vânzări" data-intors><b>Vânzări:</b> <span class="t">pune prețul din listă.</span> <span class="p">Predă: oferta corectată.</span></li>
+          <li data-nod="DP8" data-nume="Calitate"><b>Calitate:</b> <span class="t">compară din nou sumele și datele clientului.</span> <span class="p">Predă: oferta verificată.</span></li>
+          <li data-nod="tu" data-nume="Tu" data-final><b>Tu:</b> <span class="t">citești și aprobi. Fără tine nu pleacă nimic la client.</span></li>
+          </ol>
+        </div>
+        <div class="comanda-traseu" data-firma="magazin">
+          <h3>Magazin online</h3>
+          <ol class="comanda-lista">
+          <li data-nod="tu" data-nume="Tu"><b>Tu:</b> <span class="t">„Ocupă-te de cererea de retur primită azi.”</span> <span class="p">Predă: comanda.</span></li>
+          <li data-nod="DP6" data-nume="Vânzări"><b>Vânzări:</b> <span class="t">citește mesajul clientului.</span> <span class="p">Predă: numărul comenzii și motivul.</span></li>
+          <li data-nod="DP7" data-nume="Livrare"><b>Livrare:</b> <span class="t">verifică produsul, data și plata.</span> <span class="p">Predă: situația comenzii.</span></li>
+          <li data-nod="DP6" data-nume="Vânzări"><b>Vânzări:</b> <span class="t">pregătește răspunsul după politica ta de retur.</span> <span class="p">Predă: ciorna.</span></li>
+          <li data-nod="DP8" data-nume="Calitate"><b>Calitate:</b> <span class="t">compară răspunsul cu politica.</span> <span class="p">Predă: răspunsul verificat.</span></li>
+          <li data-nod="tu" data-nume="Tu" data-final><b>Tu:</b> <span class="t">aprobi răspunsul și banii de returnat.</span></li>
+          </ol>
+        </div>
+        <div class="comanda-traseu" data-firma="angajati">
+          <h3>Firmă cu angajați</h3>
+          <ol class="comanda-lista">
+          <li data-nod="tu" data-nume="Tu"><b>Tu:</b> <span class="t">„Vreau să știu ce documente lipsesc până vineri.”</span> <span class="p">Predă: comanda.</span></li>
+          <li data-nod="DP1" data-nume="Direcțiune"><b>Direcțiune:</b> <span class="t">stabilește lista și termenul.</span> <span class="p">Predă: lista de verificat.</span></li>
+          <li data-nod="DP7" data-nume="Administrativ (în locul etajului Livrare)"><b>Administrativ (în locul etajului Livrare):</b> <span class="t">compară lista cu dosarele.</span> <span class="p">Predă: ce lipsește și de la cine.</span></li>
+          <li data-nod="DP7" data-nume="Administrativ (în locul etajului Livrare)"><b>Administrativ (în locul etajului Livrare):</b> <span class="t">scrie mementourile pentru colegi.</span> <span class="p">Predă: ciornele.</span></li>
+          <li data-nod="DP8" data-nume="Calitate"><b>Calitate:</b> <span class="t">verifică numele, datele și ce date personale apar.</span> <span class="p">Predă: mesajele verificate.</span></li>
+          <li data-nod="tu" data-nume="Tu" data-final><b>Tu:</b> <span class="t">aprobi trimiterea și vezi doar excepțiile.</span></li>
+          </ol>
+        </div>
+        <div class="comanda-traseu" data-firma="consultanta">
+          <h3>Consultanță</h3>
+          <ol class="comanda-lista">
+          <li data-nod="tu" data-nume="Tu"><b>Tu:</b> <span class="t">„Pregătește propunerea după discuția de ieri.”</span> <span class="p">Predă: notițele tale.</span></li>
+          <li data-nod="DP2" data-nume="Research"><b>Research:</b> <span class="t">adună informațiile din sursele stabilite.</span> <span class="p">Predă: rezumatul, cu surse.</span></li>
+          <li data-nod="DP6" data-nume="Vânzări"><b>Vânzări:</b> <span class="t">scrie ciorna pe structura ta.</span> <span class="p">Predă: propunerea.</span></li>
+          <li data-nod="DP8" data-nume="Calitate"><b>Calitate:</b> <span class="t">caută promisiuni fără acoperire și cifre fără sursă.</span> <span class="p">Predă: observațiile.</span></li>
+          <li data-nod="DP6" data-nume="Vânzări"><b>Vânzări:</b> <span class="t">corectează.</span> <span class="p">Predă: varianta finală.</span></li>
+          <li data-nod="tu" data-nume="Tu" data-final><b>Tu:</b> <span class="t">pui recomandarea ta și aprobi.</span></li>
+          </ol>
+        </div>
+      </div>
     </div>
 
     <div class="scena">
@@ -290,6 +353,7 @@
               <svg class="scena-svg" viewBox="0 0 96 32" aria-hidden="true"><use href="#m-panou" x="0" y="8" width="33" height="24"/><use class="om" href="#m-om" x="47" y="8" width="17" height="23"/><use href="#m-birou" x="40" y="10" width="30" height="22"/><use href="#m-lista" x="70" y="10" width="30" height="22"/></svg>
             </div>
             <span class="fatada" aria-hidden="true"><i></i><i></i></span>
+            <span class="cere" aria-hidden="true">așteaptă aprobarea ta</span>
           </div>
           <div class="terasa" aria-hidden="true"></div>
         </div>
@@ -412,139 +476,117 @@
           <path class="retur-varf" d=""/>
         </svg>
         <span class="cabina" aria-hidden="true"></span>
-        <span class="mesaj-punct" aria-hidden="true"></span>
+        <span class="mesaj-punct" aria-hidden="true"><em></em></span>
       </div>
 
       <div class="panouri">
         <article class="panou-tu" id="panou-tu" hidden><h3>Tu</h3><p class="panou-loc">Direcția și aprobările</p><p class="tu-text"></p></article>
         <article class="panou activ" id="panou-DP1" data-dp="DP1">
-          <p class="panou-loc">DP1 · Etajul 8</p>
+          <p class="panou-loc">Etajul 8</p>
           <h3>Direcțiune și coordonare</h3>
           <dl>
             <div><dt>Responsabilitate</dt><dd>Împarte lucrul pe departamente și adună rezultatele într-un singur loc.</dd></div>
             <div><dt>Ce preia</dt><dd><ul><li>planul zilei</li><li>ordinea sarcinilor</li><li>raportul cu ce s-a făcut și ce s-a blocat</li></ul></dd></div>
-            <div><dt>Cu cine lucrează</dt><dd>Trimite prioritățile spre toate etajele și primește înapoi rezultatele.</dd></div>
-            <div><dt>Ce verifică</dt><dd>Fiecare sarcină are un departament și un nivel de aprobare.</dd></div>
-            <div class="eu"><dt>Unde intervin eu</dt><dd>Primesc cel mult 5 decizii pe zi. Prețurile, contractele și strategia rămân la mine.</dd></div>
+            <div class="eu"><dt>Unde intervin eu</dt><dd>Limita pe care am pus-o: cel mult 5 decizii pe zi. Prețurile, contractele și strategia rămân la mine.</dd></div>
             <div><dt>În firma ta ar putea fi</dt><dd>raportul de dimineață și lista de decizii</dd></div>
           </dl>
         </article>
         <article class="panou" id="panou-DP7" data-dp="DP7">
-          <p class="panou-loc">DP7 · Etajul 7</p>
+          <p class="panou-loc">Etajul 7</p>
           <h3>Livrare: Academia de Dirijori</h3>
           <dl>
             <div><dt>Responsabilitate</dt><dd>Pregătește ce primește clientul după ce a cumpărat. La mine, Academia.</dd></div>
             <div><dt>Ce preia</dt><dd><ul><li>fișa lecției</li><li>agenda întâlnirii live</li><li>răspunsuri propuse pentru comunitate</li></ul></dd></div>
-            <div><dt>Cu cine lucrează</dt><dd>Trimite întrebările cursanților la Research.</dd></div>
-            <div><dt>Ce verifică</dt><dd>Fiecare lecție se termină cu ceva construit pe afacerea cursantului.</dd></div>
             <div class="eu"><dt>Unde intervin eu</dt><dd>Țin întâlnirile live și aprob orice mesaj către cursanți.</dd></div>
             <div><dt>În firma ta ar putea fi</dt><dd>comenzi, programări sau proiecte în lucru</dd></div>
           </dl>
         </article>
         <article class="panou" id="panou-DP6" data-dp="DP6">
-          <p class="panou-loc">DP6 · Etajul 6</p>
+          <p class="panou-loc">Etajul 6</p>
           <h3>Vânzări și relația cu clienții</h3>
           <dl>
             <div><dt>Responsabilitate</dt><dd>Triază cererile și urmărește cu cine trebuie reluată discuția.</dd></div>
             <div><dt>Ce preia</dt><dd><ul><li>lista zilnică a cererilor</li><li>ciorne de mesaje de revenire</li><li>pregătirea discuțiilor</li></ul></dd></div>
-            <div><dt>Cu cine lucrează</dt><dd>Predă clienții noi la Livrare și obiecțiile auzite la Research.</dd></div>
-            <div><dt>Ce verifică</dt><dd>Nicio ciornă nu conține un preț pe care nu l-am aprobat.</dd></div>
             <div class="eu"><dt>Unde intervin eu</dt><dd>Trimit mesajele, stabilesc prețul și vorbesc la telefon.</dd></div>
             <div><dt>În firma ta ar putea fi</dt><dd>oferte, reveniri și răspunsuri la întrebări repetate</dd></div>
           </dl>
         </article>
         <article class="panou" id="panou-DP10" data-dp="DP10">
-          <p class="panou-loc">DP10 · Etajul 5</p>
+          <p class="panou-loc">Etajul 5</p>
           <h3>Video lung pentru YouTube</h3>
           <dl>
             <div><dt>Responsabilitate</dt><dd>Pregătește videourile de 12-15 minute.</dd></div>
             <div><dt>Ce preia</dt><dd><ul><li>ideea și promisiunea</li><li>scriptul complet</li><li>lista de clipuri scurte care ies din el</li></ul></dd></div>
-            <div><dt>Cu cine lucrează</dt><dd>Trimite scriptul la Calitate, apoi la Producție.</dd></div>
-            <div><dt>Ce verifică</dt><dd>Cifrele au sursă, iar termenii tehnici sunt explicați.</dd></div>
             <div class="eu"><dt>Unde intervin eu</dt><dd>Aprob publicarea.</dd></div>
             <div><dt>În firma ta ar putea fi</dt><dd>prezentări de produs sau ghiduri pentru clienți</dd></div>
           </dl>
         </article>
         <article class="panou" id="panou-DP11" data-dp="DP11">
-          <p class="panou-loc">DP11 · Etajul 5</p>
+          <p class="panou-loc">Etajul 5</p>
           <h3>Scripturi de 30-60 de minute</h3>
           <dl>
             <div><dt>Responsabilitate</dt><dd>Scrie ghidurile lungi și prezentările de vânzare.</dd></div>
             <div><dt>Ce preia</dt><dd><ul><li>planul pe capitole</li><li>scrierea, parte cu parte</li><li>verificarea finală</li></ul></dd></div>
-            <div><dt>Cu cine lucrează</dt><dd>Predă prezentarea de vânzare la Vânzări.</dd></div>
-            <div><dt>Ce verifică</dt><dd>Promisiunile au dovadă, iar limitele sunt spuse.</dd></div>
             <div class="eu"><dt>Unde intervin eu</dt><dd>Decid oferta și ce promitem.</dd></div>
             <div><dt>În firma ta ar putea fi</dt><dd>cataloage, manuale, documentații</dd></div>
           </dl>
         </article>
         <article class="panou" id="panou-DP5" data-dp="DP5">
-          <p class="panou-loc">DP5 · Etajul 4</p>
+          <p class="panou-loc">Etajul 4</p>
           <h3>Social media și publicare</h3>
           <dl>
             <div><dt>Responsabilitate</dt><dd>Duce materialele aprobate la oameni și citește cifrele.</dd></div>
             <div><dt>Ce preia</dt><dd><ul><li>calendarul zilei</li><li>publicarea pieselor aprobate</li><li>raportul de statistici</li></ul></dd></div>
-            <div><dt>Cu cine lucrează</dt><dd>Trimite cererile la Vânzări și întrebările oamenilor la Research.</dd></div>
-            <div><dt>Ce verifică</dt><dd>Se publică doar varianta aprobată, o singură dată pe fiecare platformă.</dd></div>
             <div class="eu"><dt>Unde intervin eu</dt><dd>Aprob publicarea și orice răspuns public.</dd></div>
             <div><dt>În firma ta ar putea fi</dt><dd>postări, recenzii, newsletter</dd></div>
           </dl>
         </article>
         <article class="panou" id="panou-DP4" data-dp="DP4">
-          <p class="panou-loc">DP4 · Etajul 3</p>
+          <p class="panou-loc">Etajul 3</p>
           <h3>Producție video și design</h3>
           <dl>
             <div><dt>Responsabilitate</dt><dd>Transformă textul verificat în imagine, clip și voce.</dd></div>
             <div><dt>Ce preia</dt><dd><ul><li>schița clipului</li><li>imaginile pentru postări</li><li>vocea</li></ul></dd></div>
-            <div><dt>Cu cine lucrează</dt><dd>Primește textul de la Calitate și îi trimite înapoi clipul pentru control.</dd></div>
-            <div><dt>Ce verifică</dt><dd>Textul de pe ecran e identic cu vocea, iar culorile sunt ale brandului.</dd></div>
             <div class="eu"><dt>Unde intervin eu</dt><dd>Aleg stilul și aprob schița înainte de varianta finală.</dd></div>
             <div><dt>În firma ta ar putea fi</dt><dd>fotografii de produs, oferte grafice, prezentări</dd></div>
           </dl>
         </article>
         <article class="panou" id="panou-DP3" data-dp="DP3">
-          <p class="panou-loc">DP3 · Etajul 2</p>
+          <p class="panou-loc">Etajul 2</p>
           <h3>Conținut și copywriting</h3>
           <dl>
             <div><dt>Responsabilitate</dt><dd>Scrie textele pe vocea mea, pornind de la problema cititorului.</dd></div>
             <div><dt>Ce preia</dt><dd><ul><li>postări</li><li>scenarii de clipuri</li><li>ciorne de email</li></ul></dd></div>
-            <div><dt>Cu cine lucrează</dt><dd>Primește subiectele de la Research și trimite fiecare text la Calitate.</dd></div>
-            <div><dt>Ce verifică</dt><dd>O singură idee pe text, cifre cu sursă, întâmplări reale.</dd></div>
             <div class="eu"><dt>Unde intervin eu</dt><dd>Aprob fiecare text public.</dd></div>
             <div><dt>În firma ta ar putea fi</dt><dd>descrieri de produse, emailuri, anunțuri</dd></div>
           </dl>
         </article>
         <article class="panou" id="panou-DP2" data-dp="DP2">
-          <p class="panou-loc">DP2 · Etajul 1</p>
+          <p class="panou-loc">Etajul 1</p>
           <h3>Research de piață</h3>
           <dl>
             <div><dt>Responsabilitate</dt><dd>Urmărește piața, concurența și întrebările clienților.</dd></div>
             <div><dt>Ce preia</dt><dd><ul><li>subiecte noi, cu sursă</li><li>schimbări la concurenți</li><li>profilul clientului, actualizat</li></ul></dd></div>
-            <div><dt>Cu cine lucrează</dt><dd>Dă subiecte la Conținut și obiecții la Vânzări.</dd></div>
-            <div><dt>Ce verifică</dt><dd>Fiecare subiect are link și dată. Ce nu e confirmat e marcat ca ipoteză.</dd></div>
             <div class="eu"><dt>Unde intervin eu</dt><dd>Orice contact cu o persoană îl fac eu.</dd></div>
             <div><dt>În firma ta ar putea fi</dt><dd>prețurile concurenței, furnizori, licitații</dd></div>
           </dl>
         </article>
         <article class="panou" id="panou-DP9" data-dp="DP9">
-          <p class="panou-loc">DP9 · Parter</p>
+          <p class="panou-loc">Parter</p>
           <h3>Tehnic și securitate</h3>
           <dl>
             <div><dt>Responsabilitate</dt><dd>Ține pornite legăturile dintre aplicații și păzește accesul.</dd></div>
             <div><dt>Ce preia</dt><dd><ul><li>verificarea rulărilor</li><li>copiile de siguranță</li><li>alertele când ceva cade</li></ul></dd></div>
-            <div><dt>Cu cine lucrează</dt><dd>Anunță Direcțiunea și departamentul afectat.</dd></div>
-            <div><dt>Ce verifică</dt><dd>Nicio parolă în cod sau în conversații.</dd></div>
             <div class="eu"><dt>Unde intervin eu</dt><dd>Aprob conturile, cheile și permisiunile noi.</dd></div>
             <div><dt>În firma ta ar putea fi</dt><dd>acces, parole, copii de siguranță</dd></div>
           </dl>
         </article>
         <article class="panou" id="panou-DP8" data-dp="DP8">
-          <p class="panou-loc">DP8 · Parter</p>
+          <p class="panou-loc">Parter</p>
           <h3>Controlul calității</h3>
           <dl>
             <div><dt>Responsabilitate</dt><dd>Oprește ce nu respectă regulile înainte să ajungă la public.</dd></div>
             <div><dt>Ce preia</dt><dd><ul><li>verificarea textelor</li><li>verificarea clipurilor</li><li>verificarea cifrelor</li></ul></dd></div>
-            <div><dt>Cu cine lucrează</dt><dd>Dă verdictul departamentului care a lucrat: acceptat, corectat sau respins.</dd></div>
-            <div><dt>Ce verifică</dt><dd>Sursa cifrelor, tonul, promisiunile și fișierul final.</dd></div>
             <div class="eu"><dt>Unde intervin eu</dt><dd>Stabilesc regulile. Verdictul nu ține loc de aprobarea mea.</dd></div>
             <div><dt>În firma ta ar putea fi</dt><dd>verificarea ofertelor, a facturilor și a termenelor</dd></div>
           </dl>
@@ -552,60 +594,97 @@
       </div>
     </div>
 
-    <p class="cladire-nota">Clădirea mea e un model de referință. A ta pornește de la ce are nevoie firma ta și poate începe cu un singur departament.</p>
-    <p class="trecere">Asta e organizarea. Mai jos vezi alte două sisteme pe care le-am construit.</p>
+    <p class="trecere">Asta poți urmări să construiești. Iată ce s-ar putea schimba în ziua ta.</p>
   </div>
 </section>
 
-<!-- 6. Proiecte -->
-<section class="sec mist" id="proiecte">
+<!-- 5. Schimbarea -->
+<section class="sec" id="schimbarea">
+  <div class="wrap">
+    <div class="intro"><h2>Imaginează-ți cum ai putea lucra dacă nu ar mai trebui să coordonezi personal fiecare activitate repetitivă.</h2></div>
+    <div class="doua-cap" aria-hidden="true"><p>Astăzi</p><p>Ce urmărești să construiești</p></div>
+    <ul class="doua">
+      <li><p class="azi"><span class="col">Astăzi</span>Verifici constant ce face echipa.</p><p class="tinta"><span class="col">Ce urmărești să construiești</span>Primești situațiile care necesită atenția ta.</p></li>
+      <li><p class="azi"><span class="col">Astăzi</span>Răspunzi acelorași întrebări.</p><p class="tinta"><span class="col">Ce urmărești să construiești</span>Procedurile și informațiile sunt accesibile sistemelor.</p></li>
+      <li><p class="azi"><span class="col">Astăzi</span>Amâni dezvoltarea afacerii.</p><p class="tinta"><span class="col">Ce urmărești să construiești</span>Recuperezi capacitate pentru proiectele importante.</p></li>
+      <li><p class="azi"><span class="col">Astăzi</span>Fiecare client în plus înseamnă mai multă muncă.</p><p class="tinta"><span class="col">Ce urmărești să construiești</span>Construiești procese capabile să susțină mai mult volum.</p></li>
+      <li><p class="azi"><span class="col">Astăzi</span>Munca îți urmărește viața personală.</p><p class="tinta"><span class="col">Ce urmărești să construiești</span>Reduci intervențiile repetitive care depind de tine.</p></li>
+    </ul>
+    <p class="doua-nota">Acestea sunt obiective ale implementării, fără garanții.</p>
+    <div class="cta-bloc">
+      <a class="btn btn-coral btn-mare" href="#programare" data-programare data-cta data-ev="antreprenor_schimbarea">Solicită evaluarea gratuită a afacerii tale</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Dovezi -->
+<section class="sec mist" id="dovezi">
   <div class="wrap">
     <div class="intro">
-      <h2>Alte două sisteme pe care le-am construit.</h2>
-      <p class="lead">Sunt proiecte la care am lucrat eu. Academia nu are încă absolvenți, așa că aici nu vei găsi rezultate puse pe seama lor.</p>
+      <h2>Uite cum funcționează aceste sisteme în afaceri reale.</h2>
+      <p class="lead">Le-am construit eu. Academia nu are încă absolvenți, deci niciun rezultat de aici nu este al unui cursant.</p>
     </div>
+
+    <article class="caz-mare" aria-labelledby="caz-reset">
+      <h3 id="caz-reset">RESET, program online</h3>
+      <figure class="citat">
+        <img src="portofoliu/raluca-hero.webp" alt="Raluca Marin" width="800" height="800" loading="lazy" decoding="async" />
+        <blockquote><p>„Acum lucrez doar câteva ore pe săptămână pentru RESET. Mi-am recuperat creativitatea și plăcerea de a lucra. Cel mai mult îmi place că AI-ul vorbește în stilul meu, ține cont de cerințele mele și este foarte ușor de folosit.”</p></blockquote>
+        <figcaption><b>Raluca Marin, fondatoare RESET</b><span>RESET este o afacere din familie. Raluca face parte din echipa Dirijor și ține evaluări alături de Marian.</span></figcaption>
+      </figure>
+      <div class="caz-detalii">
+        <dl class="randuri">
+        <div><dt>Cum merge</dt><dd>Scrie ciorne, oprește textele care încalcă regulile, programează publicarea și compară zilnic plățile, facturile și accesele.</dd></div>
+        <div class="masurat"><dt>Măsurat</dt><dd><span class="rez-r"><strong class="cifra">2.661</strong> <span class="cifra-text">de sarcini închise din 2.829, între 11 noiembrie și 15 decembrie 2026, după registrul sistemului: <span class="k k1">programe clasice 78%,</span> <span class="k k2">agenți AI 21%,</span> <span class="k k3">oameni 1%.</span></span></span><span class="proportie" aria-hidden="true"><i class="k1" style="flex:78"></i><i class="k2" style="flex:21"></i><i class="k3" style="flex:1"></i></span></dd></div>
+        <div class="limita"><dt>Limite</dt><dd>1% înseamnă sarcini închise de om, nu timpul lui. Cifra arată activitate, fără ore economisite. Vânzări noi sistemul nu a adus încă.</dd></div>
+        </dl>
+        <details class="construit">
+        <summary>Vezi cum a fost construit</summary>
+        <dl class="randuri">
+        <div><dt>Înainte, manual</dt><dd>Plata, factura și accesul, plus un conținut care depindea de o singură persoană.</dd></div>
+        <div><dt>Sistemul</dt><dd>Departamente pentru conținut și operațiuni.</dd></div>
+        <div><dt>Omul</dt><dd>Banii, conturile, contractele, comentariile publice și aprobarea conținutului.</dd></div>
+        </dl>
+        </details>
+      </div>
+    </article>
+
     <div class="proiecte">
       <article class="proiect" aria-labelledby="caz-effinov">
-        <p class="proiect-fila"><img src="portofoliu/effinov-logo.png" alt="EffiNov România" width="320" height="105" loading="lazy" decoding="async" /><span>magazin online</span></p>
-        <h3 id="caz-effinov">Comanda plătită ajunge singură la depozit.</h3>
-        <ol class="flux">
-          <li class="cu-ramura"><span class="nod">Plată</span><span class="ramura"><i class="punct-tu" aria-hidden="true"></i>Plată neclară → decide omul</span></li>
-          <li><span class="nod">Depozit</span></li>
-          <li><span class="nod">Expediere</span></li>
-          <li><span class="nod">Factură</span></li>
-        </ol>
+        <div class="proiect-fila"><h3 id="caz-effinov">EffiNov, magazin online</h3><img src="portofoliu/effinov-logo.png" alt="" width="320" height="105" loading="lazy" decoding="async" /></div>
         <dl class="randuri">
-          <div><dt>Problema</dt><dd>Fiecare comandă era mutată de mână la depozit, urmărită până la expediere, apoi facturată. În septembrie 2026, unele plăți cu cardul nici nu mai ajungeau în magazin.</dd></div>
-          <div><dt>Ce face sistemul</dt><dd>Trimite comanda la depozit, notează expedierea, trimite factura și compară plățile cu comenzile la fiecare 5 minute.</dd></div>
-          <div class="limita"><dt>Limita</dt><dd>Aici lucrează mai ales automatizare clasică, iar AI-ul intră la plățile neclare. Orele economisite nu au fost măsurate.</dd></div>
+        <div><dt>Cum merge</dt><dd>Trimite comanda la depozit, notează expedierea, trimite factura și compară plățile cu comenzile.</dd></div>
+        <div class="masurat"><dt>Măsurat</dt><dd><strong class="cifra">9</strong> <span class="cifra-text">comenzi trecute prin tot fluxul, între 7 octombrie și 10 noiembrie 2026.</span></dd></div>
+        <div class="limita"><dt>Limite</dt><dd>În cea mai mare parte e automatizare clasică. Orele economisite nu au fost măsurate. Sistemul nu a generat vânzări.</dd></div>
         </dl>
-        <div class="rezultat">
-          <p class="rez-et">Rezultat măsurat</p>
-            <p><strong class="cifra">9</strong> <span class="cifra-text">comenzi reale trecute prin tot fluxul, între 7 octombrie și 10 noiembrie 2026.</span></p>
-        </div>
+        <details class="construit">
+        <summary>Vezi cum a fost construit</summary>
+        <dl class="randuri">
+        <div><dt>Înainte, manual</dt><dd>Fiecare comandă era mutată la depozit, urmărită până la expediere, apoi facturată.</dd></div>
+        <div><dt>Sistemul</dt><dd>Un flux de la plată până la factură.</dd></div>
+        <div><dt>Omul</dt><dd>Decide la plățile neclare. Depozitul face AWB-ul.</dd></div>
+        </dl>
+        </details>
       </article>
       <article class="proiect" aria-labelledby="caz-dirijor">
-        <p class="proiect-fila"><strong>Dirijor</strong><span>sistemul meu</span></p>
-        <h3 id="caz-dirijor">Un sistem care știe când să se oprească.</h3>
-        <ol class="flux">
-          <li><span class="nod">Plan</span></li>
-          <li><span class="nod">Lucru</span></li>
-          <li class="cu-ramura oprire"><span class="nod">Verificare</span><span class="ramura">Oprit, cu motivul</span></li>
-          <li class="om"><span class="nod"><i class="punct-tu" aria-hidden="true"></i>Aprobare</span></li>
-          <li><span class="nod">Publicare</span></li>
-        </ol>
+        <div class="proiect-fila"><h3 id="caz-dirijor">Dirijor, sistemul meu</h3></div>
         <dl class="randuri">
-          <div><dt>Problema</dt><dd>Un agent AI poate trimite sau publica ceva fără să știi.</dd></div>
-          <div><dt>Ce face sistemul</dt><dd>Face planul zilei, împarte sarcinile, verifică textele și oprește publicarea când cineva schimbă regulile fără semnătura mea.</dd></div>
-          <div class="limita"><dt>Limita</dt><dd>Opririle au scos la iveală și un defect: un timp, alertele nu ajungeau la mine.</dd></div>
+        <div><dt>Cum merge</dt><dd>Face planul zilei, împarte sarcinile, verifică textele și oprește publicarea când regulile sunt schimbate fără semnătura mea.</dd></div>
+        <div class="masurat"><dt>Măsurat</dt><dd><strong class="cifra">13</strong> <span class="cifra-text">rulări de publicare oprite, între 28 noiembrie și 8 decembrie 2026, fiecare cu motivul notat.</span></dd></div>
+        <div class="limita"><dt>Limite</dt><dd>E un sistem intern. O vreme, alertele nu ajungeau la mine.</dd></div>
         </dl>
-        <div class="rezultat">
-          <p class="rez-et">Rezultat măsurat</p>
-            <p><strong class="cifra">13</strong> <span class="cifra-text">opriri ale publicării, între 28 noiembrie și 8 decembrie 2026, fiecare cu motivul notat.</span></p>
-        </div>
+        <details class="construit">
+        <summary>Vezi cum a fost construit</summary>
+        <dl class="randuri">
+        <div><dt>Înainte</dt><dd>Aici nu a fost înlocuit un proces manual. Problema era riscul ca un agent să publice fără să știi.</dd></div>
+        <div><dt>Sistemul</dt><dd>Departamente cu reguli și un punct de oprire.</dd></div>
+        <div><dt>Omul</dt><dd>Aprobă ce iese public.</dd></div>
+        </dl>
+        </details>
       </article>
     </div>
-    <p class="nota proiecte-nota">Cifrele numără activități executate și verificate. Rezultatele diferă de la o afacere la alta. <a href="studii-de-caz.html">Vezi studiile de caz complete</a></p>
+    <p class="proiecte-nota"><a href="studii-de-caz.html">Vezi studiile de caz complete</a></p>
+    <p class="trecere">Sistemele astea au pornit de la o problemă de acasă.</p>
   </div>
 </section>
 
@@ -616,41 +695,37 @@
       <figure class="portret"><img src="marian-portret.jpg" alt="Marian Marin, fondator Dirijor" width="800" height="800" loading="lazy" decoding="async" /></figure>
       <div class="poveste-text">
         <h2>Eram acasă, lângă copilul meu. Cu gândul la muncă.</h2>
-        <p>Lucram 12-13 ore pe zi. Oamenii potriviți îi găseam greu, iar după ce îi găseam, treceau zile până când o idee era gata. Așa am început să construiesc departamente AI care lucrează după regulile mele.</p>
-        <p>În Academia de Dirijori înveți să le construiești pe ale tale.</p>
+        <p>Lucram 12-13 ore pe zi. Stăteam lângă soție și copil și mă gândeam ce a rămas de făcut.</p>
+        <p>Promovare, filmări, editare, publicare: de toate mă ocupam eu. O idee ajungea gata după zile.</p>
+        <p>Am căutat oameni care să multiplice ce fac. I-am găsit greu, iar instruirea lor lua mult.</p>
+        <p>Atunci m-am întrebat: câte dintre lucrurile pe care le fac zilnic chiar au nevoie de mine?</p>
+        <p>Așa am început să construiesc departamente AI care lucrează după regulile mele și să le testez pe problemele mele.</p>
+        <p>Acum îi învăț și pe alți antreprenori să le construiască pe ale lor.</p>
         <p class="semnatura"><strong>Marian Marin</strong>, fondator Dirijor</p>
       </div>
     </div>
 
     <div class="program">
-      <h3>3 luni construiești. Încă 3 luni ai cu cine să continui.</h3>
-      <div class="banda">
-        <p class="banda-a">Implementare intensivă</p>
-        <p class="banda-b">Comunitate, acces gratuit</p>
-        <ol aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li></ol>
-      </div>
+      <h2>În trei luni înveți să construiești și să coordonezi propriile departamente AI.</h2>
+      <ol class="drum">
+        <li><h3>Construiești fundația.</h3><p>Identifici activitățile care merită preluate, stabilești obiectivele, contextul firmei și regulile de lucru.</p></li>
+        <li><h3>Construiești primele sisteme.</h3><p>Lucrezi pe procesele reale ale firmei, testezi rezultatele și stabilești mecanismele de control.</p></li>
+        <li><h3>Conectezi departamentele.</h3><p>Lucrezi la sisteme pentru vânzări, clienți, marketing, control și măsurare.</p></li>
+        <li><h3>Continui dezvoltarea.</h3><p>Încă trei luni de acces gratuit la comunitate.</p></li>
+      </ol>
       <ul class="fapte">
-        <li>Aproximativ 2 ore de live pe săptămână, cu Marian.</li>
-        <li>Minimum 4-5 ore pe săptămână de lucru al tău. E o estimare și crește cu complexitatea.</li>
-        <li>Lucrezi pe propria afacere, de la prima activitate aleasă.</li>
-        <li>Fără să înveți programare.</li>
+        <li>3 luni de implementare intensivă.</li>
+        <li>Aproximativ 2 ore de live săptămânal cu Marian.</li>
+        <li>Minimum 4–5 ore de implementare săptămânală, o estimare care depinde de complexitate.</li>
+        <li>Implementare pe propria afacere.</li>
+        <li>Încă 3 luni de comunitate gratuită.</li>
+        <li>Fără să fie necesară învățarea programării.</li>
       </ul>
-    </div>
-
-    <div class="competente">
-      <h3>Ce știi să faci la final</h3>
-      <ul>
-        <li><strong>Construiești.</strong> <span>Iei o activitate care se repetă și o transformi într-un proces cu reguli.</span></li>
-        <li><strong>Coordonezi.</strong> <span>Legi departamentele, ca lucrul să treacă de la unul la altul.</span></li>
-        <li><strong>Verifici.</strong> <span>Stabilești ce se controlează și ce pleacă doar cu aprobarea ta.</span></li>
-        <li><strong>Îmbunătățești.</strong> <span>Vezi unde greșește sistemul și îl corectezi fără să aștepți pe altcineva.</span></li>
-      </ul>
-      <p class="nota">Câte departamente construiești depinde de firma ta și de timpul pe care îl pui. Nu promitem un număr fix și nici rezultate financiare.</p>
+      <p class="scop">Scopul este să poți construi, coordona, verifica și îmbunătăți singur propriile sisteme. Câte ajung să funcționeze depinde de firma ta și de timpul pe care îl pui. Nu promitem economii sau rezultate financiare.</p>
     </div>
 
     <div class="cta-bloc">
-      <p>La evaluare afli dacă Academia ți se potrivește.</p>
-      <a class="btn btn-coral btn-mare" href="#programare" data-programare data-cta data-ev="antreprenor_academie">Programează evaluarea gratuită a afacerii tale</a>
+      <a class="btn btn-coral btn-mare" href="#programare" data-programare data-cta data-ev="antreprenor_academie">Solicită evaluarea gratuită a afacerii tale</a>
     </div>
   </div>
 </section>
@@ -660,14 +735,20 @@
   <div class="wrap intrebari">
     <h2>Sună bine, dar...</h2>
     <div class="faq">
-      <details open><summary>„Nu am timp de încă un curs.”</summary><p>Ai nevoie de aproximativ 2 ore de live și de minimum 4-5 ore de lucru pe săptămână. Dacă acum nu le ai, spune-ne la evaluare și ne uităm când ar fi momentul potrivit. Orele de lucru le pui direct în firma ta.</p></details>
-      <details><summary>„Nu mă pricep la tehnologie.”</summary><p>Dacă scrii emailuri și te descurci într-un tabel simplu, ai de unde porni. Partea cea mai grea o știi deja: cum trebuie servit un client la tine.</p></details>
-      <details><summary>„Și dacă AI-ul greșește?”</summary><p>Se întâmplă. De aceea fiecare departament are verificări, iar ce ajunge la clienți trece întâi pe la tine. Tu hotărăști ce are voie să facă singur.</p></details>
-      <details><summary>„Ce se întâmplă cu datele firmei mele?”</summary><p>Stabilești ce informații intră în sistem, cine are acces la ele și ce nu dai niciodată unui AI. În Academie avem o săptămână dedicată acestui subiect.</p></details>
-      <details><summary>„Am deja angajați.”</summary><p>Sistemele preiau din munca repetitivă, iar oamenii tăi rămân la ce cere experiență și relația cu clienții. Nu trebuie să renunți la nimeni ca să începi.</p></details>
-      <details><summary>„Găsesc totul gratis pe internet.”</summary><p>Informația, da. În Academie vii în fiecare săptămână cu blocajul din firma ta și pleci cu pasul următor.</p></details>
-      <details><summary>„Afacerea mea e diferită.”</summary><p>Atunci și clădirea ta va fi diferită. La evaluare pornim de la ce vinzi, cum lucrezi și ce se blochează la tine.</p></details>
-      <details><summary>„Cât mă costă?”</summary><p>Evaluarea e gratuită. Despre investiția în Academie vorbim acolo, după ce vedem dacă ți se potrivește. Instrumentele AI se plătesc separat, iar costul depinde de ce construiești.</p></details>
+      <details open><summary>Dacă nu mă pricep la tehnologie?</summary><p>Nu ai nevoie de programare. Partea pe care o știi deja contează mult: cum trebuie servit un client la tine.</p></details>
+      <details><summary>Dacă nu am timp pentru încă un curs?</summary><p>Socotește aproximativ 2 ore de live și minimum 4–5 ore de lucru pe săptămână, pe firma ta. Dacă acum nu le ai, spune-ne și vedem când ar fi momentul.</p></details>
+      <details><summary>Dacă afacerea mea nu are proceduri bine definite?</summary><p>Pornești de la o sarcină care se repetă și de la câteva exemple vechi. Ai nevoie totuși de clienți și de o ofertă clară.</p></details>
+      <details><summary>Dacă am deja angajați?</summary><p>Nu trebuie să renunți la nimeni. Ținta este munca repetitivă, ca oamenii să rămână la ce cere experiență.</p></details>
+      <details><summary>Dacă angajații mei nu vor să lucreze cu AI?</summary><p>Nu avem o rețetă garantată. Poți începe cu o activitate de care răspunzi tu. La evaluare vorbim despre echipa ta.</p></details>
+      <details><summary>Dacă AI-ul greșește?</summary><p>Se întâmplă. De aceea pui verificări, iar ce ajunge la clienți trece întâi pe la tine.</p></details>
+      <details><summary>Ce se întâmplă cu datele firmei mele?</summary><p>Stabilești ce informații intră, cine are acces și unde verifică un om. În program există o săptămână pentru asta. Nu promitem securitate absolută.</p></details>
+      <details><summary>Dacă instrumentele AI se schimbă?</summary><p>Se vor schimba. Înveți cum se construiește un sistem, iar asta te ajută să înlocuiești o aplicație cu alta.</p></details>
+      <details><summary>Am nevoie de toate cele 11 departamente?</summary><p>Nu. Alegi ce are nevoie firma ta și poți începe cu unul.</p></details>
+      <details><summary>Voi putea modifica singur sistemele construite?</summary><p>Acesta e scopul: le construiești tu. Cât de repede vei lucra fără ajutor depinde de tine și de complexitate.</p></details>
+      <details><summary>Ce se întâmplă după terminarea Academiei?</summary><p>Ai încă 3 luni de comunitate gratuită. Sistemele construite și ce ai învățat rămân la tine.</p></details>
+      <details><summary>Ce costuri suplimentare pot apărea?</summary><p>Instrumentele AI se plătesc separat. Suma depinde de ce construiești și de cât le folosești.</p></details>
+      <details><summary>Cât costă Academia?</summary><p>Evaluarea e gratuită. Despre investiție vorbim acolo, dacă programul ți se potrivește.</p></details>
+      <details><summary>Dacă găsesc totul gratis pe internet?</summary><p>Informația, în mare parte, da. Aici vii în fiecare săptămână cu blocajul din firma ta și lucrezi pe el.</p></details>
     </div>
   </div>
 </section>
@@ -676,47 +757,48 @@
 <section class="sec evaluare on-petrol" id="programare">
   <div class="wrap evaluare-grila">
     <div class="evaluare-text">
-      <h2>În 30–45 de minute afli ce merită să construiești primul.</h2>
-      <p class="lead">Vorbești cu Marian sau cu Raluca, unu la unu, despre firma ta. Gratuit.</p>
-      <ol class="agenda">
-        <li>Ne arăți cum funcționează firma ta astăzi.</li>
-        <li>Găsim blocajele care îi limitează dezvoltarea.</li>
-        <li>Vedem ce activități se pot automatiza.</li>
+      <h2>Descoperă ce limitează creșterea afacerii tale și ce poți începe să schimbi.</h2>
+      <p class="lead">Într-o discuție individuală de 30–45 de minute, analizăm împreună firma ta.</p>
+      <ul class="agenda">
+        <li>Identificăm activitățile care îți consumă inutil resursele.</li>
+        <li>Vedem unde depinde afacerea prea mult de tine.</li>
+        <li>Identificăm ce sisteme merită implementate.</li>
         <li>Stabilim prioritățile și un plan de acțiune.</li>
-        <li>Îți prezentăm Academia, dacă ți se potrivește. Dacă nu, îți spunem.</li>
-      </ol>
-      <p class="evaluare-diag">Ai completat deja diagnosticul? Spune-ne la discuție ce ți-a ieșit. Nu trebuie să îl faci din nou. Dacă nu l-ai completat, poți veni direct.</p>
+      </ul>
+      <p class="evaluare-diag">Discuția este gratuită, cu Marian sau Raluca. Dacă Academia este potrivită pentru situația ta, îți prezentăm și această opțiune.</p>
+      <p class="evaluare-fara" id="diag-general">Ai făcut deja diagnosticul? Nu îl repeta. Spune-ne la discuție ce ți-a ieșit. Poți veni și fără el.</p>
     </div>
 
     <div class="caseta">
       <form id="evaluareForm" method="post" novalidate>
-        <h3>Cere evaluarea gratuită</h3>
-        <p class="caseta-intro">Lasă-ne datele și intervalele care ți se potrivesc. Îți scriem ca să stabilim ora.</p>
+        <h3>Solicită evaluarea gratuită a afacerii tale</h3>
+        <p class="diag-facut" id="diag-facut" hidden>Ai făcut deja diagnosticul. Nu îl repeta, spune-ne la discuție ce ți-a ieșit.</p>
+        <p class="caseta-intro">Lasă-ne datele și intervalele în care poți vorbi. Te contactăm pentru stabilirea orei.</p>
         <div class="camp"><label for="nume">Nume și prenume *</label><input type="text" id="nume" name="nume" autocomplete="name" maxlength="80" required aria-describedby="err-nume" /><p class="err" id="err-nume"></p></div>
         <div class="camp"><label for="email">Email *</label><input type="email" id="email" name="email" autocomplete="email" maxlength="120" required aria-describedby="err-email" /><p class="err" id="err-email"></p></div>
         <div class="camp"><label for="telefon">Telefon (opțional)</label><input type="tel" id="telefon" name="telefon" autocomplete="tel" maxlength="30" aria-describedby="err-telefon" /><p class="err" id="err-telefon"></p></div>
         <div class="camp"><label for="ocupatie">Cu ce se ocupă firma ta? *</label><input type="text" id="ocupatie" name="ocupatie" maxlength="200" required aria-describedby="err-ocupatie" /><p class="err" id="err-ocupatie"></p></div>
         <fieldset class="camp intervale">
-          <legend>Când îți e mai ușor să vorbim?</legend>
+          <legend>Când poți vorbi?</legend>
           <label><input type="checkbox" name="interval" value="Dimineața" /><span>Dimineața</span></label>
           <label><input type="checkbox" name="interval" value="La prânz" /><span>La prânz</span></label>
           <label><input type="checkbox" name="interval" value="După-amiaza" /><span>După-amiaza</span></label>
           <label><input type="checkbox" name="interval" value="Seara" /><span>Seara</span></label>
         </fieldset>
         <div class="hp" aria-hidden="true"><label for="website">Nu completa acest câmp</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off" /></div>
-        <div class="camp acord"><input type="checkbox" id="acord" name="acord" required aria-describedby="err-acord" /><label for="acord">Am citit <a href="privacy.html">Politica de confidențialitate</a> și sunt de acord să fiu contactat pentru programarea evaluării. *</label></div>
+        <div class="camp acord"><input type="checkbox" id="acord" name="acord" required aria-describedby="err-acord" /><label for="acord">Am citit <a href="privacy.html">Politica de confidențialitate</a> și sunt de acord să fiu contactat pentru stabilirea evaluării. *</label></div>
         <p class="err" id="err-acord"></p>
         <p class="err err-trimitere" id="err-trimitere" role="alert"></p>
-        <button type="submit" class="btn btn-coral btn-mare" data-cta data-ev="antreprenor_final">Programează evaluarea gratuită a afacerii tale</button>
+        <button type="submit" class="btn btn-coral btn-mare" data-cta data-ev="antreprenor_final">Trimite cererea de evaluare</button>
         <noscript><p class="caseta-intro">Formularul are nevoie de JavaScript. Scrie-ne la <a href="mailto:contact@dirijorai.com">contact@dirijorai.com</a>.</p></noscript>
       </form>
       <div class="reusita" id="reusita" role="status" tabindex="-1" hidden>
         <h3>Am primit cererea ta.</h3>
-        <p>Îți scriem ca să stabilim ora. Până atunci, notează trei lucruri pe care le-ai făcut săptămâna asta și pe care le-ar fi putut face altcineva.</p>
+        <p>Ora nu este încă stabilită. Te contactăm ca să o alegem. Până atunci, notează trei lucruri pe care le-ai făcut săptămâna asta și pe care le-ar fi putut face altcineva.</p>
       </div>
       <div class="calendar" id="calendar" hidden>
         <h3>Alege când vorbim</h3>
-        <a class="btn btn-coral btn-mare" href="#programare" data-programare data-cta data-ev="antreprenor_final">Programează evaluarea gratuită a afacerii tale</a>
+        <a class="btn btn-coral btn-mare" href="#programare" data-programare data-cta data-ev="antreprenor_calendar">Solicită evaluarea gratuită a afacerii tale</a>
         <p>Se deschide calendarul. Alegi ziua și ora.</p>
       </div>
     </div>
@@ -724,6 +806,10 @@
 </section>
 
 </main>
+
+<div class="bara-mobil" id="bara-mobil">
+  <a class="btn btn-coral" href="#programare" data-programare data-ev="antreprenor_mobil">Solicită evaluarea gratuită a afacerii tale</a>
+</div>
 
 <footer class="subsol on-petrol">
   <div class="wrap">
@@ -748,7 +834,7 @@
     </div>
     <p class="subsol-legal">© 2026 Entertain Show Events SRL. Toate drepturile rezervate.<br />CUI 34485580 · Șos. Pantelimon nr. 144, Sector 2, București<br />Date procesate conform Regulamentului UE 2016/679 (GDPR)</p>
     <div class="subsol-anpc">
-      <a href="https://anpc.ro/sal" target="_blank" rel="noopener"><img src="anpc.png" alt="ANPC" width="1280" height="600" loading="lazy" decoding="async" /></a>
+      <a href="https://anpc.ro/sal" target="_blank" rel="noopener"><img src="antreprenor/anpc.webp" alt="ANPC" width="205" height="96" loading="lazy" decoding="async" /></a>
       <a href="https://consumer-redress.ec.europa.eu/index_en?prefLang=ro" target="_blank" rel="noopener"><img src="litigii.png" alt="SOL Litigii" width="991" height="268" loading="lazy" decoding="async" /></a>
     </div>
   </div>

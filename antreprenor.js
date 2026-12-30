@@ -62,6 +62,26 @@ var CONFIG = {
       if (buton) buton.remove();
       lipsa.hidden = false;
     }
+    var praguri = [25, 50, 75, 100];
+    function progres(secunde, durata) {
+      if (!durata) return;
+      var p = 100 * secunde / durata;
+      while (praguri.length && p >= praguri[0]) ev('vsl_progres', {procent: praguri.shift()});
+    }
+    // API-ul YouTube se incarca doar de aici, adica dupa clicul pe play
+    function progresYouTube(cadruVideo) {
+      var ceas = null;
+      window.onYouTubeIframeAPIReady = function () {
+        var player = new window.YT.Player(cadruVideo, {events: {onStateChange: function (e) {
+          clearInterval(ceas);
+          if (e.data === 0) progres(1, 1);
+          if (e.data === 1) ceas = setInterval(function () { progres(player.getCurrentTime(), player.getDuration()); }, 1000);
+        }}});
+      };
+      var s = document.createElement('script');
+      s.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(s);
+    }
     function porneste(media) {
       var p = media.play();
       if (p && p.catch) p.catch(function () { /* raman controalele */ });
@@ -98,24 +118,20 @@ var CONFIG = {
         media.controls = true; media.preload = 'none'; media.playsInline = true;
         media.setAttribute('playsinline', '');
         media.poster = 'antreprenor/vsl-poster.webp';
-        var praguri = [25, 50, 75, 100];
-        var progres = function () {
-          if (!media.duration) return;
-          var p = media.ended ? 100 : 100 * media.currentTime / media.duration;
-          while (praguri.length && p >= praguri[0]) ev('vsl_progres', {procent: praguri.shift()});
-        };
-        media.addEventListener('timeupdate', progres);
-        media.addEventListener('ended', progres);
+        var urmareste = function () { progres(media.ended ? media.duration : media.currentTime, media.duration); };
+        media.addEventListener('timeupdate', urmareste);
+        media.addEventListener('ended', urmareste);
         media.addEventListener('error', indisponibil);
       } else {
         media = document.createElement('iframe');
-        media.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0';
+        media.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&rel=0&enablejsapi=1&origin=' + encodeURIComponent(location.origin);
         media.title = 'Prezentarea video';
         media.allow = 'autoplay; encrypted-media; picture-in-picture';
         media.allowFullscreen = true;
       }
       vsl.classList.add('porneste');
       cadru.appendChild(media);
+      if (!CONFIG.VSL_HLS) progresYouTube(media);
       buton.remove(); buton = null;
       media.focus();
       if (CONFIG.VSL_HLS) leaga(media);
@@ -136,23 +152,37 @@ var CONFIG = {
     obs.observe(calcul);
   })();
 
+  /* ---------- dovezi: detaliile RESET stau deschise pe desktop ---------- */
+  if (window.matchMedia('(min-width: 1061px)').matches) unu('.caz-mare .construit').open = true;
+
   /* ---------- cladirea ---------- */
   (function () {
     var sectiune = unu('#cladirea'), turn = unu('#turn'), camere = toate('.camera', turn), panouri = toate('.panou', sectiune);
     var bara = unu('#comanda'), corp = unu('.comanda-corp', bara), panouriBox = unu('.panouri', sectiune);
-    var start = unu('.comanda-start', bara), segmente = toate('.comanda-bare li', bara);
+    var start = unu('.comanda-start', bara), segmente = [], bare = unu('.comanda-bare', bara);
+    var radio = toate('input[name=firma]', sectiune), pasBox = unu('.comanda-pas', bara), eticheteNod = unu('.mesaj-punct em', turn);
     var panouTu = unu('#panou-tu', sectiune), urma = unu('.urma', turn), retur = unu('.retur', turn), returVarf = unu('.retur-varf', turn);
     var cabina = unu('.cabina', turn), punct = unu('.mesaj-punct', turn), ph = unu('.ph-camera', turn);
     var but = {};
     toate('.comanda-butoane button', bara).forEach(function (b) { but[b.getAttribute('data-actiune')] = b; });
-    var pasi = toate('.comanda-lista li', bara).map(function (li) {
-      return {
-        nod: li.getAttribute('data-nod'), nume: li.getAttribute('data-nume'),
-        text: unu('.t', li).textContent, preda: unu('.p', li).textContent,
-        oprit: li.getAttribute('data-oprit'), intors: li.hasAttribute('data-intors')
-      };
-    });
+    var firma = 'servicii', pasi = [];
+    function incarca(cheie) {
+      firma = cheie;
+      pasi = toate('.comanda-traseu[data-firma="' + cheie + '"] li', bara).map(function (li) {
+        var p = unu('.p', li);
+        return {
+          nod: li.getAttribute('data-nod'), nume: li.getAttribute('data-nume'),
+          text: unu('.t', li).textContent, preda: p ? p.textContent : '',
+          oprit: li.getAttribute('data-oprit'), intors: li.hasAttribute('data-intors')
+        };
+      });
+      bare.textContent = '';
+      bare.style.gridTemplateColumns = 'repeat(' + pasi.length + ',1fr)';
+      segmente = pasi.map(function () { return bare.appendChild(document.createElement('li')); });
+    }
     var idx = -1, merge = false, ceas = null;
+    var aleasa = radio.filter(function (r) { return r.checked; })[0];
+    incarca(aleasa ? aleasa.value : 'servicii');
 
     var camera = function (dp) { return unu('.camera[data-dp="' + dp + '"]', turn); };
     var spatiu = function (nod) { return nod === 'tu' ? ph : camera(nod); };
@@ -212,6 +242,7 @@ var CONFIG = {
     function misca(puncte, animat) {
       var muta = function (q) { return 'translate(' + q[0].toFixed(1) + 'px,' + q[1].toFixed(1) + 'px)'; };
       var sfarsit = puncte[puncte.length - 1];
+      eticheteNod.style.display = eticheteNod.textContent ? '' : 'none';
       if (punct.getAnimations) punct.getAnimations().forEach(function (a) { a.cancel(); });
       punct.style.transform = muta(sfarsit);
       if (!animat || !punct.animate || puncte.length < 2) return;
@@ -222,7 +253,7 @@ var CONFIG = {
       }
       if (!total) return;
       punct.animate(puncte.map(function (q, k) { return {transform: muta(q), offset: lung[k] / total}; }),
-        {duration: 1100, easing: 'ease-in-out'});
+        {duration: 1300, easing: 'ease-in-out'});
     }
 
     function pozitieCabina(nod) {
@@ -235,13 +266,16 @@ var CONFIG = {
       if (idx < 0) { pozitieCabina('tu'); return; }
       var p = pasi[idx], inainte = idx > 0 ? pasi[idx - 1] : null;
       var intoarcere = p.oprit ? drumIntors(p.nod, p.oprit) : p.intors ? drumIntors(inainte.nod, p.nod) : null;
-      var parcurs = p.intors ? intoarcere : inainte ? drum(inainte.nod, p.nod) : [ancora(p.nod)];
+      var parcurs = p.intors ? intoarcere : inainte && inainte.nod !== p.nod ? drum(inainte.nod, p.nod) : [ancora(p.nod)];
       if (intoarcere) {
         var b = intoarcere[3];
         retur.setAttribute('d', d(intoarcere));
         returVarf.setAttribute('d', d([[b[0] - 1, b[1] - 8], [b[0] + 11, b[1]], [b[0] - 1, b[1] + 8]]) + 'Z');
       }
-      if (!intoarcere && inainte) urma.setAttribute('d', d(parcurs));
+      if (!intoarcere && parcurs.length > 1) urma.setAttribute('d', d(parcurs));
+      /* ce se preda calatoreste cu punctul: textul pasului de dinainte */
+      var duce = inainte ? inainte.preda.replace(/^Predă: /, '').replace(/\.$/, '') : '';
+      eticheteNod.textContent = duce;
       /* cand textul e oprit, punctul sta la Calitate, iar intoarcerea e desenata; o parcurge la pasul urmator */
       misca(p.intors ? [intoarcere[0], intoarcere[1], intoarcere[2], [intoarcere[3][0] + 16, intoarcere[3][1]]] : parcurs, animat);
       pozitieCabina(p.nod);
@@ -251,6 +285,8 @@ var CONFIG = {
       idx = i;
       var p = pasi[i], ultim = i === pasi.length - 1;
       turn.classList.add('in-comanda');
+      turn.classList.toggle('aproba', ultim);
+      bara.classList.toggle('aproba', ultim);
       camere.concat([ph]).forEach(function (c) { c.classList.remove('activa', 'trecut', 'oprit', 'destinatie'); });
       pasi.slice(0, i).forEach(function (q) { if (q.nod !== 'tu') camera(q.nod).classList.add('trecut'); });
       var aici = spatiu(p.nod);
@@ -258,7 +294,7 @@ var CONFIG = {
       if (p.oprit) { aici.classList.add('oprit'); camera(p.oprit).classList.add('destinatie'); }
       bara.classList.toggle('oprita', !!p.oprit);
       unu('.pas-nr', bara).textContent = (i + 1) + ' din ' + pasi.length;
-      unu('.pas-nod', bara).textContent = p.nume + (p.nod === 'tu' ? '' : ' · ' + p.nod);
+      unu('.pas-nod', bara).textContent = p.nume;
       unu('.pas-text', bara).textContent = p.text;
       var preda = unu('.pas-preda', bara);
       preda.textContent = p.preda; preda.hidden = !p.preda;
@@ -279,7 +315,7 @@ var CONFIG = {
 
     /* camera in care se lucreaza ramane pe ecran, sub bara comenzii; nu tragem pagina daca vizitatorul a plecat */
     function urmareste(elemente) {
-      var t = turn.getBoundingClientRect(), jos = window.innerHeight - 10, sus = bara.getBoundingClientRect().height + 16;
+      var t = turn.getBoundingClientRect(), jos = window.innerHeight - 10, c = bara.getBoundingClientRect(), sus = Math.max(c.bottom, c.height - ascuns()) + 8;
       if (t.bottom < sus || t.top > jos) return;
       var cutii = elemente.map(function (e) { return e.getBoundingClientRect(); });
       var primul = Math.min.apply(null, cutii.map(function (r) { return r.top; }));
@@ -293,7 +329,7 @@ var CONFIG = {
     function programeaza() {
       clearTimeout(ceas);
       if (!merge || idx >= pasi.length - 1) return;
-      ceas = setTimeout(function () { arata(idx + 1); programeaza(); }, 3000);
+      ceas = setTimeout(function () { arata(idx + 1); programeaza(); }, 3400);
     }
     function porneste() {
       merge = !redus(); eticheta();
@@ -301,28 +337,47 @@ var CONFIG = {
       arata(0); programeaza();
     }
 
+    /* cat timp bara e lipita sus, selectorul de firma ramane deasupra ecranului; se vede la derulare in sus */
+    function ascuns() {
+      return bara.classList.contains('ruleaza') ? corp.offsetTop - 10 : 0;
+    }
+    function lipeste() {
+      var a = ascuns();
+      bara.style.top = a ? (4 - a) + 'px' : '';
+      unu('#comanda-loc', sectiune).style.scrollMarginTop = a ? (8 - a) + 'px' : '';
+    }
+    function laBara() { lipeste(); unu('#comanda-loc', sectiune).scrollIntoView({block: 'start', behavior: redus() ? 'auto' : 'smooth'}); }
+
     start.addEventListener('click', function () {
-      ev('cladire_comanda');
+      ev('cladire_comanda', {firma: firma});
       corp.hidden = false;
       bara.classList.add('ruleaza');
       porneste();
       panouriBox.style.top = (bara.offsetHeight + 20) + 'px';
-      bara.scrollIntoView({block: 'start', behavior: redus() ? 'auto' : 'smooth'});
+      laBara();
       (redus() ? but.inainte : but.pauza).focus({preventScroll: true});
     });
-    but.pauza.addEventListener('click', function () {
-      if (merge) { pauza(); return; }
-      merge = true; eticheta(); programeaza();
+    radio.forEach(function (r) {
+      r.addEventListener('change', function () {
+        pauza(); incarca(r.value);
+        ev('cladire_firma', {firma: firma});
+        if (idx >= 0) { porneste(); laBara(); }
+      });
     });
-    but.inapoi.addEventListener('click', function () { pauza(); if (idx > 0) arata(idx - 1); });
-    but.inainte.addEventListener('click', function () { pauza(); if (idx < pasi.length - 1) arata(idx + 1); });
-    but.iar.addEventListener('click', porneste);
+    var control = function (actiune) { ev('cladire_control', {actiune: actiune, firma: firma}); };
+    but.pauza.addEventListener('click', function () {
+      if (merge) { control('pauza'); pauza(); return; }
+      control('continua'); merge = true; eticheta(); programeaza();
+    });
+    but.inapoi.addEventListener('click', function () { control('inapoi'); pauza(); if (idx > 0) arata(idx - 1); });
+    but.inainte.addEventListener('click', function () { control('inainte'); pauza(); if (idx < pasi.length - 1) arata(idx + 1); });
+    but.iar.addEventListener('click', function () { control('reluare'); porneste(); laBara(); });
 
     var latime = 0;
     function reaseaza() {
       var w = turn.clientWidth;
       if (w === latime) return;
-      latime = w; deseneazaDrum(false);
+      latime = w; lipeste(); deseneazaDrum(false);
     }
     if (window.ResizeObserver) new ResizeObserver(reaseaza).observe(turn);
     else window.addEventListener('resize', reaseaza);
@@ -334,6 +389,12 @@ var CONFIG = {
     var form = unu('#evaluareForm'), reusita = unu('#reusita');
     if (calendar) { form.hidden = true; unu('#calendar').hidden = false; return; }
     var pornit = Date.now(), inceput = false;
+    try {
+      // conteaza doar ca exista raspunsuri salvate; continutul nu se citeste
+      if (Object.keys(localStorage).indexOf('dg_v2_raspunsuri') >= 0) {
+        unu('#diag-facut').hidden = false; unu('#diag-general').hidden = true;
+      }
+    } catch (_) { /* fara localStorage */ }
     var camp = function (id) { return document.getElementById(id); };
     var v = function (id) { return camp(id).value.trim(); };
     var buton = unu('button[type=submit]', form), eticheta = buton.textContent;
@@ -357,6 +418,7 @@ var CONFIG = {
       var primul = null;
       reguli.forEach(function (r) {
         eroare(r[0], r[1] ? '' : r[2]);
+        if (!r[1]) ev('formular_invalid', {camp: r[0]});   // doar numele campului, fara ce s-a scris
         if (!r[1] && !primul) primul = camp(r[0]);
       });
       if (primul) primul.focus();
@@ -405,11 +467,32 @@ var CONFIG = {
           if (new URLSearchParams(location.search).get('eroare') === '1') esec(); else gata();
           return;
         }
-        fetch('/api/formular', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(date)})
+        var oprire = window.AbortController ? new AbortController() : null;
+        var limita = oprire && setTimeout(function () { oprire.abort(); }, 15000);
+        fetch('/api/formular', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(date), signal: oprire ? oprire.signal : undefined})
           .then(function (r) { return r.json(); })
-          .then(function (j) { if (j && j.ok) gata(); else esec(); })
-          .catch(esec);
+          .then(function (j) { clearTimeout(limita); if (j && j.ok) gata(); else esec(); })
+          .catch(function () { clearTimeout(limita); esec(); });
       }, Math.max(0, 3000 - (Date.now() - pornit)));
+    });
+  })();
+
+  /* ---------- bara de actiune pe mobil ---------- */
+  (function () {
+    var bara = unu('#bara-mobil');
+    if (!window.IntersectionObserver) return;
+    var zone = [unu('#sus'), unu('#cladirea'), unu('#programare'), unu('.subsol')].concat(toate('main [data-cta]'));
+    var peEcran = new Set();
+    var obs = new IntersectionObserver(function (intrari) {
+      intrari.forEach(function (i) { if (i.isIntersecting) peEcran.add(i.target); else peEcran.delete(i.target); });
+      bara.classList.toggle('vizibila', !peEcran.size);
+    }, {rootMargin: '-64px 0px 0px 0px'});   // cativa pixeli ramasi din hero nu o tin ascunsa
+    zone.forEach(function (z) { obs.observe(z); });
+    // focusul de la tastatura nu ramane sub bara
+    document.addEventListener('focusin', function (e) {
+      if (!bara.classList.contains('vizibila') || !bara.offsetHeight || bara.contains(e.target)) return;   // pe desktop bara nu exista
+      var sub = e.target.getBoundingClientRect().bottom - bara.getBoundingClientRect().top;
+      if (sub > 0) window.scrollBy(0, sub + 8);
     });
   })();
 })();

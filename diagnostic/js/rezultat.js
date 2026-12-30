@@ -191,6 +191,65 @@
     return c;
   }
 
+  /* ---------- drumul clientului: cele 8 usi si clientul la usa principala ---------- */
+  function svg(tag, atr, parinte) {
+    var e = root.document.createElementNS('http://www.w3.org/2000/svg', tag), k;
+    for (k in atr) { e.setAttribute(k, atr[k]); }
+    if (parinte) { parinte.appendChild(e); }
+    return e;
+  }
+  // coloane: 4 pe telefon (doua randuri), 8 pe ecran lat; k = -1 cand toate usile merg
+  function drumSvg(usi, k, coloane, cls) {
+    var CL = root.DG.client, pas = coloane === 4 ? 88 : 118, W = coloane * pas + (coloane === 4 ? 16 : 40), rand = 148;
+    var s = svg('svg', { viewBox: '0 0 ' + W + ' ' + (Math.ceil(usi.length / coloane) * rand - 10), 'class': cls, 'aria-hidden': 'true', focusable: 'false' });
+    var tinta = k < 0 ? usi.length - 1 : k, randTinta = Math.floor(tinta / coloane), w = 46, hh = 72;
+    function cx(i) { return 4 + (i % coloane) * pas + pas / 2; }
+    function podea(i) { return Math.floor(i / coloane) * rand + 86; }
+    var omX = k < 0 ? cx(tinta) + w / 2 + 13 : cx(tinta) - w / 2 + 3;
+    var tot = 'M4 ' + podea(0), mers = 'M4 ' + podea(0), r;
+    for (r = 0; r * coloane < usi.length; r++) {
+      var y = r * rand + 86, dr = W - 6;
+      if (r) { var leg = 'V' + (y - 25 - 62) + 'H4V' + y; tot += leg; if (r <= randTinta) { mers += leg; } }
+      tot += 'H' + dr;
+      if (r < randTinta) { mers += 'H' + dr; }
+      if (r === randTinta) { mers += 'H' + omX; }
+    }
+    svg('path', { d: tot, 'class': 'rzv-drum' }, s);
+    svg('path', { d: mers, 'class': 'rzv-drum-mers', pathLength: '100' }, s);
+    usi.forEach(function (u, i) {
+      var x = cx(i) - w / 2, b = podea(i), y = b - hh, g = svg('g', { 'class': 'rzv-usa u-' + u.stare + (i === k ? ' oprit' : ''), 'data-scena': u.id }, s);
+      if (i === k) { svg('rect', { x: cx(i) - pas / 2 + 2, y: y - 9, width: pas - 4, height: hh + 49, rx: 10, 'class': 'rzv-usa-aici' }, g); }
+      svg('rect', { x: x, y: y, width: w, height: hh, 'class': 'rzv-toc' }, g);
+      if (u.stare === 'merge') { svg('polygon', { points: [x, y, x + 13, y + 9, x + 13, b - 6, x, b].join(' '), 'class': 'rzv-canat' }, g); }
+      else if (u.stare === 'scapa') {
+        svg('rect', { x: x, y: y, width: w * 0.68, height: hh, 'class': 'rzv-canat' }, g);
+        svg('circle', { cx: x + w * 0.56, cy: y + hh * 0.55, r: 2.4, 'class': 'rzv-maner' }, g);
+      }
+      svg('text', { x: cx(i), y: b + 18, 'class': 'rzv-usa-nume' }, g).textContent = u.nume;
+      svg('text', { x: cx(i), y: b + 34, 'class': 'rzv-usa-stare' }, g).textContent = CL.STARE[u.stare];
+    });
+    var om = svg('g', { 'class': 'rzv-om' }, s), baza = podea(tinta) - 1;
+    svg('circle', { cx: omX, cy: baza - 37, r: 8, 'class': 'rzv-om-forma' }, om);
+    svg('path', { d: 'M' + (omX - 12) + ' ' + baza + 'v-15a12 12 0 0 1 24 0v15z', 'class': 'rzv-om-forma' }, om);
+    return s;
+  }
+  function drumClient(usi, principala) {
+    var CL = root.DG.client, k = principala ? CL.IDS.indexOf(principala.id) : -1;
+    var spus = CL.T.serie + '. ' + usi.map(function (u) { return u.nume + ': ușa ' + CL.STARE[u.stare]; }).join('. ') + '. ' +
+      (principala ? 'Clientul s-a oprit la: ' + principala.nume + '.' : CL.T.toate);
+    var box = h('div', { class: 'rzv-traseu', role: 'img', 'aria-label': spus });
+    box.appendChild(drumSvg(usi, k, 4, 'rzv-traseu-mic'));
+    box.appendChild(drumSvg(usi, k, 8, 'rzv-traseu-lat'));
+    // animatia porneste cand desenul ajunge pe ecran; la prefers-reduced-motion nu exista (vezi rezultat.css)
+    if (root.IntersectionObserver) {
+      var o = new root.IntersectionObserver(function (l) {
+        if (l.some(function (x) { return x.isIntersecting; })) { box.classList.add('porneste'); o.disconnect(); }
+      }, { threshold: 0.35 });
+      o.observe(box);
+    }
+    return box;
+  }
+
   /* ---------- DOM ---------- */
   function h(tag, atr) {
     var e = root.document.createElement(tag), k;
@@ -422,6 +481,7 @@
     var cl = S.client;
     if (cl) {
       var CL = root.DG.client, X0 = CL.T, sc = sectiune('client', X0.titlu);
+      if (S.usi && S.usi.length === CL.IDS.length) { sc.appendChild(drumClient(S.usi, cl.principala)); }
       if (cl.toate) { sc.appendChild(p('rzv-usa-toate', X0.toate)); }
       else {
         var u = cl.principala;

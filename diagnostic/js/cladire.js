@@ -112,13 +112,20 @@
     function mijloc(o) { return o == null ? 0 : typeof o === 'number' ? o : o.mid || 0; }
     function areDate() { return !!(S && S.activitati && S.activitati.length); }
 
+    function usiPe(e) { return ((S && S.usi) || []).filter(function (u) { return u.etaj === e.nivel; }); }
+    // etaj fara nicio activitate, dar cu scene raspunse
+    function doarUsi(e) { return e.stare !== 'masurat' && e.stare !== 'identificat' && usiPe(e).length > 0; }
     function textStare(e) {
+      var l = usiPe(e), u = l.length ? DG.client.textUsi(l) : '';
+      if (doarUsi(e)) { return u; }
       var t = [STARE[e.stare] || STARE.gol];
       if (e.stare === 'masurat') { t = [ore('etaje', e.nivel, e.ore) || 'Măsurat']; }
       if ((e.stare === 'masurat' || e.stare === 'identificat') && e.implicare) { t.push(IMPL[e.implicare] || IMPL.neconfirmat); }
+      if (u) { t.push(u); }
       return t.join(' · ');
     }
     function stareIntreaga(e) {
+      if (doarUsi(e)) { return textStare(e); }
       var nume = STARE[e.stare] || STARE.gol, t = textStare(e);
       return t.indexOf(nume) === 0 ? t : nume + ' · ' + t;
     }
@@ -458,7 +465,10 @@
 
       var NESPUS = 'Nu ne-ai spus despre el, așa că nu presupunem nimic. Asta nu înseamnă că firma ta nu are nevoie de el.';
       var gol = { gol: 'Aici apare doar ce confirmi în diagnostic.', neanalizat: NESPUS, in_afara_analizei: NESPUS }[stare];
+      var aici = usiPe(e);
+      if (doarUsi(e)) { gol = undefined; }
       if (gol) { panou.appendChild(h('p', 'dgc-lipsa', gol)); }
+      if (aici.length) { sectiune(panou, DG.client.T.usi, aici.map(function (u) { return u.nume + ': ' + DG.client.STARE[u.stare]; }), ''); }
       if (act.length) {
         var z = h('div', 'dgc-sec'); z.appendChild(h('h5', null, 'Activități'));
         var u = h('ul', 'dgc-act');
@@ -470,7 +480,7 @@
         z.appendChild(u); panou.appendChild(z);
       }
       var bl = (e.blocaje || []).map(function (b) { return textBlocaj(S, b); });
-      if (bl.length || !gol) { sectiune(panou, 'Blocaje', bl, 'Nu ai bifat niciun blocaj aici.'); }
+      if (bl.length || (!gol && !doarUsi(e))) { sectiune(panou, 'Blocaje', bl, 'Nu ai bifat niciun blocaj aici.'); }
       if (vedere !== 'sisteme' || !act.length) { return; }
       var preia = [], om = [];
       act.forEach(function (a) { preia = preia.concat(a.preia || []); om = om.concat(a.ramane_om || []); });
@@ -509,7 +519,7 @@
       radacina.setAttribute('data-vedere', vedere);
       capul();
       stanga.textContent = '';
-      var total = compact ? Math.min(156, Math.round(latime * 0.46)) : latime >= 900 ? Math.min(500, Math.round((latime - 340) * 0.64)) : latime >= 600 ? Math.round(latime * 0.57) : Math.round(latime * 0.44);
+      var total = compact ? Math.min(156, Math.round(latime * 0.46)) : latime >= 900 ? Math.min(500, Math.round((latime - 340) * 0.64)) : latime >= 600 ? Math.round(latime * 0.57) : Math.round(latime * (S && S.usi && S.usi.length ? 0.36 : 0.44)); /* cu usi, textul are nevoie de loc */
       var G = geometrie(total);
       stanga.appendChild(cladireSvg(G));
       if (compact) { stanga.appendChild(comenziCompacte()); }
@@ -522,6 +532,16 @@
         col.insertBefore(antet, col.firstChild);
         col.style.setProperty('--rand', G.p + 'px');
         stanga.appendChild(col);
+        /* starea usilor lungeste textul: randurile si etajele din desen cresc impreuna, cat cere cel mai inalt rand */
+        if (S && S.usi && S.usi.length) {
+          var cere = 0;
+          Array.prototype.forEach.call(col.querySelectorAll('.dgc-rand'), function (r) { cere = Math.max(cere, r.querySelector('.dgc-text').offsetHeight + 6); });
+          if (cere + 2 > G.p) {
+            G.p = cere + 2;
+            stanga.replaceChild(cladireSvg(G), stanga.firstChild);
+            col.style.setProperty('--rand', G.p + 'px');
+          }
+        }
       }
       panoul(); legendaDesen();
       if (usi && !compact) { legenda.appendChild(listaUsi()); }

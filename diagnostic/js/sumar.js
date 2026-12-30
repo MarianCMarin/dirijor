@@ -479,6 +479,7 @@
       dorinta: DORINTE.indexOf(a.dorinta) >= 0 ? a.dorinta : null,
       vreau: a.vreau || null,
       client: CL.rezumat(a), // doar texte; nicio ora sau suma din scene
+      usi: CL.usi(a).filter(function (x) { return x.stare; }).map(function (x) { return { id: x.id, nume: x.nume, etaj: x.etaj, stare: x.stare }; }),
       vreau_alt: a.vreau === 'altceva' && a.vreau_alt ? String(a.vreau_alt).replace(/\s+/g, ' ').trim().slice(0, 120) : '',
       simulare: calcSimulare(sector, etaje),
       implementare: prima.impl,

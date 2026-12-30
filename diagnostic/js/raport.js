@@ -319,13 +319,16 @@
   }
 
   function sCladire(m) {
-    var rows = m.S.etaje.slice().reverse().filter(function (e) { return e.activitati.length || e.blocaje.length; }).map(function (e) {
+    function usiPe(e) { return (m.S.usi || []).filter(function (u) { return u.etaj === e.nivel; }); }
+    function atins(e) { return e.activitati.length || e.blocaje.length || usiPe(e).length; }
+    var rows = m.S.etaje.slice().reverse().filter(atins).map(function (e) {
       var st = [];
       if (e.activitati.length) { st.push(e.activitati.map(function (id) { return activitate(m, id).nume; }).join(', ')); }
-      var h = m.F.ore && e.nivel in m.F.ore.etaje ? ore(m.F.ore.etaje[e.nivel]) : (e.activitati.length ? 'fără ore' : 'nu ne-ai spus despre el');
-      return [e.nume, st.join('') || '-', h, e.etapa ? (e.etapa === 1 ? 'prima zonă' : 'etapa ' + e.etapa) : '-'];
+      if (usiPe(e).length) { st.push(CL.textUsi(usiPe(e))); }
+      var h = m.F.ore && e.nivel in m.F.ore.etaje ? ore(m.F.ore.etaje[e.nivel]) : (e.activitati.length || usiPe(e).length ? 'fără ore' : 'nu ne-ai spus despre el');
+      return [e.nume, st.join('; ') || '-', h, e.etapa ? (e.etapa === 1 ? 'prima zonă' : 'etapa ' + e.etapa) : '-'];
     });
-    var alt = m.S.etaje.filter(function (e) { return !e.activitati.length && !e.blocaje.length; }).map(function (e) { return e.nume; });
+    var alt = m.S.etaje.filter(function (e) { return !atins(e); }).map(function (e) { return e.nume; });
     return sec('cladire', '<div data-cladire></div>' + (rows.length ? tabel('Etajele atinse de răspunsurile tale', ['Etaj', 'Activități', 'Ore pe lună', 'Când'], rows) : p('Nu ai ales încă activități.')) +
       (alt.length ? p('Nu ne-ai spus despre: ' + alt.join(', ') + '.', 'rg-mic') : ''));
   }

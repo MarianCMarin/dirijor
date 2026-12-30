@@ -35,8 +35,18 @@
     var r = raspunsuri(a);
     return lista(a && a.sector, a && a.marime).map(function (s) {
       var v = s.variante.filter(function (x) { return x.v === r[s.id]; })[0];
-      return { id: s.id, nume: s.nume, titlu: s.titlu, etaj: s.etaj, usa: s.usa, reparatie: s.reparatie, stare: v ? v.stare : null, raspuns: v ? v.eticheta : '' };
+      return { id: s.id, nume: s.nume, titlu: s.titlu, etaj: s.etaj, usa: (v && v.usa) || s.usa, reparatie: (v && v.reparatie) || s.reparatie, stare: v ? v.stare : null, raspuns: v ? v.eticheta : '' };
     });
+  }
+  // starea usilor in cuvinte: «2 uși deschise, 1 întredeschisă»
+  var MULTE = { merge: 'deschise', scapa: 'întredeschise', nevazut: 'neluminate' };
+  function textUsi(l) {
+    var out = [];
+    ['merge', 'scapa', 'nevazut'].forEach(function (st) {
+      var n = l.filter(function (x) { return x.stare === st; }).length;
+      if (n) out.push(n + ' ' + (out.length ? '' : (n === 1 ? 'ușă ' : 'uși ')) + (n === 1 ? STARE[st] : MULTE[st]));
+    });
+    return out.join(', ');
   }
   // intai «scapa», apoi «nevazut»; in fiecare grup, ordinea scenelor
   function pierderi(a) {
@@ -61,7 +71,7 @@
     }).filter(Boolean).join('; ') + (c.oprit ? '; l-a oprit: ' + OPRIT[c.oprit] : '');
   }
 
-  var client = { IDS: IDS, NUME: NUME, STARE: STARE, OPRIT: OPRIT, T: T, VALORI: VALORI, lista: lista, valid: valid, usi: usi, complet: complet, pierderi: pierderi, gata: gata, rezumat: rezumat, textScurt: textScurt };
+  var client = { IDS: IDS, NUME: NUME, STARE: STARE, OPRIT: OPRIT, T: T, VALORI: VALORI, lista: lista, valid: valid, usi: usi, textUsi: textUsi, complet: complet, pierderi: pierderi, gata: gata, rezumat: rezumat, textScurt: textScurt };
   root.DG = root.DG || {};
   root.DG.client = client;
   if (node) module.exports = client;

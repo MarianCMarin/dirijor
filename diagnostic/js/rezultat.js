@@ -175,7 +175,7 @@
     H.sari_precizie = T.hero.sari_precizie;
     return {
       afisare: f, hero: H, timp: timp(S, f, a), blocaje: blocaje(S), dependenta: dependenta(S), fir: T.fir,
-      cladire: T.cladire, simulare: simulare(S), prima: prima(S, f, a), dorinta: dorinta(S, f),
+      cladire: T.cladire, simulare: simulare(S), prima: prima(S, f, a), dorinta: dorinta(S, f), vreau: (node ? require('./continut.js') : root.DG.continut).vreauFraze(S, !!(f.recuperabil && f.recuperabil.mic)),
       final: { titlu: T.final.titlu, plan: mic || S.prima.tip !== 'automatizare' ? T.final.plan_mic : T.final.plan, cta: T.cta, discutie_titlu: T.final.discutie_titlu, discutie: discutie(S, f), discutie_buton: T.final.discutie_buton }
     };
   }
@@ -498,10 +498,17 @@
     if (pr.departament) { li.appendChild(p('rzv-dep', pr.departament)); }
     pr.motive.forEach(function (x) { li.appendChild(p(null, x)); });
     li.appendChild(h('div', { class: 'rzv-coloane' }, pr.liste.map(function (g) { return h('div', null, h('h4', { text: g.titlu }), lista(null, g.lista)); })));
+    var vr = m.vreau;
+    if (vr && !dr) {
+      li = pasFir('dorit', F.dorit);
+      li.appendChild(p('rzv-vreau', vr.ales));
+      li.appendChild(p(null, vr.timp));
+    }
     if (dr) {
       li = pasFir('dorit', F.dorit);
       li.appendChild(h('h3', { text: dr.text }));
       li.appendChild(p(null, dr.fraza));
+      if (vr) { li.appendChild(p('rzv-vreau', vr.ales)); li.appendChild(p(null, vr.timp)); }
       if (dr.cta && !deblocat) {
         var locD = h('div', { class: 'rzv-loc' });
         li.appendChild(cta('jos', locD, dr.cta, 'btn-line'));

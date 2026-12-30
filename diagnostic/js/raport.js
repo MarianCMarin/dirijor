@@ -146,6 +146,8 @@
     else { out.push('Estimăm că s-ar putea recupera ' + cuInterval(textRecuperabil(m), intRecuperabil(m)) + ', după ce scădem verificarea și întreținerea.'); }
     out.push('De unde merită să începi: ' + punct(titluPrima(m)));
     if (m.S.prima.departament) { out.push('Departamentul recomandat: ' + punct(m.S.prima.departament.nume)); }
+    var vr = K.vreauFraze(m.S, !!(m.F.recuperabil && m.F.recuperabil.mic));
+    if (vr) { out.push(vr.ales, vr.timp); }
     return out;
   }
 

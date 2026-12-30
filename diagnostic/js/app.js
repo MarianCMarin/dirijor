@@ -182,7 +182,7 @@
   function schimba(pas) { st.editare = true; mergi(pas, { act: 0 }); }
 
   /* ---------------------------------------------------------------- desenare */
-  var ECRANE = { sector: ecranUnic, marime: ecranUnic, activitati: ecranActivitati, ore: ecranOre, act: ecranAct, greseli: ecranMultiplu, opriri: ecranMultiplu, dorinta: ecranUnic };
+  var ECRANE = { sector: ecranUnic, marime: ecranUnic, activitati: ecranActivitati, ore: ecranOre, act: ecranAct, greseli: ecranMultiplu, opriri: ecranMultiplu, vreau: ecranUnic, dorinta: ecranUnic };
   function deseneaza() {
     var id = st.ecran, i = indexPas(id), rez = id === 'rezultat';
     document.body.className = 'dg-' + (id === 'start' ? 'start' : (rez ? 'rezultat' : 'flux'));
@@ -279,17 +279,32 @@
     mergi('sector');
   }
 
-  /* ---- o singura alegere: domeniu, echipa, dorinta */
+  /* ---- o singura alegere: domeniu, echipa, vreau, dorinta */
   function ecranUnic(pas) {
     var d, cheie = pas;
     if (pas === 'sector') d = F.descriere({ tip: 'domenii' }, {});
     else if (pas === 'marime') d = F.descriere({ tip: 'q', cheie: 'marime' }, a);
+    else if (pas === 'vreau') d = { titlu: T.q_vreau, ajutor: T.aj_vreau, optiuni: F.VREAU.map(function (v) { return { v: v, eticheta: T.vreau[v] }; }) };
     else d = { titlu: T.q_dorinta, ajutor: T.aj_dorinta, optiuni: F.DORINTE.map(function (v) { return { v: v, eticheta: T.dorinta[v] }; }) };
     var grup = h('div', { class: 'opt-lista' + (d.optiuni.length > 7 ? ' opt-2col' : ''), role: 'radiogroup', 'aria-labelledby': 'q-titlu' });
+    var libBloc = null, camp = null, buton = null;
+    if (pas === 'vreau') { // «altceva» nu trece singur mai departe: are un camp optional si «Continua»
+      camp = h('input', { type: 'text', id: 'f-vreau', class: 'camp-in', maxlength: String(F.VREAU_MAX), autocomplete: 'off', value: a.vreau_alt || null, 'aria-describedby': 'd-vreau' });
+      camp.addEventListener('input', function () { raspunde('vreau_alt', camp.value); });
+      buton = butonContinua();
+      libBloc = h('div', { class: 'alta-bloc' }, h('label', { for: 'f-vreau', class: 'alta-et', text: T.vreau.altceva }), camp,
+        h('p', { class: 'alta-ajutor', id: 'd-vreau', text: T.vreau_nota }));
+      libBloc.hidden = buton.hidden = a.vreau !== 'altceva';
+    }
     var alege = function (v) {
       raspunde(cheie, v);
       marcheaza(grup, function (x) { return x === v; });
       clearTimeout(st.timer);
+      if (libBloc) {
+        libBloc.hidden = buton.hidden = v !== 'altceva';
+        if (v === 'altceva') { camp.focus(); return; }
+        camp.value = '';
+      }
       st.timer = setTimeout(urmator, reduse ? 80 : 260);
     };
     d.optiuni.forEach(function (o, n) {
@@ -298,7 +313,7 @@
       if (inp.checked) inp.addEventListener('click', function () { alege(o.v); }); // realegerea aceluiasi raspuns merge inainte
       grup.appendChild(lb);
     });
-    return sectiune(pas, '', antet(d.titlu, d.ajutor), grup, deCe(d.de_ce), h('div', { class: 'q-nav' }, h('p', { class: 'taste', text: U.taste })));
+    return sectiune(pas, '', antet(d.titlu, d.ajutor), grup, libBloc, deCe(d.de_ce), h('div', { class: 'q-nav' }, buton, h('p', { class: 'taste', text: U.taste })));
   }
 
   /* ---- activitati: cele ale domeniului, «Alte activitati» si una scrisa liber; cel mult 4 */
@@ -457,7 +472,7 @@
     if (ev.key === 'Enter') {
       if (!inCamp && t && /^(BUTTON|A|SUMMARY)$/.test(t.tagName)) return;
       var b = $('btn-continua');
-      if (b && !b.disabled) { ev.preventDefault(); urmator(); }
+      if (b && !b.disabled && !b.hidden) { ev.preventDefault(); urmator(); }
       return;
     }
     if (inCamp || !/^[0-9]$/.test(ev.key)) return;

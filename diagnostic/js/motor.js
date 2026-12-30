@@ -1691,6 +1691,7 @@
   var OPT_LISTA = { idei: 'idei', frane: 'frane', extern: 'extern' };
   var OPT_NUMAR = { tarif_eu: 100000, tarif_om: 100000, pierdute10: 10, val_client: 10000000 };
   var ACT_MAX = 9;
+  var VREAU = ['promovare', 'calitate', 'furnizori', 'extindere', 'fonduri', 'lansare', 'clienti', 'oameni', 'altceva'];
 
   function esteRaspunsV3(x) {
     return !!x && typeof x === 'object' && !x.procese && !x.det && !!(x.activitati || x.ore_act || x.cine_act || x.dorinta);
@@ -1720,6 +1721,7 @@
       if (l.length) { o[x[0]] = l; }
     });
     if (DORINTE.indexOf(a.dorinta) >= 0) { o.dz = a.dorinta; }
+    if (VREAU.indexOf(a.vreau) >= 0) { o.vr = a.vreau; } // doar alegerea; textul liber nu intra in link
     var opt = {};
     Object.keys(OPT_SCALAR).forEach(function (k) { if (L[OPT_SCALAR[k]].indexOf(a[k]) >= 0) { opt[k] = a[k]; } });
     Object.keys(OPT_LISTA).forEach(function (k) { var l = (Array.isArray(a[k]) ? a[k] : []).filter(function (v) { return L[OPT_LISTA[k]].indexOf(v) >= 0; }); if (l.length) { opt[k] = l; } });
@@ -1739,7 +1741,7 @@
       return v.slice();
     }
     var a = { activitati: [], ore_act: {}, cine_act: {}, pondere_act: {}, mod_act: {}, incidente: [], opriri: [] };
-    Object.keys(o).forEach(function (k) { if (['v', 's', 'm', 'ac', 'oa', 'cn', 'pd', 'md', 'in', 'op', 'dz', 'opt', 'lv'].indexOf(k) < 0) { rau(k, 'cheie_necunoscuta'); } });
+    Object.keys(o).forEach(function (k) { if (['v', 's', 'm', 'ac', 'oa', 'cn', 'pd', 'md', 'in', 'op', 'dz', 'vr', 'opt', 'lv'].indexOf(k) < 0) { rau(k, 'cheie_necunoscuta'); } });
     if (o.s !== undefined) { if (L.sectoare.indexOf(o.s) >= 0) { a.sector = o.s; } else { rau('s'); } }
     if (o.m !== undefined) { if (L.marimi.indexOf(o.m) >= 0) { a.marime = o.m; } else { rau('m'); } }
     if (o.ac !== undefined) {
@@ -1761,6 +1763,7 @@
     if (o['in'] !== undefined) { a.incidente = listaDin(o['in'], L.incidente, 'in'); }
     if (o.op !== undefined) { a.opriri = listaDin(o.op, L.opriri, 'op'); }
     if (o.dz !== undefined) { if (DORINTE.indexOf(o.dz) >= 0) { a.dorinta = o.dz; } else { rau('dz'); } }
+    if (o.vr !== undefined) { if (VREAU.indexOf(o.vr) >= 0) { a.vreau = o.vr; } else { rau('vr'); } }
     if (o.opt !== undefined) {
       if (!obi(o.opt)) { rau('opt', 'nu_obiect'); }
       else {

@@ -6160,6 +6160,19 @@
     }));
   };
 
+  // Ce a ales la «vreau», la persoana a doua, plus locul de unde isi poate face timp. null = intrebare nepusa.
+  // `mic`: castigul din automatizare e prea mic ca sa numim un proces.
+  continut.vreauFraze = function (S, mic) {
+    var X = continut.ui.v3.vreau_rezultat;
+    if (!S.vreau || !(S.vreau === 'altceva' || X[S.vreau])) return null;
+    var ales = S.vreau !== 'altceva' ? X.ales.replace('{x}', function () { return X[S.vreau]; })
+      : (S.vreau_alt ? X.scris.replace('{x}', function () { return S.vreau_alt; }) : X.altceva);
+    var p = !mic && S.prima.tip === 'automatizare' ? S.activitati.filter(function (x) { return x.id === S.prima.id; })[0] : null;
+    var nume = p ? String(p.nume) : '';
+    if (nume && !/[A-ZĂÂÎȘȚ]/.test(nume.split(' ')[0].slice(1))) nume = nume.charAt(0).toLowerCase() + nume.slice(1);
+    return { ales: ales, timp: nume ? X.cu.replace('{proces}', function () { return nume; }) : X.fara };
+  };
+
   // Acordul numeralului cu substantivul: «1 ore» -> «o oră», «20 ore» -> «20 de ore», «2 de ore» -> «2 ore».
   // La interval (3-20 ore) conteaza ultimul numar. Locurile {x} nefilate raman neatinse.
   var UNITATI = { ore: ['ore', 'o oră', 'f'], 'oră': ['ore', 'o oră', 'f'], zile: ['zile', 'o zi', 'f'], zi: ['zile', 'o zi', 'f'],
@@ -6509,6 +6522,35 @@
       "nustiu": "Nu știu"
     },
     "memento": "La final, răspunsurile tale se adună într-un plan pentru firma ta.",
+    "q_vreau": "Ce ai vrea să faci pentru afacerea ta, dar nu ai timp?",
+    "aj_vreau": "Alege ce contează cel mai mult acum.",
+    "vreau": {
+      "promovare": "Să mă promovez mai mult",
+      "calitate": "Să cresc calitatea produsului sau a serviciului meu",
+      "furnizori": "Să găsesc alți furnizori",
+      "extindere": "Să mă extind",
+      "fonduri": "Să atrag fonduri",
+      "lansare": "Să lansez un produs sau un serviciu nou",
+      "clienti": "Să mă ocup mai bine de clienții pe care îi am",
+      "oameni": "Să găsesc și să formez oameni buni",
+      "altceva": "Altceva: scriu eu"
+    },
+    "vreau_nota": "Ajunge la noi doar dacă ceri planul.",
+    "vreau_rezultat": {
+      "promovare": "să te promovezi mai mult",
+      "calitate": "să crești calitatea produsului sau a serviciului tău",
+      "furnizori": "să găsești alți furnizori",
+      "extindere": "să te extinzi",
+      "fonduri": "să atragi fonduri",
+      "lansare": "să lansezi un produs sau un serviciu nou",
+      "clienti": "să te ocupi mai bine de clienții pe care îi ai",
+      "oameni": "să găsești și să formezi oameni buni",
+      "ales": "Pentru afacerea ta ai vrea {x}.",
+      "scris": "Pentru afacerea ta ai scris: „{x}”.",
+      "altceva": "Pentru afacerea ta ai ales altceva decât variantele din listă.",
+      "cu": "Primul loc de unde îți poți face timp: {proces}.",
+      "fara": "Întâi aflăm ce îți ocupă timpul de care ai nevoie."
+    },
     "q_dorinta": "Dacă ai putea recupera 10 ore în fiecare săptămână, ce ai face cu ele?",
     "aj_dorinta": "Alege ce contează cel mai mult acum.",
     "dorinta": {

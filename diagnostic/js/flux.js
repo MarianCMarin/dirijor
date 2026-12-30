@@ -1,5 +1,5 @@
 /* flux.js - fluxul v3 al diagnosticului, fara DOM (contract: docs/07_arhitectura_v3.md, sectiunile 1, 2, 10).
-   8 pasi: sector, marime, activitati, ore, act, greseli, opriri, dorinta. Raspunsurile sunt in obiectul `a`.
+   9 pasi: sector, marime, activitati, ore, act, greseli, opriri, vreau, dorinta. Raspunsurile sunt in obiectul `a`.
    API v3: PASI, ecrane, aplica, valid, primulPas, salveaza, incarca, migreaza.
    VECHI (catreR, dinR, aplicaScurt, poveste, optionale, descriere pe «q/proces/combo»): folosite inca de
    rezultat.js, raport.js si testele lor; se sterg cand acestea trec pe `Sumar`. Script clasic: window.DG.flux si module.exports. */
@@ -192,7 +192,7 @@
   }
 
   /* ---- v3: pasi, raspunsuri, ramificatii */
-  var PASI = ['sector', 'marime', 'activitati', 'ore', 'act', 'greseli', 'opriri', 'dorinta'];
+  var PASI = ['sector', 'marime', 'activitati', 'ore', 'act', 'greseli', 'opriri', 'vreau', 'dorinta'];
   var IN_ORICE_DOMENIU = ['f_clipuri', 'r_concurenta'];
   var MARIMI = ['1', '2-5', '6-10', '11-20', '21-50', '51-250', '250+'];
   var ORE_V = ['1', '2-5', '5-10', '10-20', '20+', 'nustiu'];
@@ -201,6 +201,8 @@
   var PONDERE_V = [0.25, 0.5, 0.75, 'nustiu'];
   var MOD_V = ['manual', 'partial', 'auto', 'nustiu'];
   var DORINTE = ['familie', 'dezvoltare', 'clienti', 'presiune', 'vacanta', 'venit_nou'];
+  var VREAU = ['promovare', 'calitate', 'furnizori', 'extindere', 'fonduri', 'lansare', 'clienti', 'oameni', 'altceva'];
+  var VREAU_MAX = 120; // textul liber de la «altceva»: ramane in browser si in mesajul cererii
   var PE_ACTIVITATE = ['ore_act', 'cine_act', 'pondere_act', 'mod_act'];
 
   function sectorValid(s) { return !!(s && C.sectoare[s]); }
@@ -255,6 +257,12 @@
     } else if (cheie === 'alta') {
       var t = alta({ alta: v });
       if (t) a.alta = t; else delete a.alta;
+    } else if (cheie === 'vreau') {
+      if (VREAU.indexOf(v) >= 0) a.vreau = v; else delete a.vreau;
+      if (a.vreau !== 'altceva') delete a.vreau_alt;
+    } else if (cheie === 'vreau_alt') {
+      var lib = String(v == null ? '' : v).slice(0, VREAU_MAX);
+      if (lib.trim()) a.vreau_alt = lib; else delete a.vreau_alt;
     } else if (v === undefined || v === null || v === '') delete a[cheie];
     else a[cheie] = v;
     return a;
@@ -280,6 +288,7 @@
     if (pas === 'act') return act.length > 0 && act.every(function (id) { return actGata(a, id); });
     if (pas === 'greseli') return arr(a.incidente).length > 0;
     if (pas === 'opriri') return arr(a.opriri).length > 0;
+    if (pas === 'vreau') return VREAU.indexOf(a.vreau) >= 0;
     if (pas === 'dorinta') return DORINTE.indexOf(a.dorinta) >= 0;
     return true;
   }
@@ -290,8 +299,8 @@
     for (var i = 0; i < act.length; i++) if (!actGata(a, act[i])) return i;
     return 0;
   }
-  var TIP_PAS = { sector: 'unic', marime: 'unic', activitati: 'activitati', ore: 'ore', act: 'act', greseli: 'multiplu', opriri: 'multiplu', dorinta: 'unic' };
-  var CHEIE_PAS = { sector: 'sector', marime: 'marime', activitati: 'activitati', ore: 'ore_act', act: 'mod_act', greseli: 'incidente', opriri: 'opriri', dorinta: 'dorinta' };
+  var TIP_PAS = { sector: 'unic', marime: 'unic', activitati: 'activitati', ore: 'ore', act: 'act', greseli: 'multiplu', opriri: 'multiplu', vreau: 'unic', dorinta: 'unic' };
+  var CHEIE_PAS = { sector: 'sector', marime: 'marime', activitati: 'activitati', ore: 'ore_act', act: 'mod_act', greseli: 'incidente', opriri: 'opriri', vreau: 'vreau', dorinta: 'dorinta' };
   function ecrane(a) {
     return [{ id: 'start', tip: 'start' }].concat(PASI.map(function (p) {
       var e = { id: p, tip: TIP_PAS[p], cheie: CHEIE_PAS[p] };
@@ -701,7 +710,7 @@
 
   var flux = {
     PASI: PASI, ecrane: ecrane, aplica: aplica, comuta: comuta, valid: valid, primulPas: primulPas, primaActivitate: primaActivitate, actGata: actGata,
-    oreValide: oreValide, activitatiSector: activitatiSector, MAX_ACTIVITATI: MAX_ACTIVITATI, ORE_MAX: ORE_MAX, DORINTE: DORINTE, migreaza: migreaza, aplicaScurt: aplicaScurt, alegeDomeniu: alegeDomeniu, poveste: poveste, povesteCost: povesteCost, insiruire: insiruire, domenii: domenii, sectorPt: sectorPt, ORE_SCURT: ORE_SCURT,
+    oreValide: oreValide, activitatiSector: activitatiSector, MAX_ACTIVITATI: MAX_ACTIVITATI, ORE_MAX: ORE_MAX, DORINTE: DORINTE, VREAU: VREAU, VREAU_MAX: VREAU_MAX, migreaza: migreaza, aplicaScurt: aplicaScurt, alegeDomeniu: alegeDomeniu, poveste: poveste, povesteCost: povesteCost, insiruire: insiruire, domenii: domenii, sectorPt: sectorPt, ORE_SCURT: ORE_SCURT,
     procesDisponibile: procesDisponibile, procesIn: procesIn, catreR: catreR, oreProces: oreProces,
     descriere: descriere, cuvintePeEcran: cuvinteEcran,
     TOTAL_ESTIMAT: 15, cuCifre: cuCifre, faraCifre: faraCifre, nealese: nealese, motivNemasurata: motivNemasurata, alta: alta, dateInsuficiente: dateInsuficiente, subestimate: subestimate, sectoareDisponibile: sectoareDisponibile, faraVolum: faraVolum,

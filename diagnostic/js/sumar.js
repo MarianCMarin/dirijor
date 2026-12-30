@@ -476,6 +476,8 @@
       blocaje: blocaje,
       prima: { tip: prima.tip, id: prima.id, motive: prima.motive, net: prima.net, control: prima.control, pasi: prima.pasi, etape: prima.etape, departament: departamentPrima(prima, acts, etaje) },
       dorinta: DORINTE.indexOf(a.dorinta) >= 0 ? a.dorinta : null,
+      vreau: a.vreau || null,
+      vreau_alt: a.vreau === 'altceva' && a.vreau_alt ? String(a.vreau_alt).replace(/\s+/g, ' ').trim().slice(0, 120) : '',
       simulare: calcSimulare(sector, etaje),
       implementare: prima.impl,
       avertismente: av,
@@ -554,6 +556,7 @@
       ' | Dependență: ' + S.dependenta.nivel +
       ' | Blocaje: ' + (S.blocaje.map(function (b) { return b.id; }).join(', ') || 'niciunul') +
       ' | Vrea: ' + (S.dorinta || '-') +
+      (S.vreau ? ' | Pentru afacere: ' + S.vreau + (S.vreau_alt ? ' „' + S.vreau_alt + '”' : '') : '') +
       ' | Prima: ' + S.prima.tip + (numePrima ? ', ' + numePrima.nume : '') +
       ' | Recuperabil: ' + (r.motiv ? r.motiv : r.lo + '-' + r.hi + ' h') +
       ' | 1:1: ' + (d.cere ? 'da, ' + intervale : 'nu') +

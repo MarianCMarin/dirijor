@@ -95,6 +95,32 @@ var CONFIG = {
     });
   })();
 
+  /* ---------- demonstrații: taburi pe categorii ---------- */
+  (function () {
+    var butoane = toate('.taburi [role=tab]');
+    function alege(b) {
+      butoane.forEach(function (x) {
+        var ales = x === b;
+        x.setAttribute('aria-selected', String(ales));
+        unu('#' + x.getAttribute('aria-controls')).classList.toggle('activ', ales);
+      });
+      toate('#demonstratii video').forEach(function (v) { v.pause(); });
+    }
+    butoane.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-selected') === 'true') return;
+        alege(b); ev('demo_categorie', {categorie: b.getAttribute('data-cat')});
+      });
+      b.addEventListener('keydown', function (e) {
+        var n = butoane.length;
+        var k = {ArrowRight: (i + 1) % n, ArrowDown: (i + 1) % n, ArrowLeft: (i + n - 1) % n, ArrowUp: (i + n - 1) % n, Home: 0, End: n - 1}[e.key];
+        if (k === undefined) return;
+        e.preventDefault(); butoane[k].focus(); butoane[k].click();
+      });
+    });
+    if (butoane.length) alege(butoane[0]);
+  })();
+
   /* ---------- demonstrații: un singur video pornit odată ---------- */
   (function () {
     var numarate = {};

@@ -25,9 +25,9 @@
 <link rel="preload" href="freelancer/vsl-poster.webp" as="image" type="image/webp" />
 <link href="fonts.css" rel="stylesheet" />
 <link href="brand.css" rel="stylesheet" />
-<link href="freelancer.css?v=20261230c" rel="stylesheet" />
+<link href="freelancer.css?v=20261230d" rel="stylesheet" />
 <script src="masurare.js?v=20261228b" defer></script>
-<script src="freelancer.js?v=20261230c" defer></script>
+<script src="freelancer.js?v=20261230d" defer></script>
 </head>
 <body>
 <a class="sari" href="#continut">Sari la conținut</a>
@@ -35,7 +35,7 @@
 <header class="antet">
   <div class="wrap antet-r">
     <a class="marca" href="#sus"><span class="marca-n">Dirijor</span><span class="marca-s">Academia de Dirijori</span></a>
-    <a class="btn btn-line" href="#evaluare-caseta" data-programare data-ev="freelancer_antet">Programează evaluarea</a>
+    <a class="btn btn-line" href="#evaluare-caseta" data-programare data-ev="freelancer_antet">Solicită evaluarea gratuită</a>
   </div>
 </header>
 
@@ -46,8 +46,13 @@
   <div class="wrap">
     <p class="ident">ACADEMIA DE DIRIJORI · PENTRU FREELANCERI</p>
     <h1><span>Mai multe proiecte.</span> <span class="h1-doi"><em>Mai puține ore de execuție.</em></span></h1>
-    <p class="hero-sub">Construiește-ți propriile departamente AI, astfel încât să poți gestiona mai mulți clienți, să oferi servicii mai valoroase și să ai mai mult timp pentru tine.</p>
+    <p class="hero-sub">În Academia de Dirijori înveți să îți construiești propriile departamente AI, astfel încât să poți gestiona mai mulți clienți, să oferi servicii mai valoroase și să ai mai mult timp pentru tine.</p>
     <p class="hero-comp">Fără programare. Cu Marian alături, pas cu pas.</p>
+    <ul class="hero-fapte">
+      <li>3 luni de implementare.</li>
+      <li>Live săptămânal cu Marian.</li>
+      <li>+3 luni de comunitate.</li>
+    </ul>
     <div class="vsl" id="vsl">
       <div class="vsl-cadru">
         <img class="vsl-poster" src="freelancer/vsl-poster.webp" alt="Prezentarea video pentru freelanceri, cu Marian Marin" width="1280" height="720" fetchpriority="high" />
@@ -58,26 +63,59 @@
       </div>
     </div>
     <div class="hero-cta">
-      <a class="btn btn-coral btn-mare" href="#evaluare-caseta" data-programare data-cta data-ev="freelancer_hero">Programează evaluarea gratuită</a>
-      <p>30–45 de minute, cu Marian sau Raluca.</p>
+      <a class="btn btn-coral btn-mare" href="#evaluare-caseta" data-programare data-cta data-ev="freelancer_hero">Solicită evaluarea gratuită</a>
+      <p>Află ce activități merită automatizate în proiectele tale.</p>
     </div>
-    <ul class="hero-fapte">
-      <li>3 luni de implementare.</li>
-      <li>Live săptămânal cu Marian.</li>
-      <li>+3 luni de comunitate.</li>
-    </ul>
   </div>
 </section>
 
-<!-- 2. Plafonul -->
-<section class="sec" id="plafon">
+<!-- 2. Demonstratia -->
+<section class="sec" id="demonstratii">
+  <div class="wrap">
+    <div class="intro">
+      <h2>Uite ce poate face un sistem AI construit după standardele tale.</h2>
+      <p class="lead">Aceeași filmare. Două rezultate. Vezi ce activități poate prelua un sistem AI și unde intervine în continuare omul.</p>
+    </div>
+    <div class="inainte-dupa">
+      <figure class="v-brut">
+        <figcaption>Înainte: filmare cu telefonul</figcaption>
+        <video controls preload="none" playsinline poster="freelancer/demo-brut.webp" width="540" height="960" data-demo="brut" src="freelancer/demo-brut.mp4" aria-label="Filmarea brută, făcută cu telefonul"></video>
+        <p class="durata">0:37</p>
+      </figure>
+      <figure class="v-montat">
+        <figcaption>După: clip montat</figcaption>
+        <video controls preload="none" playsinline poster="freelancer/demo-montat.webp" width="1280" height="720" data-demo="montat" src="freelancer/demo-montat.mp4" aria-label="Fragment din clipul montat"></video>
+        <p class="durata">0:25</p>
+      </figure>
+    </div>
+    <p class="nota">Același pasaj din amândouă. Filmarea întreagă are 3 minute și 14 secunde, iar clipul montat 2 minute și 23 de secunde.</p>
+    <p class="nota">În clip vorbesc despre afacerile mele. Uită-te la ce s-a schimbat în montaj.</p>
+    <div class="preluat">
+      <div>
+        <h3>Ce a preluat sistemul:</h3>
+        <ul>
+          <li>Transcrierea.</li>
+          <li>Eliminarea pauzelor și reluărilor.</li>
+          <li>Montajul configurat.</li>
+          <li>Grafica și subtitrările.</li>
+        </ul>
+      </div>
+      <div class="eu-am">
+        <h3>Ce am făcut eu:</h3>
+        <p>Am stabilit stilul, am filmat, am verificat rezultatul, am cerut corecturi unde a fost necesar și am aprobat varianta finală.</p>
+      </div>
+    </div>
+    <p class="trecere">Acum gândește-te câte activități asemănătoare repeți în fiecare săptămână pentru clienții tăi.</p>
+  </div>
+</section>
+
+<!-- 3. Plafonul -->
+<section class="sec mist" id="plafon">
   <div class="wrap">
     <div class="plafon-grila">
       <div class="plafon-text">
         <h2>Cât de mult mai poți crește dacă fiecare client nou îți ocupă și mai mult timp?</h2>
-        <p>Poate ești editor video, designer, copywriter sau gestionezi conturile de social media ale mai multor afaceri.</p>
-        <p>Ai clienți. Ai experiență. Știi că poți oferi servicii mai valoroase.</p>
-        <p>Dar când apare un proiect nou, prima întrebare pe care ți-o pui este: când mai am timp și pentru acesta?</p>
+        <p>Poate ești editor video, designer, copywriter sau gestionezi conturile de social media ale mai multor afaceri. Când apare un proiect nou, prima întrebare este: când mai am timp și pentru acesta?</p>
         <ul class="plafon-lista">
           <li>Lucrezi seara pentru a termina proiectele.</li>
           <li>Amâni promovarea propriilor servicii.</li>
@@ -137,27 +175,19 @@
       </div>
     </div>
     <div class="plafon-final">
-      <p>Și, indiferent cât de bun devii în ceea ce faci, există o limită peste care îți este greu să treci.</p>
+      <p>Oricât de bun devii în ceea ce faci, există o limită:</p>
       <p class="plafon-mare"><strong>Numărul de ore pe care le poți munci într-o zi.</strong></p>
     </div>
   </div>
 </section>
 
-<!-- 3. Oportunitati -->
-<section class="sec mist" id="oportunitati">
+
+<!-- 3b. Calculatorul -->
+<section class="sec" id="oportunitati">
   <div class="wrap">
-    <div class="opo-intro">
+    <div class="intro">
       <h2>Cât valorează proiectele pe care nu ai timp să le accepți?</h2>
-      <div class="opo-text">
-        <div>
-          <p>Să presupunem că mâine primești o propunere de colaborare în valoare de 4.000 de lei pe lună.</p>
-          <p>Ai competențele necesare. Clientul își dorește să lucreze cu tine. Dar programul tău este deja plin.</p>
-        </div>
-        <div>
-          <p>Dacă acea colaborare ar dura un an, valoarea ei ar putea ajunge la 48.000 de lei.</p>
-          <p class="opo-intrebare">Ce s-ar schimba dacă ai avea capacitatea să preiei astfel de proiecte?</p>
-        </div>
-      </div>
+      <p>Să presupunem că mâine primești o propunere de colaborare în valoare de 4.000 de lei pe lună. Ai competențele necesare, dar programul tău este deja plin.</p>
     </div>
 
     <div class="calc" id="calculator">
@@ -188,97 +218,68 @@
         </div>
       </div>
       <div class="calc-rezultate" aria-live="polite" aria-atomic="true">
-        <div class="calc-mici">
-          <p><span>Venit lunar actual</span> <output id="r-actual" for="c-clienti c-valoare">12.000 lei</output></p>
-          <p><span>Colaborările în plus, pe lună</span> <output id="r-luna" for="c-valoare c-plus">4.000 lei</output></p>
-        </div>
+        <p class="calc-actual"><span>Venit lunar actual</span> <output id="r-actual" for="c-clienti c-valoare">12.000 lei</output></p>
         <div class="calc-mare">
-          <p>Colaborările în plus, pe 12 luni</p>
-          <output id="r-an" for="c-valoare c-plus" style="--n:10">48.000 lei</output>
-          <ol class="luni" aria-hidden="true"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol>
+          <p>Colaborările în plus, pe lună</p>
+          <output id="r-luna" for="c-valoare c-plus" style="--n:14">+4.000 lei/lună</output>
         </div>
+        <p class="calc-an"><output id="r-an" for="c-valoare c-plus">48.000 lei</output> în 12 luni, dacă obții și menții colaborarea.</p>
       </div>
     </div>
     <p class="calc-nota">Simulare cu sumele introduse de tine. Arată venituri brute ipotetice, înainte de costuri și taxe, dacă obții aceste contracte și le păstrezi 12 luni. Colaborările în plus sunt calculate la aceeași valoare medie. Nu este o promisiune de venit.</p>
     <p class="calc-mic">Calculul rămâne în browserul tău.</p>
 
-    <div class="trecere">
+    <div class="mai-bine">
       <p>Poate nici măcar nu ai nevoie de mai mulți clienți.</p>
       <p>Poate ai nevoie de mai mult timp pentru a-i alege pe cei care te plătesc mai bine.</p>
+    </div>
+
+    <p class="trecere">Primul pas este să identifici ce activități din proiectele tale îți consumă timpul și care dintre ele merită automatizate.</p>
+    <div class="cta-bloc">
+      <a class="btn btn-coral btn-mare" href="#evaluare-caseta" data-programare data-cta data-ev="freelancer_calculator">Solicită evaluarea gratuită</a>
+      <p class="micro">30–45 de minute dedicate situației tale profesionale.</p>
     </div>
   </div>
 </section>
 
 <!-- 4. Mecanismul -->
-<section class="sec" id="mecanism">
+<section class="sec mist" id="mecanism">
   <div class="wrap">
-    <div class="mec-sus">
-      <div>
-        <h2>Cum ar fi să ai propria echipă, fără să fii nevoit să angajezi oameni pentru fiecare activitate?</h2>
-        <p class="lead">Imaginează-ți că unul dintre clienții tăi îți solicită o campanie de promovare.</p>
-        <p class="mec-azi">Astăzi, probabil te ocupi personal de research, strategie, idei, scripturi, materiale vizuale, editare și organizarea publicării.</p>
-      </div>
-      <div class="mec-acum">
-        <p>Acum imaginează-ți că ai construit departamente AI care cunosc obiectivele clientului, stilul său de comunicare și standardele tale.</p>
-        <ul>
-          <li>Departamentul de research pregătește informațiile.</li>
-          <li>Departamentul de strategie le transformă în direcții de conținut.</li>
-          <li>Departamentele de creație și producție pregătesc materialele.</li>
-          <li>Controlul calității verifică dacă regulile stabilite de tine au fost respectate.</li>
-          <li>Tu analizezi, intervii unde este nevoie și aprobi rezultatul.</li>
-        </ul>
-      </div>
+    <div class="intro">
+      <h2>Cum ar fi să ai propria echipă, fără să fii nevoit să angajezi oameni pentru fiecare activitate?</h2>
+      <p class="lead">Imaginează-ți că unul dintre clienții tăi îți solicită o campanie de promovare.</p>
     </div>
-
-    <div class="fluxuri">
-      <div class="fx fx-acum">
-        <h3>Modul actual</h3>
-        <div class="benzi">
-        <p class="b-tu">Tu</p><p class="b-dep">Departamentele tale</p>
-        <ol>
-          <li class="pas-st"><span class="nodf">Research</span></li>
-          <li class="leg st" aria-hidden="true"></li>
-          <li class="pas-st"><span class="nodf">Strategie</span></li>
-          <li class="leg st" aria-hidden="true"></li>
-          <li class="pas-st"><span class="nodf">Idei</span></li>
-          <li class="leg st" aria-hidden="true"></li>
-          <li class="pas-st"><span class="nodf">Scripturi</span></li>
-          <li class="leg st" aria-hidden="true"></li>
-          <li class="pas-st"><span class="nodf">Materiale vizuale</span></li>
-          <li class="leg st" aria-hidden="true"></li>
-          <li class="pas-st"><span class="nodf">Editare</span></li>
-          <li class="leg st" aria-hidden="true"></li>
-          <li class="pas-st"><span class="nodf">Organizarea publicării</span></li>
+    <div class="comparatie">
+      <div class="cmp cmp-azi">
+        <h3>Astăzi</h3>
+        <p>Tu primești solicitarea, organizezi proiectul, pregătești materialele, execuți sarcinile și verifici rezultatul.</p>
+        <ol class="lant">
+          <li class="tu">Research</li>
+          <li class="tu">Strategie</li>
+          <li class="tu">Idei</li>
+          <li class="tu">Scripturi</li>
+          <li class="tu">Materiale vizuale</li>
+          <li class="tu">Editare</li>
+          <li class="tu">Organizarea publicării</li>
         </ol>
-        </div>
         <p class="sumar">7 din 7 etape trec prin mâna ta.</p>
       </div>
-      <div class="fx fx-dirijor">
-        <h3>Modelul Dirijor</h3>
-        <div class="benzi">
-        <p class="b-tu">Tu</p><p class="b-dep">Departamentele tale</p>
-        <ol>
-          <li class="pas-st"><span class="nodf">Stabilești obiectivul</span></li>
-          <li class="leg st-dr"><span class="preda">predă: brieful</span></li>
-          <li class="pas-dr"><span class="nodf">Research</span></li>
-          <li class="leg dr"><span class="preda">predă: informațiile</span></li>
-          <li class="pas-dr"><span class="nodf">Strategie</span></li>
-          <li class="leg dr"><span class="preda">predă: direcțiile</span></li>
-          <li class="pas-dr"><span class="nodf">Creație și producție</span></li>
-          <li class="leg dr"><span class="preda">predă: materialele</span></li>
-          <li class="pas-dr"><span class="nodf">Controlul calității</span></li>
-          <li class="leg dr-st"><span class="preda">predă: materialele verificate</span></li>
-          <li class="pas-st"><span class="nodf">Analizezi, intervii, aprobi</span></li>
+      <div class="cmp cmp-dep">
+        <h3>Cu departamente AI</h3>
+        <p>Tu stabilești obiectivul. Departamentele execută etapele configurate, colaborează și îți transmit rezultatele pentru verificare și aprobare.</p>
+        <ol class="lant">
+          <li class="tu">Stabilești obiectivul</li>
+          <li class="dp">Research</li>
+          <li class="dp">Strategie</li>
+          <li class="dp">Creație și producție</li>
+          <li class="dp">Controlul calității</li>
+          <li class="tu">Analizezi, intervii, aprobi</li>
         </ol>
-        </div>
-        <p class="sumar">Intervii de două ori: la obiectiv și la aprobare.</p>
+        <p class="sumar">Un proiect complex poate necesita mai multe decizii și verificări.</p>
       </div>
     </div>
-    <p class="nota nota-centru">Exemplu ilustrativ. Etapele se stabilesc după cum lucrezi tu.</p>
-    <div class="semnatura-dirijor">
-      <p>Odată ce ai construit și testat aceste fluxuri, nu mai trebuie să coordonezi manual fiecare etapă.</p>
-      <p class="semn">Eu numesc acest mod de lucru <strong>Dirijor</strong>.</p>
-    </div>
+    <p class="nota">Pașii marcați cu coral sunt ai tăi. Exemplu ilustrativ. Etapele se stabilesc după cum lucrezi tu.</p>
+    <p class="semn">Eu numesc acest mod de lucru <strong>Dirijor</strong>.</p>
   </div>
 </section>
 
@@ -303,8 +304,8 @@
 
   <div class="wrap">
     <div class="intro">
-      <h2>Construiește departamente care lucrează împreună pentru proiectele tale.</h2>
-      <p class="lead">Fiecare departament are propriile responsabilități, informații și standarde. Ele colaborează și își transmit rezultatele în cadrul proceselor pe care le configurezi.</p>
+      <h2>Începi cu un singur proces care îți consumă timpul.</h2>
+      <p class="lead">Împreună identificăm ce activitate merită automatizată prima, construim sistemul, îl testăm și apoi dezvoltăm departamentele de care ai nevoie.</p>
       <p class="cladire-cifre">9 niveluri, 11 departamente AI. Aceasta e clădirea din care conduc eu Dirijor.</p>
     </div>
 
@@ -318,6 +319,8 @@
         <button type="button" data-scenariu="continut" aria-pressed="false">Producție de conținut</button>
       </div>
     </div>
+
+    <div class="rezumat-scenariu" id="rezumat" aria-live="polite"></div>
 
     <div class="comanda" id="comanda">
       <div class="comanda-sus">
@@ -485,6 +488,8 @@
           <div class="scenariu" data-scenariu="video">
             <h3>Editare video</h3>
             <p class="brief"><b>Brief:</b> „Clientul a trimis 40 de minute de filmare. Vrea un clip lung și cinci scurte.”</p>
+            <p class="rezultatul"><b>Rezultatul:</b> Un clip lung, cinci scurte și mesajul către client, gata de trimis de tine.</p>
+            <dl class="cine-ce"><div class="c-tu"><dt>Tu</dt><dd>spui stilul, te uiți la clipuri și aprobi.</dd></div><div><dt>Departamentele</dt><dd>plan, prima tăiere, montaj, control și pachetul de predare.</dd></div></dl>
             <details class="toti-pasii" open><summary>Vezi toți pașii</summary>
             <ol class="traseu-lista">
               <li data-nod="tu" data-nume="Tu" class="tu"><span class="cine-r"><b>Tu</b></span> <span class="t">Spui ce stil vrea clientul și ce contează pentru el.</span> <span class="p">predă: brieful</span></li>
@@ -498,11 +503,12 @@
               <li data-nod="DP7" data-nume="Livrare"><span class="cine-r"><b>DP7</b> · Livrare</span> <span class="t">Pregătește folderul și mesajul de predare.</span> <span class="p">predă: pachetul pentru client</span></li>
             </ol>
             </details>
-            <p class="rezultatul"><b>Rezultatul:</b> Un clip lung, cinci scurte și mesajul către client, gata de trimis de tine.</p>
           </div>
           <div class="scenariu" data-scenariu="social">
             <h3>Administrarea conturilor social media</h3>
             <p class="brief"><b>Brief:</b> „Un client îți cere 12 postări pentru luna viitoare.”</p>
+            <p class="rezultatul"><b>Rezultatul:</b> 12 postări aprobate de tine și ciorna raportului pentru client.</p>
+            <dl class="cine-ce"><div class="c-tu"><dt>Tu</dt><dd>stabilești obiectivul, citești și aprobi calendarul.</dd></div><div><dt>Departamentele</dt><dd>plan, subiecte, texte, control, imagini și publicare.</dd></div></dl>
             <details class="toti-pasii" open><summary>Vezi toți pașii</summary>
             <ol class="traseu-lista">
               <li data-nod="tu" data-nume="Tu" class="tu"><span class="cine-r"><b>Tu</b></span> <span class="t">Stabilești ce vrea clientul să obțină luna asta.</span> <span class="p">predă: obiectivul</span></li>
@@ -516,11 +522,12 @@
               <li data-nod="DP5" data-nume="Social media"><span class="cine-r"><b>DP5</b> · Social media</span> <span class="t">Publică la datele aprobate și adună cifrele.</span> <span class="p">predă: raportul lunii</span></li>
             </ol>
             </details>
-            <p class="rezultatul"><b>Rezultatul:</b> 12 postări aprobate de tine și ciorna raportului pentru client.</p>
           </div>
           <div class="scenariu" data-scenariu="campanie">
             <h3>Campanie de marketing</h3>
             <p class="brief"><b>Brief:</b> „Un client lansează un serviciu nou și vrea o campanie.”</p>
+            <p class="rezultatul"><b>Rezultatul:</b> O campanie completă, aprobată de tine, cu tot cu calendar.</p>
+            <dl class="cine-ce"><div class="c-tu"><dt>Tu</dt><dd>notezi obiectivul, alegi direcția și aprobi.</dd></div><div><dt>Departamentele</dt><dd>cercetare, direcții, texte, materiale, control și calendar.</dd></div></dl>
             <details class="toti-pasii" open><summary>Vezi toți pașii</summary>
             <ol class="traseu-lista">
               <li data-nod="tu" data-nume="Tu" class="tu"><span class="cine-r"><b>Tu</b></span> <span class="t">Discuți cu clientul și notezi obiectivul.</span> <span class="p">predă: brieful</span></li>
@@ -534,11 +541,12 @@
               <li data-nod="DP5" data-nume="Social media"><span class="cine-r"><b>DP5</b> · Social media</span> <span class="t">Pune materialele în calendarul de publicare.</span> <span class="p">predă: calendarul</span></li>
             </ol>
             </details>
-            <p class="rezultatul"><b>Rezultatul:</b> O campanie completă, aprobată de tine, cu tot cu calendar.</p>
           </div>
           <div class="scenariu" data-scenariu="design">
             <h3>Design și creație vizuală</h3>
             <p class="brief"><b>Brief:</b> „Un restaurant vrea un meniu nou și postările de lansare.”</p>
+            <p class="rezultatul"><b>Rezultatul:</b> Meniul, postările și fișierele finale, gata de trimis de tine.</p>
+            <dl class="cine-ce"><div class="c-tu"><dt>Tu</dt><dd>stabilești stilul, alegi varianta și aprobi.</dd></div><div><dt>Departamentele</dt><dd>referințe, texte, variante, control și fișiere finale.</dd></div></dl>
             <details class="toti-pasii" open><summary>Vezi toți pașii</summary>
             <ol class="traseu-lista">
               <li data-nod="tu" data-nume="Tu" class="tu"><span class="cine-r"><b>Tu</b></span> <span class="t">Stabilești stilul și regulile de brand.</span> <span class="p">predă: brieful vizual</span></li>
@@ -551,11 +559,12 @@
               <li data-nod="DP7" data-nume="Livrare"><span class="cine-r"><b>DP7</b> · Livrare</span> <span class="t">Pregătește fișierele finale și mesajul de predare.</span> <span class="p">predă: pachetul pentru client</span></li>
             </ol>
             </details>
-            <p class="rezultatul"><b>Rezultatul:</b> Meniul, postările și fișierele finale, gata de trimis de tine.</p>
           </div>
           <div class="scenariu" data-scenariu="continut">
             <h3>Producție de conținut</h3>
             <p class="brief"><b>Brief:</b> „Un creator vrea un video lung și clipurile scurte care ies din el.”</p>
+            <p class="rezultatul"><b>Rezultatul:</b> Un video lung, clipurile lui scurte și calendarul de publicare.</p>
+            <dl class="cine-ce"><div class="c-tu"><dt>Tu</dt><dd>alegi tema, trimiți scriptul la filmat și aprobi.</dd></div><div><dt>Departamentele</dt><dd>cercetare, script, control, clipuri și calendar.</dd></div></dl>
             <details class="toti-pasii" open><summary>Vezi toți pașii</summary>
             <ol class="traseu-lista">
               <li data-nod="tu" data-nume="Tu" class="tu"><span class="cine-r"><b>Tu</b></span> <span class="t">Alegi tema și unghiul.</span> <span class="p">predă: tema</span></li>
@@ -570,7 +579,6 @@
               <li data-nod="DP5" data-nume="Social media"><span class="cine-r"><b>DP5</b> · Social media</span> <span class="t">Le pune în calendarul de publicare.</span> <span class="p">predă: calendarul</span></li>
             </ol>
             </details>
-            <p class="rezultatul"><b>Rezultatul:</b> Un video lung, clipurile lui scurte și calendarul de publicare.</p>
           </div>
         </div>
         <div class="panouri">
@@ -722,265 +730,155 @@
       </div>
     </div>
 
-    <p class="trecere">Nu trebuie să construiești toate departamentele deodată. Începi cu activitățile care îți consumă cel mai mult timp.</p>
-  </div>
-</section>
-
-<!-- 6. Demonstratii -->
-<section class="sec" id="demonstratii">
-  <div class="wrap">
-    <div class="intro">
-      <h2>Uite ce pot executa sistemele AI pe care le-am construit.</h2>
-      <p class="lead">Toate vin din munca mea. Lângă fiecare scrie ce a făcut sistemul și ce am făcut eu.</p>
-    </div>
-
-    <article class="demo demo1" aria-labelledby="demo1-t">
-      <h3 id="demo1-t">Aceeași filmare, înainte și după.</h3>
-      <div class="inainte-dupa">
-        <figure class="v-brut">
-          <figcaption>Înainte: filmare cu telefonul</figcaption>
-          <video controls preload="none" playsinline poster="freelancer/demo-brut.webp" width="540" height="960" data-demo="brut" src="freelancer/demo-brut.mp4" aria-label="Filmarea brută, făcută cu telefonul"></video>
-          <p class="durata">0:37</p>
-        </figure>
-        <figure class="v-montat">
-          <figcaption>După: clip montat</figcaption>
-          <video controls preload="none" playsinline poster="freelancer/demo-montat.webp" width="1280" height="720" data-demo="montat" src="freelancer/demo-montat.mp4" aria-label="Fragment din clipul montat"></video>
-          <p class="durata">0:25</p>
-        </figure>
-      </div>
-      <ol class="flux flux-demo" aria-label="Fluxul clipului">
-        <li class="om"><span class="nod"><i class="punct-tu" aria-hidden="true"></i>Filmare (tu)</span></li>
-        <li><span class="nod">Transcriere</span></li>
-        <li><span class="nod">Prima tăiere</span></li>
-        <li><span class="nod">Grafică și subtitrări</span></li>
-        <li><span class="nod">Verificare</span></li>
-        <li class="om"><span class="nod"><i class="punct-tu" aria-hidden="true"></i>Aprobare (tu)</span></li>
-      </ol>
-      <div class="demo1-jos">
-        <dl class="randuri">
-          <div><dt>Materialul inițial</dt><dd>Un clip filmat cu telefonul, cu pauze și reluări: 3 minute și 14 secunde. Aici vezi 37 de secunde.</dd></div>
-          <div><dt>Rezultatul</dt><dd>Clip de 2 minute și 23 de secunde, cu fundal, grafică și subtitrări. Aici vezi 25 de secunde.</dd></div>
-          <div><dt>Ce a preluat sistemul</dt><dd>Transcrierea, scoaterea pauzelor și a reluărilor, fundalul, grafica și subtitrările.</dd></div>
-          <div><dt>Ce am făcut eu</dt><dd>Am filmat, am ales stilul, am cerut corecturi și am aprobat clipul.</dd></div>
-          <div><dt>Timpul</dt><dd>Orele mele de verificare nu au fost măsurate, așa că nu îți dau o cifră.</dd></div>
-        </dl>
-        <p class="cifra-bloc"><strong class="cifra">191</strong> <span class="cifra-text">de tăieturi la prima trecere prin 11 clipuri. Materialul a scăzut de la 35,4 la 28,5 minute.</span></p>
-      </div>
-    </article>
-
-    <article class="demo demo2" aria-labelledby="demo2-t">
-      <div class="demo2-video">
-        <video controls preload="none" playsinline poster="freelancer/demo-reel.webp" width="540" height="960" data-demo="reel" src="freelancer/demo-reel.mp4" aria-label="Reel în format vertical"></video>
-        <p class="durata">0:21</p>
-      </div>
-      <div class="demo2-text">
-        <h3 id="demo2-t">Din aceeași filmare, un clip vertical.</h3>
-        <dl class="randuri">
-          <div><dt>Materialul inițial</dt><dd>Același clip filmat cu telefonul.</dd></div>
-          <div><dt>Rezultatul</dt><dd>Un reel în format vertical, cu scene desenate pentru fiecare idee.</dd></div>
-          <div><dt>Ce a preluat sistemul</dt><dd>Decuparea pasajului, scenele animate, textul sincronizat cu vocea, exportul.</dd></div>
-          <div><dt>Ce am făcut eu</dt><dd>Am stabilit stilul și am aprobat varianta finală.</dd></div>
-          <div><dt>Timpul</dt><dd>Nemăsurat pentru acest clip.</dd></div>
-        </dl>
-      </div>
-    </article>
-
-    <article class="demo demo3" aria-labelledby="demo3-t">
-      <h3 id="demo3-t">Ce se întâmplă când un departament găsește o problemă.</h3>
-      <ol class="flux flux-oprire" aria-label="Fluxul cu verificare">
-        <li><span class="nod">Plan</span></li>
-        <li><span class="nod">Lucru</span></li>
-        <li class="cu-ramura"><span class="nod">Verificare</span><span class="ramura">Oprit, cu motivul</span></li>
-        <li class="om"><span class="nod"><i class="punct-tu" aria-hidden="true"></i>Aprobare (tu)</span></li>
-        <li><span class="nod">Publicare</span></li>
-      </ol>
-      <div class="demo3-jos">
-        <p class="cifra-bloc"><strong class="cifra">13</strong> <span class="cifra-text">rulări de publicare oprite, între 28 noiembrie și 8 decembrie 2026, fiecare cu motivul notat.</span></p>
-        <dl class="randuri">
-          <div><dt>Ce a făcut sistemul</dt><dd>A oprit publicarea când a găsit reguli schimbate fără semnătura mea.</dd></div>
-          <div><dt>Ce am făcut eu</dt><dd>Am verificat motivul și am decis dacă merge mai departe.</dd></div>
-          <div><dt>Limita</dt><dd>Opririle au scos la iveală și un defect: un timp, alertele nu ajungeau la mine.</dd></div>
-        </dl>
-      </div>
-    </article>
-
-    <div class="demo-final">
-      <div class="demo-final-text">
-        <p>Un sistem bine configurat poate prelua etape precum organizarea materialelor, transcrierea, selecția secvențelor, subtitrările, adaptarea formatelor și anumite etape de montaj.</p>
-        <p>Tu stabilești stilul, regulile și nivelul de calitate. Tu decizi ce necesită intervenția ta.</p>
-        <p>Gândește-te acum la toate proiectele pe care le gestionezi.</p>
-      </div>
-      <p class="demo-intrebare"><strong>Câte activități repeți de fiecare dată, deși ai stabilit deja cum trebuie realizate?</strong></p>
-      <p class="demo-acolo">Acolo merită să începi să construiești.</p>
-      <a class="btn btn-coral btn-mare" href="#evaluare-caseta" data-programare data-cta data-ev="freelancer_demonstratii">Programează evaluarea gratuită</a>
-      <p class="micro">Identificăm ce procese au potențial de automatizare în activitatea ta.</p>
+    <div class="cta-bloc">
+      <a class="btn btn-coral btn-mare" href="#evaluare-caseta" data-programare data-cta data-ev="freelancer_cladire">Solicită evaluarea gratuită</a>
+      <p class="micro">Descoperă ce departamente AI ar avea sens pentru serviciile tale.</p>
     </div>
   </div>
 </section>
 
-<!-- 7. Avantajul -->
+
+<!-- 5. Avantajul -->
 <section class="sec avantaj on-petrol" id="avantaj">
   <div class="wrap">
     <div class="intro">
       <h2>Ce avantaj vor avea concurenții tăi peste 12 luni?</h2>
-      <p class="lead">Imaginează-ți doi freelanceri cu experiență asemănătoare.</p>
-      <p class="lead">Amândoi primesc aceeași solicitare din partea unui client.</p>
+      <p class="lead">Peste un an, probabil vei avea acces la instrumente AI mai performante decât cele de astăzi. Dar experiența de a construi, testa și îmbunătăți sisteme se acumulează în timp.</p>
+      <p>Imaginează-ți doi freelanceri cu experiență asemănătoare. Unul face personal aproape fiecare etapă. Celălalt și-a construit sisteme care îl ajută să pregătească strategia, materialele, producția și verificarea.</p>
     </div>
-
-    <div class="mesaj-comun">
-      <p class="bula">Bună! Avem nevoie de o campanie până vineri. Te bagi?</p>
-      <p class="bula-ora">Același mesaj, luni la 10:00</p>
-    </div>
-
-    <div class="doi">
-      <div class="om-unu">
-        <p class="doi-cap">Unul trebuie să facă personal aproape fiecare etapă.</p>
-        <ol class="linie-el">
-          <li><span>Research</span> <b>el</b></li>
-          <li><span>Strategie</span> <b>el</b></li>
-          <li><span>Materiale</span> <b>el</b></li>
-          <li><span>Producție</span> <b>el</b></li>
-          <li><span>Verificare</span> <b>el</b></li>
-        </ol>
-      </div>
-      <div class="om-doi">
-        <p class="doi-cap">Celălalt și-a construit sisteme care îl ajută să pregătească strategia, materialele, producția și verificarea rezultatelor.</p>
-        <div class="linie-sisteme">
-          <ol>
-            <li>Research</li>
-            <li>Strategie</li>
-            <li>Materiale</li>
-            <li>Producție</li>
-            <li>Verificare</li>
-          </ol>
-          <p class="sist-et">pregătite de sistemele lui</p>
-        </div>
-        <p class="decizia"><i class="punct-tu" aria-hidden="true"></i>decizia lui</p>
-      </div>
-    </div>
-
+    <dl class="trei">
+      <div><dt>Capacitatea de a prelua proiecte</dt><dd>Cine poate accepta încă un proiect?</dd></div>
+      <div><dt>Flexibilitatea tarifelor</dt><dd>Cine are mai multă flexibilitate când negociază prețul și termenul de livrare?</dd></div>
+      <div><dt>Viteza de execuție</dt><dd>Cine poate trimite mai repede o primă variantă?</dd></div>
+      <div><dt>Posibilitatea de a oferi servicii suplimentare</dt><dd>Cine are mai mult timp să își dezvolte propriile servicii?</dd></div>
+    </dl>
     <p class="nota">Situație ipotetică.</p>
-
-    <ul class="trei">
-      <li>Cine are mai multă flexibilitate când negociază prețul și termenul de livrare?</li>
-      <li>Cine poate accepta încă un proiect?</li>
-      <li>Cine are mai mult timp să își dezvolte propriile servicii?</li>
-    </ul>
-
-    <div class="avantaj-final">
-      <p>Peste un an, probabil vei avea acces la instrumente AI mai performante decât cele de astăzi.</p>
-      <p>Dar experiența de a construi, testa și îmbunătăți sisteme se acumulează în timp.</p>
-      <p class="avantaj-deci">De aceea, merită să începi cât încă îți poți construi propriul avantaj.</p>
-    </div>
+    <p class="avantaj-deci">De aceea, merită să începi cât încă îți poți construi propriul avantaj.</p>
   </div>
 </section>
 
-<!-- 8. Academia -->
+<!-- 6. Academia -->
 <section class="sec mist" id="academia">
   <div class="wrap">
     <div class="intro">
       <h2>În Academia de Dirijori, proiectul pe care lucrăm este chiar activitatea ta.</h2>
-      <p class="lead">Timp de trei luni înveți să construiești propriile departamente AI, adaptate serviciilor tale, clienților tăi și obiectivelor tale profesionale.</p>
+      <p class="lead">Timp de trei luni înveți să construiești propriile departamente AI, adaptate serviciilor și clienților tăi.</p>
     </div>
-
+    <ul class="fapte">
+      <li>3 luni intensiv.</li>
+      <li>Live săptămânal cu Marian.</li>
+      <li>Implementare pe propria activitate.</li>
+      <li>Fără programare.</li>
+      <li>+3 luni de comunitate.</li>
+    </ul>
+    <p class="timp">Aproximativ două ore de live pe săptămână, plus minimum 4–5 ore de implementare individuală.</p>
     <ol class="parcurs">
       <li>
-        <h3>Construim fundația</h3>
-        <p>Analizăm ce servicii oferi, cui te adresezi, cum lucrezi și ce activități îți limitează capacitatea.</p>
+        <p class="etapa-nr">Etapa 1</p>
+        <h3>Identificăm blocajele</h3>
+        <p>Analizăm serviciile, clienții și activitățile care îți limitează capacitatea.</p>
+        <p class="concret">Pleci de la proiectele pe care le ai acum.</p>
       </li>
       <li>
-        <h3>Implementăm primele sisteme</h3>
-        <p>Înveți să construiești fluxuri de lucru, să organizezi informațiile și să stabilești reguli, responsabilități și limite pentru agenții AI.</p>
+        <p class="etapa-nr">Etapa 2</p>
+        <h3>Construim primele sisteme</h3>
+        <p>Începi cu procesele care au cel mai mare potențial de automatizare în activitatea ta.</p>
+        <p class="concret">Testezi primul sistem pe un proces al tău.</p>
       </li>
       <li>
-        <h3>Dezvoltăm departamentele relevante</h3>
-        <p>Lucrăm săptămânal la procesele care au sens pentru activitatea ta: research, creație, producție, gestionarea clienților, marketing, vânzări sau administrare.</p>
+        <p class="etapa-nr">Etapa 3</p>
+        <h3>Dezvoltăm departamentele</h3>
+        <p>Construim fluxuri de lucru care colaborează și pot fi adaptate proiectelor tale.</p>
+        <p class="concret">Lucrul trece de la un departament la altul fără să îl muți tu.</p>
       </li>
       <li>
-        <h3>Ai sprijin pe parcursul implementării</h3>
-        <p>Ne întâlnim live în fiecare săptămână, discutăm blocajele și lucrăm pe situații concrete.</p>
+        <p class="etapa-nr">Etapa 4</p>
+        <h3>Înveți să coordonezi și să îmbunătățești sistemele</h3>
+        <p>Testezi rezultatele, stabilești standardele și înveți să adaptezi infrastructura pe măsură ce activitatea ta evoluează.</p>
+        <p class="concret">Când un client cere altceva, știi ce regulă schimbi.</p>
       </li>
     </ol>
-
-    <div class="program">
-      <div class="banda">
-        <p class="banda-a">Implementare intensivă</p>
-        <p class="banda-b">Comunitate, acces gratuit</p>
-        <ol aria-hidden="true"><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li>6</li></ol>
-      </div>
-      <p class="dupa-trei">După cele trei luni de implementare intensivă, beneficiezi de încă trei luni de acces gratuit în comunitate.</p>
-      <ul class="fapte">
-        <li>3 luni intensiv.</li>
-        <li>Live săptămânal cu Marian.</li>
-        <li>Implementare pe propria activitate.</li>
-        <li>Fără programare.</li>
-        <li>+3 luni de comunitate.</li>
-      </ul>
-    </div>
-
-    <p class="trecere">La final, obiectivul este să știi să construiești, să coordonezi și să îmbunătățești propriile sisteme AI, inclusiv atunci când apar proiecte sau instrumente noi.</p>
     <p class="nota">Câte departamente construiești depinde de activitatea ta și de timpul pe care îl pui. Nu promitem un număr fix și nici rezultate financiare.</p>
+    <div class="cta-bloc">
+      <a class="btn btn-coral btn-mare" href="#evaluare-caseta" data-programare data-cta data-ev="freelancer_academie">Solicită evaluarea gratuită</a>
+      <p class="micro">30–45 de minute dedicate situației tale profesionale.</p>
+    </div>
   </div>
 </section>
 
-<!-- 9. Marian -->
+<!-- 7. Marian si dovezile -->
 <section class="sec" id="marian">
   <div class="wrap poveste">
     <figure class="portret"><img src="marian-portret.jpg" alt="Marian Cristian Marin" width="800" height="800" loading="lazy" decoding="async" /></figure>
     <div class="poveste-text">
       <h2>Știu cum este să îți dorești mai mult, dar să nu mai ai timp.</h2>
-      <p>Sunt Marian Cristian Marin.</p>
-      <p>Când lucram ca antrenor personal, veniturile mele depindeau direct de numărul de ore în care puteam lucra cu clientele mele.</p>
-      <p>Dacă îmi doream să câștig mai mult, trebuia să mai susțin o clasă sau să mai fac un antrenament.</p>
+      <p>Sunt Marian Cristian Marin. Când lucram ca antrenor personal, veniturile mele depindeau direct de numărul de ore în care puteam lucra cu clientele mele.</p>
       <div class="ore-sport">
         <p>Dar câte ore de sport puteam să fac într-o zi?</p>
         <p class="patru">Patru? Cinci?</p>
       </div>
-      <p>Ani mai târziu, când am început să gestionez proiecte complexe pentru afaceri, m-am lovit din nou de aceeași limită.</p>
-      <p>De aceea am început să construiesc propriile sisteme AI.</p>
-      <p>Astăzi, sistemul organizațional Dirijor este structurat în 11 departamente, cu responsabilități, fluxuri de lucru și reguli de aprobare.</p>
-      <p>În Academie vreau să îți transmit competența care îți permite să construiești astfel de sisteme pentru propria activitate.</p>
+      <p>Mai târziu, la proiecte complexe pentru afaceri, m-am lovit de aceeași limită: timpul meu îmi limita capacitatea.</p>
+      <p>De aceea am construit sisteme AI. Astăzi, Dirijor are 11 departamente, cu responsabilități, fluxuri de lucru și reguli de aprobare. Acum îi învăț pe alții să își construiască propriile sisteme.</p>
       <p class="poveste-mare"><strong>Tu vii cu experiența din domeniul tău. Eu te ghidez să construiești infrastructura prin care o poți multiplica.</strong></p>
+    </div>
+  </div>
+  <div class="wrap dovezi">
+    <figure class="dovada-clip">
+      <video controls preload="none" playsinline poster="freelancer/demo-reel.webp" width="540" height="960" data-demo="reel" src="freelancer/demo-reel.mp4" aria-label="Reel în format vertical"></video>
+      <p class="durata">0:21</p>
+    </figure>
+    <div class="dovada-text">
+      <div>
+        <h3>Din aceeași filmare, un clip vertical.</h3>
+        <p>Sistemul a decupat pasajul, a desenat scenele, a sincronizat textul cu vocea și a exportat clipul. Eu am stabilit stilul și am aprobat varianta finală.</p>
+      </div>
+      <div class="cifra-rand">
+        <strong class="cifra">191</strong>
+        <p>de tăieturi la prima trecere prin 11 clipuri. Materialul a scăzut de la 35,4 la 28,5 minute.</p>
+      </div>
+      <p>Departamentele își predau lucrul unul altuia, iar controlul poate opri fluxul. Așa s-a oprit publicarea când sistemul a găsit reguli schimbate fără semnătura mea. Eu am verificat motivul și am decis dacă merge mai departe.</p>
     </div>
   </div>
 </section>
 
-<!-- 10. Evaluarea -->
+<!-- 8. Evaluarea -->
 <section class="sec evaluare on-petrol" id="programare">
   <div class="wrap evaluare-grila">
     <div class="evaluare-text">
       <h2>Hai să vedem cât de mult ai putea schimba în modul tău de lucru.</h2>
-      <p class="lead">Înainte să discutăm despre Academie, vreau să înțelegem situația ta.</p>
-      <p>În cadrul unei evaluări individuale gratuite, analizăm împreună:</p>
-      <ul class="agenda">
-        <li>Ce servicii oferi și câte proiecte gestionezi.</li>
-        <li>Ce activități îți consumă cel mai mult timp.</li>
-        <li>Ce îți limitează creșterea veniturilor.</li>
-        <li>Ce procese ar putea fi automatizate.</li>
-        <li>Ce departamente AI ar avea sens să construiești.</li>
-        <li>Care ar fi prioritățile tale de implementare.</li>
-      </ul>
+      <p class="lead">În 30–45 de minute analizăm activitatea ta și vedem ce sisteme AI ar avea cel mai mult sens pentru proiectele și obiectivele tale.</p>
       <div class="pleci">
-        <h3>Cu ce pleci din discuție</h3>
+        <h3>Ce primești în evaluarea gratuită:</h3>
         <ul>
-          <li>Știi ce activitate merită automatizată prima.</li>
-          <li>Ai ordinea în care ai putea construi departamentele.</li>
-          <li>Afli sincer dacă Academia ți se potrivește.</li>
+          <li>Identificăm activitatea care merită automatizată prima.</li>
+          <li>Stabilim ce departamente AI au sens pentru serviciile tale.</li>
+          <li>Conturăm ordinea în care le-ai putea implementa.</li>
+          <li>Afli sincer dacă Academia este potrivită pentru situația ta.</li>
         </ul>
       </div>
-      <p>Discuția durează 30–45 de minute și are loc cu mine sau cu Raluca, din echipa Dirijor.</p>
-      <p>Îți prezentăm și Academia, dacă identificăm că programul este potrivit pentru situația și obiectivele tale.</p>
+      <p>Discuția are loc cu Marian sau Raluca.</p>
+      <p>Dacă programul este potrivit, îți prezentăm și Academia de Dirijori.</p>
       <p class="evaluare-diag">Ai completat deja diagnosticul? Spune-ne la discuție ce ți-a ieșit. Nu trebuie să îl faci din nou.</p>
     </div>
 
     <div class="caseta" id="evaluare-caseta">
       <form id="evaluareForm" method="post" novalidate>
-        <h3>Programează evaluarea gratuită</h3>
-        <p class="caseta-intro">Lasă-ne datele și intervalele care ți se potrivesc. Îți confirmăm ora în cel mult 24 de ore, într-o zi lucrătoare.</p>
+        <h3 data-cta-titlu>Solicită evaluarea gratuită</h3>
+        <p class="caseta-intro">Lasă-ne datele și intervalele care ți se potrivesc. Îți scriem ca să stabilim ora.</p>
         <div class="camp"><label for="nume">Nume și prenume *</label><input type="text" id="nume" name="nume" autocomplete="name" maxlength="80" required aria-describedby="err-nume" /><p class="err" id="err-nume"></p></div>
         <div class="camp"><label for="email">Email *</label><input type="email" id="email" name="email" autocomplete="email" maxlength="120" required aria-describedby="err-email" /><p class="err" id="err-email"></p></div>
         <div class="camp"><label for="telefon">Telefon (opțional)</label><input type="tel" id="telefon" name="telefon" autocomplete="tel" maxlength="30" aria-describedby="err-telefon" /><p class="err" id="err-telefon"></p></div>
-        <div class="camp"><label for="ocupatie">Ce servicii oferi? *</label><input type="text" id="ocupatie" name="ocupatie" maxlength="200" required aria-describedby="err-ocupatie" /><p class="err" id="err-ocupatie"></p></div>
+        <fieldset class="camp intervale" id="ocupatie" aria-describedby="err-ocupatie">
+          <legend>Ce servicii oferi? *</legend>
+          <label><input type="checkbox" name="serviciu" value="Editare video" /><span>Editare video</span></label>
+          <label><input type="checkbox" name="serviciu" value="Social media management" /><span>Social media management</span></label>
+          <label><input type="checkbox" name="serviciu" value="Design" /><span>Design</span></label>
+          <label><input type="checkbox" name="serviciu" value="Copywriting" /><span>Copywriting</span></label>
+          <label><input type="checkbox" name="serviciu" value="Marketing digital" /><span>Marketing digital</span></label>
+          <label><input type="checkbox" name="serviciu" value="Alte servicii" id="serviciu-alte" /><span>Alte servicii</span></label>
+        </fieldset>
+        <p class="err" id="err-ocupatie"></p>
+        <div class="camp" id="alte-camp"><label for="alte">Alte servicii, în câteva cuvinte (opțional)</label><input type="text" id="alte" name="alte" maxlength="90" /></div>
         <fieldset class="camp intervale">
           <legend>Când îți e mai ușor să vorbim?</legend>
           <label><input type="checkbox" name="interval" value="Dimineața" /><span>Dimineața</span></label>
@@ -992,7 +890,7 @@
         <div class="camp acord"><input type="checkbox" id="acord" name="acord" required aria-describedby="err-acord" /><label for="acord">Am citit <a href="privacy.html">Politica de confidențialitate</a> și sunt de acord să fiu contactat pentru programarea evaluării. *</label></div>
         <p class="err" id="err-acord"></p>
         <p class="err err-trimitere" id="err-trimitere" role="alert"></p>
-        <button type="submit" class="btn btn-coral btn-mare" data-cta data-ev="freelancer_evaluare">Trimite cererea de programare</button>
+        <button type="submit" class="btn btn-coral btn-mare" data-cta data-ev="freelancer_evaluare">Solicită evaluarea gratuită</button>
         <noscript><p class="caseta-intro">Formularul are nevoie de JavaScript. Scrie-ne la <a href="mailto:contact@dirijorai.com">contact@dirijorai.com</a>.</p></noscript>
       </form>
       <div class="reusita" id="reusita" role="status" tabindex="-1" hidden>
@@ -1000,15 +898,16 @@
         <p>Îți scriem ca să stabilim ora. Până atunci, notează trei activități pe care le repeți la fiecare proiect.</p>
       </div>
       <div class="calendar" id="calendar" hidden>
-        <h3>Programează evaluarea gratuită</h3>
-        <a class="btn btn-coral btn-mare" href="#evaluare-caseta" data-programare data-cta data-ev="freelancer_evaluare">Programează evaluarea gratuită</a>
+        <h3 data-cta-titlu>Solicită evaluarea gratuită</h3>
+        <a class="btn btn-coral btn-mare" href="#evaluare-caseta" data-programare data-cta data-ev="freelancer_evaluare">Solicită evaluarea gratuită</a>
         <p>Se deschide calendarul. Alegi ziua și ora.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 11. Intrebari -->
+
+<!-- 9. Intrebari -->
 <section class="sec" id="intrebari">
   <div class="wrap intrebari">
     <h2>Întrebări frecvente</h2>
@@ -1025,14 +924,14 @@
   </div>
 </section>
 
+
 <section class="sec final" id="final">
   <div class="wrap">
     <h2>Ai investit deja ani ca să devii bun în ceea ce faci.</h2>
-    <p class="final-intrebare">Cât de departe ai putea ajunge dacă experiența ta nu ar mai fi utilizată exclusiv în orele în care lucrezi?</p>
-    <p>Construiește-ți capacitatea de a accepta proiectele pe care ți le dorești, de a oferi mai multă valoare și de a decide cât timp aloci muncii.</p>
+    <p class="final-intrebare">Cât de departe ai putea ajunge dacă ai avea capacitatea să gestionezi mai multe proiecte, să oferi servicii mai valoroase și să păstrezi timpul liber pentru lucrurile care contează pentru tine?</p>
     <p>Tu faci ceea ce știi să faci cel mai bine. Departamentele tale preiau activitățile pe care le-ai configurat.</p>
     <p class="dirijorul"><strong>Tu devii Dirijorul.</strong></p>
-    <a class="btn btn-coral btn-mare" href="#evaluare-caseta" data-programare data-cta data-ev="freelancer_final">Programează evaluarea gratuită</a>
+    <a class="btn btn-coral btn-mare" href="#evaluare-caseta" data-programare data-cta data-ev="freelancer_final">Solicită evaluarea gratuită</a>
     <p class="micro">30–45 de minute · Cu Marian sau Raluca · Evaluare personalizată</p>
   </div>
 </section>
@@ -1057,7 +956,7 @@
 </footer>
 
 <div class="bara-mobil" id="bara-mobil" hidden>
-  <a class="btn btn-coral btn-mare" href="#evaluare-caseta" data-programare data-ev="freelancer_bara">Programează evaluarea gratuită</a>
+  <a class="btn btn-coral btn-mare" href="#evaluare-caseta" data-programare data-ev="freelancer_bara">Solicită evaluarea gratuită</a>
 </div>
 </body>
 </html>

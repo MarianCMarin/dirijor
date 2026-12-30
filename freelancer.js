@@ -46,7 +46,7 @@ var CONFIG = {
 
   var calendar = adresaCalendar();
   toate('[data-programare]').forEach(function (a) {
-    if (calendar) { a.href = calendar; a.target = '_blank'; a.rel = 'noopener'; }
+    if (calendar) { a.href = calendar; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'Programează evaluarea gratuită'; }
     a.addEventListener('click', function () { ev('programare_click', {loc: a.getAttribute('data-ev') || 'link'}); });
   });
 
@@ -139,9 +139,9 @@ var CONFIG = {
     function calculeaza() {
       var c = citeste(camp.clienti), v = citeste(camp.valoare), p = citeste(camp.plus);
       iesire.actual.textContent = lei(c * v);
-      iesire.luna.textContent = lei(p * v);
+      iesire.luna.textContent = '+' + lei(p * v) + '/lună';
       iesire.an.textContent = lei(p * v * 12);
-      iesire.an.style.setProperty('--n', Math.max(9, iesire.an.textContent.length));
+      iesire.luna.style.setProperty('--n', Math.max(13, iesire.luna.textContent.length));
     }
     /* un singur eveniment, fără sumele introduse */
     function atins() { if (!folosit) { folosit = true; ev('calculator_folosit'); } }
@@ -161,12 +161,9 @@ var CONFIG = {
     calculeaza();
   })();
 
-  /* ---------- lista pașilor: sub 700 px stă închisă, sub „Vezi toți pașii” ---------- */
+  /* ---------- lista pașilor: stă închisă, sub „Vezi toți pașii” ---------- */
   (function () {
-    var mic = window.matchMedia('(max-width: 699.98px)');
-    function aseaza() { toate('.toti-pasii').forEach(function (d) { d.open = !mic.matches; }); }
-    if (mic.addEventListener) mic.addEventListener('change', aseaza); else mic.addListener(aseaza);
-    aseaza();
+    toate('.toti-pasii').forEach(function (d) { d.open = false; });
   })();
 
   /* ---------- bara de pe mobil ---------- */
@@ -361,7 +358,7 @@ var CONFIG = {
       });
       Object.keys(numere).forEach(function (nod) {
         var n = document.createElement('span');
-        n.className = 'nr-pas'; n.textContent = numere[nod].join('·');
+        n.className = 'nr-pas'; n.textContent = numere[nod].join(', ');
         spatiu(nod).appendChild(n);
       });
       aseazaNumere();
@@ -376,6 +373,17 @@ var CONFIG = {
       });
     }
 
+    /* pe mobil, rezultatul și „Tu / Departamentele” stau între butoane și clădire */
+    function rezumaScenariul(el) {
+      var loc = unu('#rezumat');
+      loc.textContent = '';
+      ['.rezultatul', '.cine-ce'].forEach(function (s) {
+        var copie = unu(s, el).cloneNode(true);
+        copie.classList.remove('acum');
+        loc.appendChild(copie);
+      });
+    }
+
     function alegeScenariu(cheie) {
       pauza();
       curata();
@@ -383,6 +391,7 @@ var CONFIG = {
       alegeri.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-scenariu') === cheie)); });
       Object.keys(scenarii).forEach(function (k) { scenarii[k].el.classList.toggle('ales', k === cheie); });
       turn.classList.add('cu-scenariu'); turn.classList.remove('in-comanda');
+      rezumaScenariul(scenariu.el);
       bara.classList.remove('ruleaza', 'oprita'); corp.hidden = true;
       bare.textContent = '';
       segmente = pasi.map(function () { return bare.appendChild(document.createElement('li')); });
@@ -486,11 +495,22 @@ var CONFIG = {
   /* ---------- cererea de evaluare ---------- */
   (function () {
     var form = unu('#evaluareForm'), reusita = unu('#reusita');
-    if (calendar) { form.hidden = true; unu('#calendar').hidden = false; return; }
+    if (calendar) { form.hidden = true; unu('#calendar').hidden = false; unu('#calendar h3').textContent = 'Programează evaluarea gratuită'; return; }
     var pornit = Date.now(), inceput = false;
     var camp = function (id) { return document.getElementById(id); };
     var v = function (id) { return camp(id).value.trim(); };
     var buton = unu('button[type=submit]', form), eticheta = buton.textContent;
+
+    /* „Alte servicii” deschide câmpul opțional; fără JS tot formularul e ascuns */
+    var alte = camp('serviciu-alte'), alteCamp = camp('alte-camp');
+    var arataAlte = function () { alteCamp.hidden = !alte.checked; };
+    alte.addEventListener('change', arataAlte);
+    arataAlte();
+    function servicii() {
+      return toate('input[name=serviciu]:checked', form).map(function (i) {
+        return i === alte && v('alte') ? i.value + ' (' + v('alte') + ')' : i.value;
+      }).join(', ');
+    }
 
     form.addEventListener('input', function () { if (!inceput) { inceput = true; ev('programare_inceput'); } });
 
@@ -505,13 +525,13 @@ var CONFIG = {
         ['nume', v('nume').length >= 2, 'Scrie-ți numele, te rog.'],
         ['email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v('email')), 'Adresa de email nu pare validă.'],
         ['telefon', !v('telefon') || (cifre.length >= 9 && cifre.length <= 15), 'Numărul de telefon nu pare complet.'],
-        ['ocupatie', v('ocupatie').length >= 2, 'Scrie în câteva cuvinte ce servicii oferi.'],
+        ['ocupatie', !!servicii(), 'Alege cel puțin un serviciu.'],
         ['acord', camp('acord').checked, 'Am nevoie de acordul tău ca să te pot contacta.']
       ];
       var primul = null;
       reguli.forEach(function (r) {
         eroare(r[0], r[1] ? '' : r[2]);
-        if (!r[1] && !primul) primul = camp(r[0]);
+        if (!r[1] && !primul) primul = r[0] === 'ocupatie' ? unu('input[name=serviciu]', form) : camp(r[0]);
       });
       if (primul) primul.focus();
       return !primul;
@@ -525,8 +545,8 @@ var CONFIG = {
       return {
         nume: v('nume'), email: v('email'), telefon: v('telefon'),
         firma: 'Evaluare gratuită, pagina freelancer',
-        domeniu: v('ocupatie'), angajati: '-',
-        mesaj: 'Cerere de evaluare gratuită 30-45 min. Preferă: ' + preferinte + '. Servicii: ' + v('ocupatie') + '. utm: ' + utm,
+        domeniu: servicii(), angajati: '-',
+        mesaj: 'Cerere de evaluare gratuită 30-45 min. Preferă: ' + preferinte + '. Servicii: ' + servicii() + '. utm: ' + utm,
         programe: '', sursa: sursa || 'direct', interes: 'academie', tip: 'freelancer, cere evaluare',
         pornit: String(pornit), website: '',
         utm_source: t.utm_source, utm_medium: t.utm_medium, utm_campaign: t.utm_campaign, utm_content: t.utm_content

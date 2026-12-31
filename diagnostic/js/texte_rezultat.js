@@ -10,7 +10,7 @@
       pe_luna: '{n} pe lună', din_declarate: 'Din {n} declarate pe lună.', din_volum: 'Din {n} din volum pe lună.', nestiut: 'Încă nu știm', nu_promisiune: 'Estimare, depinde de ce se vinde.', economie_nota: 'Apare doar dacă plata chiar se oprește.',
       observat: 'Ce am observat', de_ce_titlu: 'De ce spunem asta',
       intre: '{lo} - {hi}', sub_ora: 'sub o oră',
-      tarif: '{eu} lei/oră la tine, {om} la echipă', tarif_solo: '{eu} lei/oră', ipoteza: 'ipoteza noastră, schimb-o cu a ta', tarif_al_tau: 'tarifele tale', schimba: 'Schimbă tariful',
+      tarif: 'în medie {eu} lei/oră la tine, {om} la echipă', tarif_solo: 'în medie {eu} lei/oră', ipoteza: 'reper pe rol din date INS, schimbă-l cu al tău', tarif_al_tau: 'tarifele tale', schimba: 'Schimbă tariful',
       sub_cta: 'Rezultatul rămâne liber. Planul se deschide cu nume și email.',
       recalculat: 'Recalculat cu varianta nouă a diagnosticului.'
     },
@@ -62,8 +62,8 @@
       intro: 'Orele sunt declarate de tine pe săptămână și trecute pe lună. Recuperabilul scade verificarea și întreținerea. Alegerea compară departamentele pe mai multe criterii, fără un scor unic.',
       rand: '{nume}: {ore}, {cine}', ore: '{n} pe lună declarate', fara_ore: 'fără ore', cine: { eu: 'le faci tu', echipa: 'le face echipa', amandoi: 'tu și echipa' }, cine_lipsa: 'nu știm cine le face',
       nu_stim: 'Ce nu știm încă: {lista}.',
-      tarife_explicatie: 'Tarifele de pornire sunt ipoteza noastră. Schimbă-le cu ale tale și cifrele se refac.',
-      tarife_sursa: ['Formula: salariul brut pe lună plus 2,25% contribuția angajatorului, de 12 ori, împărțit la 1.800 de ore lucrate pe an.', '136 lei, ora antreprenorului: brut de 20.000 lei, ales de noi, cu reper un ghid de salarii Hays 2025 pentru manager de marketing (17.000-25.600 lei).', '59 lei, ora unui om din echipă: brut de 8.700 lei (muncă de birou), ales de noi între salariile medii pe domenii din septembrie 2026.', '89 lei, dacă lucrezi singur: brut de 13.100 lei (specialist), ales de noi din același tabel.', 'Surse: contribuția de 2,25% e cea legală; salariile pe domenii sunt de pe salariucalculator.ro, care citează INS. Orele lucrate pe an sunt estimarea noastră.'],
+      tarife_explicatie: 'Fiecare activitate are reperul rolului care o face. Dacă îți știi costurile, scrie-le și cifrele se refac.',
+      tarife_sursa: ['Formula: costul lunar total al firmei (salariul brut plus 2,25% contribuția angajatorului), împărțit la 160 de ore (20 de zile de 8 ore).', 'Salariile sunt medii INS pe ocupații și domenii (octombrie 2025, actualizate la octombrie 2026), nu salariul tău.', 'Ora ta, când ai echipă, e prețuită cât ar costa un manager angajat. Nu e venitul tău.', 'Dacă lucrezi singur, fiecare oră e prețuită la rolul activității.', 'Contractual sunt 168 de ore pe lună, efectiv circa 154,7. Am ales 160 ca reper.'],
       tarif_eu: 'Ora ta (lei)', tarif_om: 'Ora unui om din echipă (lei)', tarife_aplica: 'Refă cifrele', tarif_eroare: 'Scrie un număr mai mare ca zero.'
     },
     motiv: {

@@ -1868,8 +1868,9 @@
     if (r.scop && SCOP_DORINTA[r.scop]) { a.dorinta = SCOP_DORINTA[r.scop]; }
     ['info_loc', 'proceduri', 'ai', 'raspuns_cereri', 'directie', 'pierdute10', 'val_client'].forEach(function (k) { if (r[k] !== null) { a[k] = r[k]; } });
     ['idei', 'frane', 'extern'].forEach(function (k) { if (r[k].length) { a[k] = r[k].slice(); } });
-    if (r.cost_om !== null) { a.tarif_om = r.cost_om / GEN.ore_efective_luna.valoare; }
-    if (r.cost_eu !== null) { a.tarif_eu = r.cost_eu / GEN.ore_efective_luna.valoare; }
+    var CS = (typeof module !== 'undefined' && module.exports && typeof require === 'function') ? require('./costuri.js') : root.DG.costuri;
+    if (r.cost_om !== null) { a.tarif_om = CS.dinLunar(r.cost_om); }
+    if (r.cost_eu !== null) { a.tarif_eu = CS.dinLunar(r.cost_eu); }
     a.algoritm_vechi = true;
     av.push('recalculat');
     return { a: a, avertismente: av };

@@ -1,0 +1,154 @@
+/* interpretare.css - rezultatul v6: o coloană, o idee pe capitol. Se încarcă după rezultat_v4.css. Coral doar pe butonul principal. */
+.rzv6{max-width:720px}
+.rzv6 .rzv-cap{padding:12px 0 8px}
+.rzv6 .rzv-eticheta{margin:0 0 6px}
+.rzv6 h1{font-size:28px;line-height:34px;letter-spacing:-.01em;margin:0 0 12px}
+.rzv6 .rzv-lead{font-size:16px;line-height:25px;margin:0 0 20px;color:var(--ink)}
+.rzv6 .rzv-figuri{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:12px;margin:0 0 20px}
+.rzv6 .rzv-figuri>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;min-width:0;border-top:2px solid var(--petrol);padding-top:8px}
+.rzv6 .rzv-figuri dd{margin:0;font-family:var(--font-display);font-weight:800;font-size:clamp(24px,7vw,48px);line-height:1.15;color:var(--petrol);white-space:nowrap}
+.rzv6 .rzv-figuri dt{font-size:13px;line-height:17px;color:var(--ink-muted);font-weight:500}
+.rzv6 .rzv-figuri-mici{margin:28px 0 8px}
+.rzv6 .rzv-figuri-mici dd{font-size:clamp(24px,6.6vw,36px)}
+.rzv6 .rzv-oameni{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0;order:-1}
+/* cifra angajatilor: rand propriu, cu pictogramele langa ea */
+.rzv6 .rzv-figuri:not(.rzv-figuri-mici){grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))}
+.rzv6 .rzv-figuri>.rzv-f-principal{grid-column:1/-1}
+.rzv6 .rzv-figuri>.rzv-f-angajati{grid-column:1/-1;order:3;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:'om val' 'om et';column-gap:16px;align-content:center;align-items:center}
+.rzv-f-angajati .rzv-oameni{grid-area:om;max-width:168px}
+.rzv6 .rzv-figuri>.rzv-f-angajati dd{grid-area:val;white-space:normal;font-size:clamp(22px,6.4vw,36px);align-self:end}
+.rzv-f-angajati dt{grid-area:et;align-self:start}
+.rzv-om-gol{fill:var(--petrol-soft)}
+.rzv-om-plin{fill:var(--petrol)}
+
+/* capitole */
+.rzv6 .rzv-s{padding:72px 0 0;font-size:16px;font-weight:400}
+.rzv6 .rzv-s>h2{font-size:26px;line-height:32px;margin:0 0 20px}
+.rzv6 .rzv-s h3{font-size:18px;line-height:24px;margin:0 0 8px}
+.rzv6 h4{font-size:13px;line-height:18px;color:var(--ink-muted);margin:28px 0 10px}
+.rzv6 .rzv-bara-cap{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 8px}
+.rzv6 .rzv-bara6{display:flex;gap:3px;height:44px;border-radius:12px;overflow:hidden;margin:0 0 12px}
+.rzv6 .rzv-bara6 i{display:block;flex-basis:0;min-width:6px}
+.rzv-seg-ramane{background:var(--petrol-soft)}
+.rzv6 .rzv-bara6 .rzv-seg-net{background:var(--petrol)}
+.rzv6 ul.rzv-impart{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;list-style:none;margin:0;padding:0}
+.rzv6 .rzv-impart li{display:flex;align-items:center;gap:8px;margin:0}
+.rzv-impart li::before{content:'';width:12px;height:12px;border-radius:3px;background:var(--petrol-soft)}
+.rzv-impart li.rzv-i-net::before{background:var(--petrol)}
+.rzv6 .rzv-indemn{margin-top:40px}
+.rzv6 .rzv-intrebare{font-family:var(--font-display);font-weight:700;font-size:20px;line-height:28px;margin:0 0 16px}
+.rzv6 .rzv-indemn .rzv-btn,.rzv6 .rzv-final .rzv-btn{white-space:normal;max-width:100%}
+
+.rzv6 .rzv-z[hidden]{display:none}
+
+/* capitolul 2: banda petrol pe toata latimea (border-image, fara scroll orizontal) */
+.rzv6 .rzv-s.rzv-banda{border:0;margin-top:56px;padding-top:48px;padding-bottom:48px;background:var(--petrol);border-image:conic-gradient(var(--petrol) 0 0) fill 0 // 0 100vmax;color:#fff}
+.rzv6 .rzv-banda>h2{color:#fff;margin:0 0 4px;font-size:20px;line-height:27px}
+.rzv6 .rzv-banda p.rzv-mare{display:flex;flex-direction:column;margin:0 0 28px;font-family:var(--font-display);font-weight:800}
+.rzv6 .rzv-mare b{font-size:clamp(112px,38vw,200px);line-height:1;letter-spacing:-.03em}
+.rzv6 .rzv-mare span{font-size:clamp(28px,8vw,44px);line-height:1.2;color:#CFE7DF}
+.rzv-banda .rzv-seg-ramane{background:#4B8A85}
+.rzv6 .rzv-banda .rzv-bara6 .rzv-seg-net{background:#fff}
+.rzv-banda .rzv-impart li::before{background:#4B8A85}
+.rzv-banda .rzv-impart li.rzv-i-net::before{background:#fff}
+.rzv6 .rzv-banda .rzv-figuri>div{border-top-color:#4B8A85}
+.rzv6 .rzv-banda .rzv-figuri dd,.rzv6 .rzv-banda .rzv-intrebare{color:#fff}
+.rzv6 .rzv-banda .rzv-figuri dt,.rzv6 .rzv-banda .rzv-mic{color:#CFE7DF}
+.rzv6 .rzv-banda :focus-visible{outline-color:#fff}
+.rzv6 .rzv-banda .rzv-form,.rzv6 .rzv-banda .rzv-indemn~*:not(.rzv-loc),.rzv6 .rzv-banda .rzv-deschis{background:#fff;color:var(--ink);border-radius:var(--r-lg);padding:16px}
+.rzv6 .rzv-banda .rzv-form .rzv-mic,.rzv6 .rzv-banda .rzv-deschis .rzv-mic{color:var(--ink-muted)}
+.rzv6 .rzv-banda .rzv-form :focus-visible,.rzv6 .rzv-banda .rzv-deschis :focus-visible{outline-color:var(--petrol)}
+
+/* capitolul 4: diferenta desenata */
+.rzv6 .rzv-dif{margin:0 0 32px}
+.rzv6 .rzv-dif h3{font-size:14px;line-height:20px;font-weight:500;margin:0 0 12px}
+.rzv6 .rzv-d-rand{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:12px;align-items:baseline;margin:0 0 14px}
+.rzv-d-et{font-size:13px;color:var(--ink-muted)}
+.rzv6 .rzv-d-rand b{font-family:var(--font-display);font-size:22px;line-height:28px;font-weight:800;color:var(--ink-muted)}
+.rzv6 .rzv-d-maine b{color:var(--petrol)}
+.rzv-d-forme{grid-column:2;display:flex;gap:4px;height:28px;margin-top:4px}
+.rzv-d-forme i{flex:1 1 0;min-width:0;border-radius:6px;background:var(--petrol)}
+.rzv-d-azi .rzv-d-forme i.rzv-plin{background:#7FB3A9}
+.rzv-d-forme i.rzv-gol{background:none;border:1px dashed var(--line-strong)}
+
+/* timpul recâștigat */
+.rzv-t0,.rzv-a0 .rzv-a-ore{background:#0F4C4A}
+.rzv-t1,.rzv-a1 .rzv-a-ore{background:#1F6663}
+.rzv-t2,.rzv-a2 .rzv-a-ore{background:#35807B}
+.rzv-t3,.rzv-a3 .rzv-a-ore{background:#7FB3A9}
+.rzv-t4,.rzv-a4 .rzv-a-ore{background:#CFE7DF}
+.rzv6 ol.rzv-actiuni{list-style:none;margin:28px 0 0;padding:0}
+.rzv6 .rzv-actiuni li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;margin:0;padding:24px 0;border-top:1px solid var(--line)}
+.rzv6 .rzv-actiuni li.rzv-fara-ore{grid-template-columns:minmax(0,1fr)}
+.rzv6 .rzv-actiuni p{margin:0 0 6px;font-size:15px;line-height:23px}
+.rzv6 .rzv-actiuni p.rzv-a-ore{align-self:start;display:flex;flex-direction:column;align-items:center;justify-content:center;height:72px;border-radius:16px;color:#fff;margin:0}
+.rzv6 .rzv-a-ore b{font-family:var(--font-display);font-size:28px;line-height:30px;font-weight:800}
+.rzv6 .rzv-a-ore span{font-size:12px;line-height:15px}
+.rzv6 .rzv-actiuni li.rzv-a3 .rzv-a-ore,.rzv6 .rzv-actiuni li.rzv-a4 .rzv-a-ore{color:var(--ink)}
+
+/* azi vs. cu AI */
+.rzv6 table.rzv-comparatie{width:100%;table-layout:fixed;border-collapse:collapse;text-align:left;margin:0 0 28px}
+.rzv-comparatie th,.rzv-comparatie td{text-align:left;vertical-align:top;padding:0 12px 0 0}
+.rzv6 .rzv-comparatie thead th{font-size:13px;color:var(--ink-muted);padding-bottom:6px}
+.rzv6 .rzv-comparatie tbody th{font-size:14px;line-height:20px;font-weight:500;border-top:1px solid var(--line);padding-top:14px}
+.rzv6 .rzv-comparatie td{font-family:var(--font-display);font-weight:800;font-size:22px;line-height:28px;padding-top:4px;padding-bottom:14px;color:var(--ink-muted)}
+.rzv6 .rzv-comparatie td+td{color:var(--petrol)}
+.rzv6 .rzv-venit{background:var(--mist);border-radius:var(--r-lg);padding:20px;margin:0 0 20px}
+.rzv6 .rzv-venit p{margin:0}
+.rzv6 .rzv-venit-n{font-family:var(--font-display);font-weight:800;font-size:36px;line-height:44px;color:var(--petrol)}
+.rzv6 .rzv-simbuton{white-space:normal;max-width:100%}
+.rzv6 .rzv-simcutie .rzv-s{padding-top:32px}
+.rzv6 .rzv-simcutie .rzv-s>h2{font-size:19px;line-height:25px}
+
+/* departamentul */
+.rzv6 .rzv-manager{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--petrol);color:#fff;border-radius:var(--r-lg);padding:14px;margin:0}
+.rzv6 .rzv-manager span{font-size:12px;color:var(--petrol-soft)}
+.rzv6 ol.rzv-linie{list-style:none;margin:0 0 0 7px;padding:0;border-left:2px solid var(--line-strong)}
+.rzv6 .rzv-linie li{position:relative;margin:0;padding:0 0 18px 24px}
+.rzv6 .rzv-linie li:last-child{padding-bottom:0}
+.rzv-linie li::before{content:'';position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--petrol)}
+.rzv6 .rzv-linie b,.rzv6 .rzv-linie span{display:block}
+.rzv6 .rzv-linie span{font-size:14px;line-height:21px;color:var(--ink-muted)}
+.rzv6 .rzv-doua{display:grid;grid-template-columns:minmax(0,1fr);column-gap:32px}
+.rzv6 .rzv-aproape{margin:28px 0 0;color:var(--ink-muted)}
+.rzv6 .rzv-f-principal dd{font-size:clamp(32px,10vw,56px)}
+.rzv6 ul.rzv-lista{margin:0 0 0 18px;padding:0;font-size:15px;line-height:23px}
+.rzv6 .rzv-demo-buton{margin-top:28px}
+.rzv6 .rzv-demo{margin-top:16px}
+.rzv6 .rzv-ascuns{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* demonstrația rămâne pe o coloană și pe desktop */
+.rzv6 .rzv-demo ol.dm-flux{display:flex;flex-direction:column;gap:22px}
+.rzv6 .rzv-demo .dm-agenti ul{display:block}
+.rzv6 .rzv-demo .dm-nod+.dm-nod::before{display:block}
+.rzv6 .rzv-demo .dm-nod+.dm-nod::after{left:calc(50% - 4px);top:-9px;border:5px solid transparent;border-top-color:var(--line-strong);border-bottom:0}
+
+/* final și detalii */
+.rzv6 .rzv-final{text-align:center}
+.rzv6 .rzv-final>h2{text-align:center;font-size:24px;line-height:31px}
+.rzv6 .rzv-final .rzv-link{display:block;margin:4px auto 0}
+.rzv6 .rzv-final .rzv-form{text-align:left}
+.rzv6 .rzv-unelte{margin-top:56px}
+.rzv6 .rzv-unelte summary{font-size:14px;font-weight:500;color:var(--ink-muted)}
+.rzv6 .rzv-calcul{margin:0 0 20px}
+.rzv6 .rzv-calcul>div{padding:10px 0;border-bottom:1px solid var(--line)}
+.rzv6 .rzv-calcul dt{font-size:13px;color:var(--ink-muted)}
+.rzv6 .rzv-calcul dd{margin:0}
+.rzv6 .rzv-calcul dd span{display:block;font-size:13px;line-height:18px;color:var(--ink-muted)}
+.rzv6 .rzv-rafinare{margin:0}
+
+.rzv6 .rzv-linie li{padding-bottom:12px}
+@media (min-width:700px){
+  .rzv6 .rzv-figuri:not(.rzv-figuri-mici):not(:has(.rzv-f-angajati)):not(:has(.rzv-f-principal)){grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rzv6 .rzv-doua{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rzv6 ol.rzv-linie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px;border-left:0}
+  .rzv6 .rzv-cap{padding-top:40px}
+  .rzv6 h1{font-size:40px;line-height:48px}
+  .rzv6 .rzv-lead{font-size:18px;line-height:28px}
+  .rzv6 .rzv-s{padding-top:104px}
+  .rzv6 .rzv-s>h2{font-size:32px;line-height:39px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .rzv6 .rzv-s{transition:opacity .5s ease,transform .5s ease}
+  .rzv6 .rzv-s.rzv-asteapta{opacity:0;transform:translateY(18px)}
+}
+@media print{.rzv6 .rzv-s.rzv-asteapta{opacity:1;transform:none}}

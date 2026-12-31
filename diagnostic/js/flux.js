@@ -446,7 +446,8 @@
     var putin = H < PRAG_PUTIN;
     var max = Math.max.apply(null, act.map(function (x) { return x.ore; }).concat([1]));
     var oameni = (CO && CO.capacitate.marime_max[a.marime]) || 1;
-    var tarif = nr(o.tarif) && o.tarif > 0 ? o.tarif : (CO ? CO.general[solo ? 'cost_eu_solo_implicit' : 'cost_om_implicit'].valoare : 0);
+    var CS = (typeof module !== 'undefined' && module.exports && typeof require === 'function') ? require('./costuri.js') : root.DG.costuri;
+    var tarif = nr(o.tarif) && o.tarif > 0 ? o.tarif : (CS ? CS.medii(a)[solo ? 'eu' : 'om'] : 0);
     var scene = [];
     var dom = insiruire(domenii(a).map(function (s) { return T.domenii[s] || s; }));
     scene.push({ id: 'oglinda', titlu: u(solo ? T.oglinda_solo : T.oglinda_echipa, { domenii: dom, echipa: T.echipa[a.marime] || '' }),

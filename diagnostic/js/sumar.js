@@ -13,6 +13,7 @@
   var SIM = node ? require('./simulatoare.js') : root.DG.simulatoare;
   var OP = node ? require('./oportunitati.js') : root.DG.oportunitati;
   var PL = node ? require('./plan.js') : root.DG.plan;
+  var CS = node ? require('./costuri.js') : root.DG.costuri;
   function desc() { return node ? require('./descoperiri.js') : root.DG.descoperiri; } // poate lipsi din pagina
   function dim() { return node ? require('./dimensiuni.js') : root.DG.dimensiuni; } // poate lipsi din pagina
 
@@ -482,8 +483,12 @@
     var ore = null, lei = null;
     if (cu.length) {
       ore = { total: { lo: tot.lo * SL, mid: tot.mid * SL, hi: tot.hi * SL }, antreprenor: sEu * SL, echipa: sEch * SL, necunoscut: sNec * SL, minim: minim };
-      var lEu = ore.antreprenor * tarife.eu, lEch = ore.echipa * tarife.om;
-      var nLo = ore.necunoscut * Math.min(tarife.om, tarife.eu), nHi = ore.necunoscut * Math.max(tarife.om, tarife.eu);
+      // fiecare activitate are ratele ei (rol si segment, vezi costuri.js)
+      var pe = function (f) { return suma(cu, function (x) { return f(x, tarife.de(x.id)); }) * SL; };
+      var lEu = pe(function (x, t) { return x.pondere === null ? 0 : x.ore.mid * x.pondere * t.eu; });
+      var lEch = pe(function (x, t) { return x.pondere === null ? 0 : x.ore.mid * (1 - x.pondere) * t.om; });
+      var nLo = pe(function (x, t) { return x.pondere === null ? x.ore.mid * Math.min(t.om, t.eu) : 0; });
+      var nHi = pe(function (x, t) { return x.pondere === null ? x.ore.mid * Math.max(t.om, t.eu) : 0; });
       lei = { total: { lo: lEu + lEch + nLo, hi: lEu + lEch + nHi }, antreprenor: lEu, echipa: lEch, necunoscut: { lo: nLo, hi: nHi }, tarife: tarife };
     }
     var recup;
@@ -492,11 +497,14 @@
       var cn = acts.filter(function (x) { return x.net; });
       var s = function (camp, k) { return suma(cn, function (x) { return x.detaliu[camp][k]; }) * SL; };
       var leiNet = function (k, nec) {
-        return suma(cn, function (x) { return x.net[k] * (x.pondere === null ? nec : x.pondere * tarife.eu + (1 - x.pondere) * tarife.om); }) * SL;
+        return suma(cn, function (x) {
+          var t = tarife.de(x.id);
+          return x.net[k] * (x.pondere === null ? nec(t.om, t.eu) : x.pondere * t.eu + (1 - x.pondere) * t.om);
+        }) * SL;
       };
       recup = {
         lo: s('net', 'lo'), mid: s('net', 'mid'), hi: s('net', 'hi'),
-        lei: { lo: leiNet('lo', Math.min(tarife.om, tarife.eu)), hi: leiNet('hi', Math.max(tarife.om, tarife.eu)) },
+        lei: { lo: leiNet('lo', Math.min), hi: leiNet('hi', Math.max) },
         brut_mid: s('brut', 'mid'), verificare_mid: s('verificare', 'mid'), intretinere_mid: s('intretinere', 'mid')
       };
     }
@@ -505,7 +513,7 @@
 
   /* cu productia completata, activitatea simulata primeste orele din volum si durate (cu verificarea inclusa).
      Orele bifate raman in S.ore si S.activitati; aceasta e baza pentru comparatie, valoarea muncii si raport. */
-  function bazaProductie(a, sector, acts, tarife) {
+  function bazaProductie(a, sector, acts, optiuni) {
     var d = a.sim && a.sim.productie ? SIM.calculeaza('productie', a.sim.productie, null, sector) : null;
     if (!d || !d.complet) { return null; }
     var reale = acts.filter(function (x) { return x.id !== 'alta'; });
@@ -520,7 +528,7 @@
     });
     var tot = {};
     ['lo', 'mid', 'hi'].forEach(function (k) { tot[k] = suma(noi.filter(function (x) { return x.ore; }), function (x) { return x.ore[k]; }); });
-    var cf = cifre(noi, tot, null, tarife, false);
+    var cf = cifre(noi, tot, null, CS.tabel(noi, optiuni), false);
     return { activitate: tinta.id, ore: cf.ore, lei: cf.lei, recuperabil: cf.recup, componente: eco() ? eco().componente(noi, SL) : null };
   }
 
@@ -590,11 +598,8 @@
     var fara = acts.filter(function (x) { return !x.ore; });
     var tEu = (a.tarif_eu > 0 && a.tarif_eu <= PRET_MAX) ? Number(a.tarif_eu) : null;
     var tOm = (a.tarif_om > 0 && a.tarif_om <= PRET_MAX) ? Number(a.tarif_om) : null;
-    var tarife = {
-      eu: tEu !== null ? tEu : (solo ? C.general.cost_eu_solo_implicit.valoare : C.general.cost_eu_implicit.valoare),
-      om: tOm !== null ? tOm : C.general.cost_om_implicit.valoare,
-      implicit: tEu === null && tOm === null
-    };
+    var optiuni = { sector: sector, marime: marime, solo: solo, tarif_eu: tEu, tarif_om: tOm };
+    var tarife = CS.tabel(acts, optiuni);
 
     // ore pe saptamana
     var sEu = suma(cu, function (x) { return x.pondere === null ? 0 : x.ore.mid * x.pondere; });
@@ -631,7 +636,7 @@
     var etaje = calcEtaje(sector, acts, blocaje, prima);
     var numeNou = numeDupaActivitate(a, sector, acts);
     if (numeNou) { etaje[3].nume = numeNou; }
-    var baza = neplauzibil ? null : bazaProductie(a, sector, acts, tarife);
+    var baza = neplauzibil ? null : bazaProductie(a, sector, acts, optiuni);
 
     var ipoteze = ['Tarifele orare și procentele de preluare sunt estimări de lucru.', 'Dependența de tine e dedusă din răspunsuri, nu măsurată.'];
     if (!preg.raspuns) { ipoteze.push('Nu știm cât de ordonată e informația, așa că între cifra mică și cea mare e o diferență mai mare.'); }
@@ -758,6 +763,10 @@
   function rot(v) { return Math.round(v + 1e-9); }
   function rot10(v) { return rot(v / 10) * 10; }
 
+  function tarifeAfisate(t) {
+    return { eu: t.eu, om: t.om, implicit: t.implicit, pe_activitate: t.pe_activitate.map(function (x) { return Object.assign({}, x); }) };
+  }
+
   function afiseaza(S) {
     var out = { ore: null, lei: null, recuperabil: null, resurse: null, componente: null, economie: null };
     if (S.ore) {
@@ -784,7 +793,7 @@
       out.lei = {
         total: { lo: tlo, mid: rot10((L.total.lo + L.total.hi) / 2), hi: thi }, antreprenor: q[0], echipa: q[1],
         necunoscut: { lo: q[2], hi: Math.max(0, thi - q[0] - q[1]) },
-        tarife: { eu: L.tarife.eu, om: L.tarife.om, implicit: L.tarife.implicit }
+        tarife: tarifeAfisate(L.tarife)
       };
     }
     var B5 = S.baza || null;
@@ -796,7 +805,7 @@
         declarat: S.ore ? rot(S.ore.total.mid) : 0 });
       var bl = B5.lei;
       var lq = imparte([bl.antreprenor / 10, bl.echipa / 10, bl.necunoscut.lo / 10], rot10(bl.total.lo) / 10).map(function (v) { return v * 10; });
-      out.lei = { total: { lo: rot10(bl.total.lo), hi: rot10(bl.total.hi) }, antreprenor: lq[0], echipa: lq[1], necunoscut: { lo: lq[2], hi: rot10(bl.necunoscut.hi) }, tarife: bl.tarife };
+      out.lei = { total: { lo: rot10(bl.total.lo), hi: rot10(bl.total.hi) }, antreprenor: lq[0], echipa: lq[1], necunoscut: { lo: lq[2], hi: rot10(bl.necunoscut.hi) }, tarife: tarifeAfisate(bl.tarife) };
     }
     var r = B5 ? B5.recuperabil : S.recuperabil;
     if (r.lo === null) { out.recuperabil = { lo: null, mid: null, hi: null, lei: null, motiv: r.motiv, mic: false }; }
@@ -859,15 +868,16 @@
     });
     var R = S.recomandare;
     var numeAct = S.activitati.filter(function (x) { return x.id === R.activitate; })[0];
-    var tinta = R.departament ? R.departament.nume : (R.intre ? R.intre.map(function (x) { return x.nume; }).join(' sau ') : (numeAct ? numeAct.nume : ''));
+    var C = d.concluzie || null; // concluzia de pe ecran, daca apelantul o are
+    var tinta = C && C.departament ? C.departament : (R.departament ? R.departament.nume : (R.intre ? R.intre[0].nume : (numeAct ? numeAct.nume : '')));
     var ops = S.oportunitati.map(function (o) { return o.categorie + ': ' + o.departament; }).filter(function (x, i, l) { return l.indexOf(x) === i; });
     var etape = S.plan.etape.map(function (e) { return e.zile + ' ' + e.titlu; }).join('; ');
     var r = f.recuperabil;
     var intervale = ca(d.intervale).join(', ').slice(0, 200);
     // bucatile care pot lipsi cand mesajul e prea lung, scoase de la coada
-    var extra = [' | Concluzie: ' + R.titlu, ' | Oportunități: ' + (ops.join(', ') || 'niciuna'),
+    var extra = [C ? '' : ' | Concluzie: ' + R.titlu, ' | Oportunități: ' + (ops.join(', ') || 'niciuna'),
       R.intrebare ? ' | De aflat: ' + R.intrebare.text : '', ' | Plan: ' + etape];
-    var cap = 'Raport: ' + String(d.url || '') + ' | Firma: ' + (S.firma.sector || '?') + ', ' + (S.firma.marime || '?');
+    var cap = 'Raport: ' + String(d.url || '') + ' | Firma: ' + (S.firma.sector || '?') + ', ' + (S.firma.marime || '?') + (C ? ' | Concluzie: ' + C.text : '');
     var coada = function () { return (f.ore ? ' | Total ' + f.ore.total.mid + ' h: tu ' + f.ore.antreprenor + ', echipa ' + f.ore.echipa + ', neclar ' + f.ore.necunoscut : ' | Total: neclar') +
       ' | Dependență: ' + S.dependenta.nivel +
       ' | Blocaje: ' + (S.blocaje.map(function (b) { return b.id; }).join(', ') || 'niciunul') +

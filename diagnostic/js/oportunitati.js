@@ -575,8 +575,7 @@
       var ord = ordoneaza(trec);
       var ales = trec.filter(function (c) { return c.etaj === a.prefera; })[0];
       if (ord.length === 2 && ales && ord.indexOf(ales) >= 0 && intrebare(ord).id === 'prefera') { ord = [ales]; }
-      if (ord.length === 1) {
-        var A = ord[0];
+      function alege(A) {
         var B = ordoneaza(trec.filter(function (c) { return c !== A; }))[0] || toti.filter(function (c) { return c !== A; })[0];
         R.tip = 'departament';
         R.departament = { nivel: A.etaj, nume: A.departament };
@@ -599,19 +598,28 @@
           : (A.criterii.comercial.nivel === NEC ? 'Cifrele reale despre cereri și vânzări pot întări sau răsturna alegerea.' : 'Alte ore sau alte cifre comerciale pot schimba ordinea.');
         return R;
       }
-      var X = ord[0], Y = ord[1];
-      R.tip = 'de_departajat';
-      R.intre = [{ nivel: X.etaj, nume: X.departament }, { nivel: Y.etaj, nume: Y.departament }];
-      R.intrebare = intrebare(ord);
-      var h = X.net_luna >= (Y.net_luna || 0) ? X : Y, v = h === X ? Y : X;
-      R.concluzie = v.scurgeri && h.net_luna >= 1 ? 'Mai multe ore sunt la ' + gh(h.departament) + ', iar semnele comerciale sunt la ' + gh(v.departament) + '. Lipsește cifra care să le pună pe același cântar.'
-        : 'Din ce ne-ai spus, ' + gh(X.departament) + ' și ' + gh(Y.departament) + ' sunt încă prea aproape ca să alegem.';
-      var pt = function (P, Q) { return gh(P.departament) + ': ' + mic(dovezi(P, Q, a, ctx, s)[0] || fraza(P.motiv_poarta)); };
-      R.de_ce = [pt(X, Y), pt(Y, X)];
-      var cat = function (P) { return gh(P.departament) + (P.net_luna >= 1 ? ' are ' + cam(P.net_luna) + ' de eliberat' : ' are ' + (P.scurgeri === 1 ? 'un semn comercial' : P.scurgeri + ' semne comerciale')); };
-      R.de_ce_nu = ['Nu alegem încă: ' + cat(X) + ', iar ' + cat(Y) + '.'];
-      R.ce_ar_schimba = R.intrebare.text;
-      return R;
+      function departajeaza(doi) {
+        var obiectiv = function (c, k) { var o = OBIECTIV[k]; return o && o[c.etaj] ? RANG[o[c.etaj]] : 0; };
+        var reguli = [
+          ['venit', function (c) { return c.bani.venit > 0 ? c.bani.venit : 0; }, 'în simulare are venit calculat mai mare'],
+          ['obiectiv', function (c) { return obiectiv(c, a.vreau); }, 'ajută mai direct ce vrei pentru firmă'],
+          ['obiectiv', function (c) { return obiectiv(c, a.dorinta); }, 'ajută mai direct ce îți dorești'],
+          ['usa', function (c) { return c.scurgeri; }, 'acolo ai semnalat că scapă clienți'],
+          ['scor', function (c) { return c.scor.mijloc; }, 'iese puțin înainte pe ansamblul criteriilor']
+        ];
+        var r = reguli.filter(function (x) { return x[1](doi[0]) !== x[1](doi[1]); })[0] || reguli[reguli.length - 1];
+        var A = r[1](doi[1]) > r[1](doi[0]) ? doi[1] : doi[0], B = A === doi[0] ? doi[1] : doi[0];
+        alege(A);
+        R.departajat_prin = r[0];
+        var motiv = gh(A.departament) + ' trece înainte: ' + r[2] + '.';
+        R.aproape = { nivel: B.etaj, nume: B.departament, motiv: motiv };
+        R.de_ce_nu = [gh(B.departament) + ' e aproape. ' + motiv];
+        R.intrebare = intrebare([A, B]);
+        R.ce_ar_schimba = R.intrebare.text;
+        return R;
+      }
+      if (ord.length === 1) { return alege(ord[0]); }
+      return departajeaza(ord);
     }
 
     if (ctx.recup.lo === null) { return masoara('Datele nu ajung încă pentru o alegere, așa că întâi măsurăm.'); }

@@ -5,6 +5,8 @@
   var node = typeof module !== 'undefined' && module.exports && typeof require === 'function';
   var C = node ? require('./coeficienti.js') : root.DG.coef;
 
+  var CS = node ? require('./costuri.js') : root.DG.costuri;
+
   var CLASE = { validat_implementare: 'validat prin implementare reală', sursa_publica: 'sursă publică', estimare_interna: 'estimare internă' };
   // id ipoteza -> id din date/dovezi_proiecte.json (clasificare MĂSURATĂ). Gol: nicio dovada nu masoara inca un procent de aici.
   var VALIDATE = {};
@@ -25,11 +27,11 @@
       var p = C.procese[id].pct;
       return intrare('pct.' + id, 'Cât din timp poate prelua sistemul (%), ' + id, p.valoare, p.incredere, p.sursa);
     });
-    var v = C.verificare_umana, i = C.implementare.intretinere_ore_luna, g = C.general;
+    var v = C.verificare_umana, i = C.implementare.intretinere_ore_luna;
     out.push(intrare('verificare_umana', 'Partea din orele preluate care rămâne la verificare, pe risc', v.rezerva, v.incredere, v.sursa));
     out.push(intrare('intretinere', 'Ore de întreținere pe lună, pe complexitate', { 1: i[1], 2: i[2], 3: i[3] }, i.incredere, i.sursa));
-    ['cost_eu_implicit', 'cost_eu_solo_implicit', 'cost_om_implicit'].forEach(function (k) {
-      out.push(intrare('tarif.' + k, 'Tarif orar implicit, editabil (lei)', g[k].valoare, g[k].incredere, g[k].sursa));
+    Object.keys(CS.ROLURI).forEach(function (r) {
+      out.push(intrare('tarif.' + r, 'Cost lunar al firmei, jos / mijloc / sus (lei), ' + r + '; ora = cost / ' + CS.ORE_LUNA + ', editabil', CS.ROLURI[r], 'B', CS.SURSA_REPER));
     });
     out.push(intrare('lipsa_mod', 'Grad actual de automatizare necunoscut', LIPSA_MOD, 'ipoteza', 'ipoteză de lucru'));
     return out;

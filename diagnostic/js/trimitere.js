@@ -81,7 +81,7 @@
     if (!a && cod && M) { var d = M.decodeaza(cod); if (d.ok) a = d.a; }
     if (!cod && a && M) cod = M.codeaza(a);
     var S = l.S || (a && SM ? SM.construieste(a) : null);
-    return { cod: cod, S: S, SM: SM };
+    return { cod: cod, S: S, SM: SM, a: a };
   }
 
   // Forma ceruta de Worker-ul /api/formular (dirijor-formular): campuri text, fiecare taiat la 2000 de caractere.
@@ -94,7 +94,9 @@
     var d = date(l);
     var url = baza + '#r=' + d.cod;
     var intervale = (l.intervale || []).map(function (i) { return i.zi + ' ' + i.parte; });
-    var mesaj = d.S ? d.SM.rezumatLead(d.S, { url: url, cere: !!l.discutie, intervale: intervale, marketing: !!mk.acord })
+    var RG = modul('raport', './raport.js');
+    var c = d.S && d.a && RG ? RG.concluzieScurta(d.S, d.a) : null; // aceeasi concluzie ca pe ecran
+    var mesaj = d.S ? d.SM.rezumatLead(d.S, { url: url, cere: !!l.discutie, intervale: intervale, marketing: !!mk.acord, concluzie: c })
       : 'Raport: ' + url + ' | 1:1: ' + (l.discutie ? 'da, ' + intervale.join(', ') : 'nu') + ' | Marketing: ' + (mk.acord ? 'da' : 'nu');
     // dovada acordului (momentul bifei), doar daca incape
     var dovada = mk.acord && mk.la ? ' (bifat la ' + mk.la + ')' : '';

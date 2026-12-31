@@ -117,9 +117,9 @@
       });
     } else if (grup === 'tarife') {
       var solo = a.marime === '1';
-      var eu = CO.general[solo ? 'cost_eu_solo_implicit' : 'cost_eu_implicit'].valoare;
-      pune('tarif_eu', 'tarif_eu', T().tarif_eu, 'numar', a.tarif_eu, { max: TARIF_MAX, implicit: eu });
-      if (!solo) pune('tarif_om', 'tarif_om', T().tarif_om, 'numar', a.tarif_om, { max: TARIF_MAX, implicit: CO.general.cost_om_implicit.valoare });
+      var med = dg('costuri', './costuri.js').medii(a);
+      pune('tarif_eu', 'tarif_eu', T().tarif_eu, 'numar', a.tarif_eu, { max: TARIF_MAX, implicit: med.eu });
+      if (!solo) pune('tarif_om', 'tarif_om', T().tarif_om, 'numar', a.tarif_om, { max: TARIF_MAX, implicit: med.om });
     } else if (grup === 'sursa') {
       pune('sursa_clienti', 'sursa_clienti', 'De unde vin azi cei mai mulți clienți noi?', 'unic', a.sursa_clienti,
         { optiuni: [['recomandari', 'Din recomandări'], ['cautare', 'Din căutări pe internet'], ['retele', 'Din rețele sociale'], ['reclame', 'Din reclame'], ['nu_stiu', 'Nu știu']].map(function (v) { return { v: v[0], eticheta: v[1] }; }) });

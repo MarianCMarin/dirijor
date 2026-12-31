@@ -1740,9 +1740,26 @@
     var sm = {};
     Object.keys(SIM.TIPURI).forEach(function (t) { var d = SIM.curata(t, (a.sim || {})[t]); if (Object.keys(d).length) { sm[t] = d; } });
     if (Object.keys(sm).length) { o.sm = sm; }
+    var ec = curataEconomii(a.economii);
+    if (Object.keys(ec).length) { o.ec = ec; }
+    if (typeof a.pentru_client === 'boolean') { o.pc = a.pentru_client; }
     if (Number.isInteger(a.prefera) && a.prefera >= 0 && a.prefera <= 7) { o.pf = a.prefera; }
     if (['recomandari', 'cautare', 'retele', 'reclame', 'nu_stiu'].indexOf(a.sursa_clienti) >= 0) { o.sc = a.sursa_clienti; }
     return b64urlEnc(JSON.stringify(o));
+  }
+
+  // platile care pot disparea (economii.js): doar cheile si limitele cunoscute
+  function curataEconomii(d) {
+    var out = {};
+    if (!d || typeof d !== 'object' || Array.isArray(d)) { return out; }
+    ['externalizari', 'ore_suplimentare', 'erori', 'alte'].forEach(function (id) {
+      var lei = d[id + '_lei'], pct = d[id + '_pct'];
+      if (esteNr(lei) && lei >= 0 && lei <= 10000000) { out[id + '_lei'] = lei; }
+      if (esteNr(pct) && pct >= 0 && pct <= 100) { out[id + '_pct'] = pct; }
+    });
+    ['cost_lunar', 'implementare'].forEach(function (k) { if (esteNr(d[k]) && d[k] >= 0 && d[k] <= 10000000) { out[k] = d[k]; } });
+    if (typeof d.activitate === 'string' && idActivitate(d.activitate)) { out.activitate = d.activitate; }
+    return out;
   }
 
   function decodeazaV2(o) {
@@ -1754,7 +1771,7 @@
       return v.slice();
     }
     var a = { activitati: [], ore_act: {}, cine_act: {}, pondere_act: {}, mod_act: {}, incidente: [], opriri: [] };
-    Object.keys(o).forEach(function (k) { if (['v', 's', 'm', 'ac', 'oa', 'cn', 'pd', 'md', 'in', 'op', 'dz', 'vr', 'pv', 'po', 'opt', 'lv', 'al', 'sm', 'pf'].indexOf(k) < 0) { rau(k, 'cheie_necunoscuta'); } });
+    Object.keys(o).forEach(function (k) { if (['v', 's', 'm', 'ac', 'oa', 'cn', 'pd', 'md', 'in', 'op', 'dz', 'vr', 'pv', 'po', 'opt', 'lv', 'al', 'sm', 'pf', 'ec', 'pc'].indexOf(k) < 0) { rau(k, 'cheie_necunoscuta'); } });
     if (o.s !== undefined) { if (L.sectoare.indexOf(o.s) >= 0) { a.sector = o.s; } else { rau('s'); } }
     if (o.m !== undefined) { if (L.marimi.indexOf(o.m) >= 0) { a.marime = o.m; } else { rau('m'); } }
     if (o.ac !== undefined) {
@@ -1814,6 +1831,11 @@
         });
       }
     }
+    if (o.ec !== undefined) {
+      var e = curataEconomii(o.ec);
+      if (!obi(o.ec) || Object.keys(e).length !== Object.keys(o.ec).length) { rau('ec'); } else { a.economii = e; }
+    }
+    if (o.pc !== undefined) { if (typeof o.pc === 'boolean') { a.pentru_client = o.pc; } else { rau('pc'); } }
     if (erori.length) { return { ok: false, v: 2, r: null, a: null, erori: erori, avertismente: [] }; }
     return { ok: true, v: 2, r: null, a: a, erori: [], avertismente: (a.link_vechi ? ['link_vechi'] : []).concat(a.algoritm_vechi ? ['recalculat'] : []) };
   }

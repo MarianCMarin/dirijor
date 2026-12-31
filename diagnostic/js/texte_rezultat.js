@@ -1,64 +1,53 @@
-/* texte_rezultat.js - toate textele ecranului de rezultat (v4). {x} se inlocuieste in rezultat.js.
+/* texte_rezultat.js - toate textele ecranului de rezultat (v5). {x} se inlocuieste in rezultat.js.
    Script clasic: window.DG.texte_rezultat si module.exports. Textele asteapta aprobarea lui Marian. */
 (function (root) {
   'use strict';
   var T = {
-    /* ecranul de rezultat v4 (docs/13, secțiunea 6). Concluziile și motivele vin din Sumar. */
-    cta: {
-      departament_scop: 'Vreau planul pentru {scop}', departament: 'Vreau planul pentru „{dep}”',
-      scop: { clienti: 'mai mulți clienți', promovare: 'promovare constantă', lansare: 'lansare', extindere: 'extindere', oameni: 'o echipă mai liberă', calitate: 'calitate constantă', furnizori: 'furnizori ținuți sub control', fonduri: 'finanțare' },
-      de_departajat: 'Vreau planul și cum aleg între cele două',
-      optimizare: 'Vreau pașii pentru această îmbunătățire',
-      pastreaza: 'Vreau planul de reevaluare', pastreaza_volum: 'Vreau planul pentru mai mult volum',
-      masoara: 'Vreau experimentul de 7 zile', masoara_clienti: 'Vreau planul de 7 zile pentru clienți'
-    },
+    /* ecranul de rezultat v5. Concluziile, motivele si butonul vin din Sumar. */
     hero: {
       eticheta: 'Rezultatul tău · estimare',
-      ore: 'Ore declarate pe lună', ore_minim: 'Ore declarate pe lună, minimum', valoare: 'Valoarea lor pe lună', recuperabil: 'Recuperabil pe lună', oportunitate: 'Principala oportunitate',
-      intre: '{lo} - {hi}', tu: 'tu', echipa: 'echipă', necunoscut: 'neîmpărțit', recup_nestiut: 'Încă nu știm', recup_mic: 'puțin', sub_ora: 'sub o oră',
+      timp: 'Timp care se poate elibera', bani: 'Bani', crestere: 'Creștere', valoare: 'Valoarea orelor declarate',
+      pe_luna: '{n} pe lună', din_declarate: 'Din {n} declarate pe lună.', din_volum: 'Din {n} din volum pe lună.', nestiut: 'Încă nu știm', nu_promisiune: 'Estimare, depinde de ce se vinde.', economie_nota: 'Apare doar dacă plata chiar se oprește.',
+      observat: 'Ce am observat', de_ce_titlu: 'De ce spunem asta',
+      intre: '{lo} - {hi}', sub_ora: 'sub o oră',
       tarif: '{eu} lei/oră la tine, {om} la echipă', tarif_solo: '{eu} lei/oră', ipoteza: 'ipoteza noastră, schimb-o cu a ta', tarif_al_tau: 'tarifele tale', schimba: 'Schimbă tariful',
-      eroare_ore: 'cifrele de verificat',
-      pastreaza: 'Păstrezi procesul', masoara: 'Măsurare 7 zile',
       sub_cta: 'Rezultatul rămâne liber. Planul se deschide cu nume și email.',
-      recalculat: 'Recalculat cu varianta nouă a diagnosticului.',
-      rafineaza: 'Fă rezultatul mai precis'
+      recalculat: 'Recalculat cu varianta nouă a diagnosticului.'
+    },
+    semnale: {
+      incape_azi: 'Cererea spusă de tine încape și azi, fără sistem.',
+      verifica_executia: 'Vânzările în plus cer și execuție: le poate face echipa de acum?',
+      neverosimil: 'Suma e mult peste munca pe care ne-ai descris-o. Verifică cifrele înainte să te bazezi pe ea.',
+      sub_optimist: 'Durata aleasă de tine ({m} minute minim în estimarea noastră optimistă) e mai scurtă decât optimistul. La optimist ar fi {h} pe lună în total.'
     },
     schimbare: {
-      titlu: 'Ce s-a schimbat după răspunsurile noi', inainte: 'Înainte', acum: 'Acum',
-      aceeasi: 'Concluzia rămâne aceeași. Cifrele de pe pagină sunt actualizate.'
-    },
-    oportunitati: {
-      titlu: 'Ce oportunități ai', nimic: 'Din răspunsuri nu reiese încă o oportunitate clară.', mai: 'Încă {n}', ramane: 'rămâne la tine',
-      detalii: '+ Detalii',
-      categorii: { comercial: 'Dezvoltare comercială', resurse: 'Optimizarea resurselor', capacitate: 'Creșterea capacității', autonomie: 'Mai puțină dependență de tine' },
-      incredere: { declarat: 'din ce ai declarat', partial: 'date parțiale', insuficient: 'date insuficiente' },
-      usi: 'Uși prin care poate pleca un client', usa: '{nume}: ușa {stare}',
-      cota: '{pct}% din ore: {nume}', cine: 'Ore pe lună: tu {eu}, echipa {om}', usi_cota: '{n} din {total} uși pot lăsa un client să plece'
+      titlu: 'Ce s-a schimbat după răspunsurile noi', inainte: 'Înainte', acum: 'Acum', detalii: 'Înainte și acum',
+      aceeasi: 'Concluzia rămâne aceeași. Cifrele de pe pagină sunt actualizate.',
+      anunt: 'Recomandarea s-a schimbat: acum este „{nume}”. {motiv}'
     },
     azi: {
-      titlu: 'Azi față de posibil', titlu_masoara: 'Ce măsori în 7 zile',
-      tu: 'La tine', echipa: 'La echipă', total: 'Azi, declarat', posibil: 'Se poate elibera',
-      ore_luna: '{n} pe lună',
+      titlu: 'Astăzi față de posibil cu AI', titlu_masoara: 'Ce măsori în 7 zile',
+      total: 'Astăzi: munca declarată', total_volum: 'Astăzi: munca din volumul tău', posibil: 'Cu AI: aceeași muncă, împărțită',
+      ore_luna: '{n} pe lună', la_tine: 'La tine {n}', la_echipa: 'la echipă {n}', neimpartit_azi: 'neîmpărțit {n}',
+      segmente: { neautomatizabil: 'Rămâne ca azi', verificare: 'Verificarea ta', intretinere: 'Întreținerea sistemului', net: 'Se poate elibera', fara_estimare: 'Fără estimare' },
+      explicatie: 'Bara de jos împarte orele de sus: ce rămâne la oameni, ce se duce pe verificat și întreținut și ce se poate elibera. E o estimare, nu o măsurătoare.',
+      an: 'Cine câștigă timpul și cât face pe an', tu: 'la tine {n}', echipa: 'la echipă {n}', neimpartit: 'fără să știm cine {n}', din_eliberat: 'Din timpul eliberat: {lista}.',
       anual: 'În aceleași condiții, {luna} pe lună înseamnă {an} pe an, adică {zile} de lucru.',
       nepierdut: 'Timpul declarat nu e tot pierdut. O parte e chiar munca firmei.',
       fara_valori: 'Încă nu sunt cifre de pus aici.',
-      neimpartit: 'Pentru {n} din timpul recuperabil nu știm cine face treaba.',
-      indicatori: 'Ce notezi', proces: 'Procesul de urmărit: {proces}.',
-      notiuni: 'Cinci lucruri diferite',
-      valoare: 'Valoarea timpului declarat', recuperabil: 'Timp recuperabil', cheltuieli: 'Cheltuieli reduse efectiv', venit: 'Venit ipotetic', profit: 'Profit ipotetic',
-      cheltuieli_text: 'necunoscute; timpul eliberat nu taie singur o plată',
-      venit_gol: 'apare doar dacă completezi un scenariu cu cifrele tale', profit_gol: 'cere și marja, și costul în plus',
-      pe_luna: '{suma} pe lună', scenariu: '{suma} pe lună, scenariu „{nume}” cu ipotezele tale',
-      necunoscut: 'încă nu putem spune'
+      indicatori: 'Ce notezi', proces: 'Procesul de urmărit: {proces}.'
     },
+    dimensiuni: { titlu: 'Ce înseamnă pentru firma ta', oportunitate: 'Ce poți face:',
+      intreaba: { cheltuieli: 'Spune ce plăți pot dispărea', marja: 'Adaugă marja și costul', cerere: 'Spune câtă cerere ai', greseli: 'Spune ce a mers prost', pregatire: 'Spune unde stă informația',
+        ore: 'Adaugă orele', opriri: 'Spune ce se oprește fără tine', act: 'Spune cine face munca', simulator: 'Completează în simulator', sim_capacitate: 'Spune cât volum în plus poți primi' } },
     departament: {
-      titlu: 'Departamentul tău AI', alege: 'Alege varianta pe care o vezi', titlu_optimizare: 'Ce îmbunătățești', titlu_pastreaza: 'Cu ce continui', titlu_masoara: 'Un departament posibil', exemplu: 'Exemplu, după ce ai cifrele',
-      de_ce: 'De ce', de_ce_nu: 'De ce nu altceva', schimba: 'Ce ar schimba alegerea', zile: 'Zilele {zile}',
+      titlu: 'Departamentul tău AI', alege: 'Alege varianta pe care o vezi', egal_demo: 'Alege un departament ca să îi vezi demonstrația.', titlu_optimizare: 'Ce îmbunătățești', titlu_pastreaza: 'Cu ce continui', titlu_masoara: 'Un departament posibil', exemplu: 'Exemplu, după ce ai cifrele',
+      de_ce: 'De ce', de_ce_nu: 'De ce nu altceva', schimba: 'Ce ar schimba alegerea', restul: 'Toate motivele', zile: 'Zilele {zile}',
       preia: 'Ce poate prelua un șablon sau un sistem', ramane: 'Ce rămâne la om'
     },
-    rafinare: { titlu: 'Fă rezultatul mai precis', intro: 'Câteva întrebări alese după ce am găsit. Prima poate schimba recomandarea.', grup: 'Întrebările {n}' },
+    rafinare: { titlu: 'Fă rezultatul mai precis', intro: 'Întrebări alese după ce am găsit. La fiecare poți răspunde cu „Nu știu”.', grup: 'Întrebările {n}', mai_multe: 'Mai multe întrebări' },
     final: {
-      titlu: 'Planul complet', intro: 'Prioritățile și etapele, într-un singur loc.',
+      titlu: 'Planul de implementare', intro: 'Trei etape, în ordinea în care merită făcute.', pasi: 'Pașii',
       discutie_titlu: 'Verificăm împreună cifrele tale',
       discutie_departament: 'Pornim de la „{dep}” și verificăm cifrele pe cum lucrezi de fapt.',
       discutie_de_departajat: 'Stabilim cifra care desparte cele două variante.',

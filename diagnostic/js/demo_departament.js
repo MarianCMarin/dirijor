@@ -1,6 +1,7 @@
 /* demo_departament.js - demonstrația departamentului recomandat (MISIUNE 7, docs/15).
    Flux: Tu -> Manager AI -> Agenți -> Rezultate -> Aprobare -> Raport.
-   DG.demo.date(nivel, sector, scena) si DG.demo.agenti(nivel, sector, scena) sunt pure; DG.demo.deseneaza(el, {nivel, sector, scena, nume, eveniment}).
+   DG.demo.date(nivel, sector, scena, opt) si DG.demo.agenti(nivel, sector, scena, opt) sunt pure; DG.demo.deseneaza(el, {nivel, sector, scena, nume, eveniment,
+   activitate, categorie, pentru_client}). Fara opt sau fara potrivire: varianta pe departament si sector.
    Textele demonstrației vin din demo_date.js (generat din date/demo_departamente.json). */
 (function (root) {
   'use strict';
@@ -23,9 +24,11 @@
   function umple(t, v) { return String(t).replace(/\{(\w+)\}/g, function (m, k) { return v[k] === undefined ? m : v[k]; }); }
 
   // agentii departamentului in cuvintele domeniului (si ale scenei); textul general e rezerva
-  function agenti(nivel, sector, scena) {
+  function agenti(nivel, sector, scena, opt) {
     var d = D.departamente[String(nivel)];
     if (!d) { return []; }
+    var x = varianta(nivel, sector, opt);
+    if (x) { return x.agenti.map(function (a) { return { id: a.id, rol: a.rol, activitate: a.activitate, rezultat: a.rezultat }; }); }
     var s = d.sectoare[sector] || d.sectoare.altele;
     var v = scena && s.scene && s.scene[scena] ? s.scene[scena] : s;
     var pe = v.agenti || {};
@@ -41,9 +44,30 @@
     return SCENE.filter(function (id) { return ((S && S.usi) || []).some(function (u) { return u.id === id && u.stare === 'scapa'; }); })[0] || null;
   }
 
-  function date(nivel, sector, scena) {
+  // varianta pe activitate; opt = { activitate, categorie, pentru_client }, toate optionale
+  function potriveste(v, sector, opt) {
+    var act = opt.activitate;
+    if (v.activitati.indexOf(act) < 0 && !(opt.categorie === 'comercial' && (v.activitati_comercial || []).indexOf(act) >= 0)) { return false; }
+    if (v.sectoare && v.sectoare.indexOf(sector) < 0) { return false; }
+    if (v.client !== 'cerut') { return true; }
+    return opt.pentru_client === true || (opt.pentru_client !== false && v.sectoare_client.indexOf(sector) >= 0);
+  }
+
+  function varianta(nivel, sector, opt) {
+    if (!opt || !D.departamente[String(nivel)]) { return null; }
+    var l = (D.variante || []).filter(function (v) { return v.niveluri.indexOf(Number(nivel)) >= 0; });
+    return l.filter(function (v) { return potriveste(v, sector, opt); })[0]
+      || l.filter(function (v) { return v.categorie && v.categorie === opt.categorie; })[0] || null;
+  }
+
+  function date(nivel, sector, scena, opt) {
     var d = D.departamente[String(nivel)];
     if (!d) { return null; }
+    var x = varianta(nivel, sector, opt);
+    if (x) {
+      return { manager: x.manager, nume: d.nume, agenti: agenti(nivel, sector, scena, opt), aprobare: x.aprobare, ramane_om: x.ramane_om, raport: x.raport,
+        ce_construiesti: x.ce_construiesti, comanda: x.comanda, exemplu: x.exemplu, nota: D.nota };
+    }
     var s = d.sectoare[sector] || d.sectoare.altele;
     var v = scena && s.scene && s.scene[scena] ? s.scene[scena] : s;
     return { manager: d.manager, nume: d.nume, agenti: agenti(nivel, sector, scena), aprobare: d.aprobare, ramane_om: d.ramane_om, raport: d.raport,
@@ -63,7 +87,7 @@
   }
 
   function deseneaza(el, o) {
-    var x = date(o.nivel, o.sector, o.scena);
+    var x = date(o.nivel, o.sector, o.scena, o);
     el.textContent = '';
     if (!x) { return null; }
     var static_ = !!(root.matchMedia && root.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -131,7 +155,7 @@
     return box;
   }
 
-  var api = { date: date, agenti: agenti, scena: scena, deseneaza: deseneaza, T: T };
+  var api = { date: date, agenti: agenti, varianta: varianta, scena: scena, deseneaza: deseneaza, T: T };
   root.DG = root.DG || {};
   root.DG.demo = api;
   if (node) { module.exports = api; }

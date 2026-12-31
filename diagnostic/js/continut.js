@@ -6272,6 +6272,12 @@
 
     pune(['horeca'], 'c_programari', {
       nume_automatizare: 'Rezervări, confirmări și reamintiri',
+      azi: 'Rezervările se iau pe telefon sau pe mesaj, iar evidența se ține fie pe hârtie, fie într-o aplicație. Confirmările și reamintirile se trimit când ai timp.',
+      dupa: 'Clientul alege singur o oră liberă din evidența rezervărilor. Departamentul trimite confirmarea și reamintirea și te anunță de mutări. Tu vezi lista zilei.',
+      ramane_om: ['excepțiile (grupuri mari, evenimente, clienți importanți)', 'decizia despre câte locuri ții libere pe fiecare interval'],
+      resurse: 'O evidență digitală a rezervărilor ținută la zi și o jumătate de oră pentru a stabili intervalele și numărul de locuri.',
+      riscuri: 'Rezervare dublă sau una notată doar pe hârtie. Se acoperă prin evidența digitală ca singură sursă.',
+      primul_pas: 'Treci toate rezervările din săptămâna viitoare într-o singură evidență digitală, chiar dacă azi le ții pe hârtie.',
       face_ai: ['oferă orele libere din evidența rezervărilor', 'trimite confirmarea imediat', 'trimite reamintirea înainte de ora rezervată', 'mută rezervarea când clientul cere și te anunță']
     });
     pune(['imobiliare'], 'c_programari', {
@@ -6503,7 +6509,19 @@
     "eroare_numar": "Scrie un număr între 0 și {max} sau bifează «Nu știu».",
     "nota_gol": "Ce lași gol rămâne necunoscut. Nu completăm noi nimic.",
     "ipoteza": "ipoteza noastră: {v}",
+    "cerere": "Câte lucrări în plus pe lună ai putea chiar să vinzi?",
+    "client": "Cine primește munca pe care o faci la această activitate?",
+    "client_da": "Un client care plătește pentru ea",
+    "client_nu": "Firma mea, pentru uz intern",
+    "plati": { "externalizari": "Lucru dat în afară, pe lună (lei)", "ore_suplimentare": "Ore suplimentare plătite, pe lună (lei)", "erori": "Costul greșelilor, pe lună (lei)", "alte": "Alte plăți care ar putea scădea, pe lună (lei)" },
+    "plati_pct": { "externalizari": "Cât din lucrul dat în afară poate dispărea (%)", "ore_suplimentare": "Cât din orele suplimentare poate dispărea (%)", "erori": "Cât din costul greșelilor poate dispărea (%)", "alte": "Cât din celelalte plăți poate dispărea (%)" },
+    "implementare": "Cât ar costa construcția (lei), dacă știi",
+    "optional_plati": "Alte plăți și costul sistemului (opțional)",
     "grupuri": {
+      "marja": ["Marja și costul sistemului", "Cu ele vedem cât rămâne la tine din vânzările din scenariu."],
+      "cerere": ["Cererea pe care o poți vinde", "Capacitatea în plus aduce bani doar cât există cerere."],
+      "client": ["Cine primește munca", "Schimbă exemplul arătat: lucru pentru client sau pentru firmă."],
+      "cheltuieli": ["Plăți care pot dispărea", "Doar o plată care se oprește înseamnă bani economisiți."],
       "sim_oferte": [
         "Cererile și ofertele fără răspuns",
         "Cu patru cifre vedem cât ar putea însemna revenirea la ele."
